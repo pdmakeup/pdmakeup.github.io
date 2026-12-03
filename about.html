@@ -8,46 +8,74 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    :root { --bg: #f6f3f5; --maroon: #7a1438; --soft: #f6e8ed; --text: #1d1d1f; --sub: #6e6e73; }
+    :root {
+      --bg: #f6f3f5;
+      --maroon: #7a1438;
+      --maroon-dark: #450a1f;
+      --soft: #f6e8ed;
+      --text: #1d1d1f;
+      --sub: #6e6e73;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
     .top-bar {
       background: rgba(255,255,255,0.88); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 100;
-      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 14px 0; margin-bottom: 26px;
+      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 14px 0; margin-bottom: 28px;
     }
     .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .btn-back {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
       background: #ffffff; border: 1px solid rgba(0,0,0,0.08); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text);
+      transition: all 0.2s;
     }
+    .btn-back:hover { background: var(--maroon); color: #ffffff; }
     .card {
-      background: #ffffff; border-radius: 36px; padding: 34px; margin-bottom: 22px;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.04);
+      background: #ffffff; border-radius: 38px; padding: 38px; margin-bottom: 24px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.045); border: 1px solid rgba(0,0,0,0.05);
     }
-    .leaders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
-    .leader-card {
-      background: #fbf9fa; border-radius: 30px; padding: 24px; border: 1px solid rgba(0,0,0,0.06);
-      display: flex; flex-direction: column; align-items: center; text-align: center;
+    .profile-grid {
+      display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 36px; align-items: center;
     }
-    .leader-photo {
-      width: 180px; height: 180px; border-radius: 28px; overflow: hidden; margin-bottom: 16px;
-      background: #efe6ea; box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+    .profile-img {
+      border-radius: 30px; overflow: hidden; aspect-ratio: 3 / 3.6;
+      background: #efe6ea; box-shadow: 0 12px 30px rgba(0,0,0,0.08);
     }
-    .leader-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-    .role-pill {
+    .profile-img img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    }
+    .badge-pill {
       display: inline-block; background: var(--soft); color: var(--maroon);
-      padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px;
+      padding: 6px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px;
     }
+    .profile-name {
+      font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 6px;
+    }
+    .profile-sub {
+      font-size: 15px; font-weight: 600; color: var(--maroon); margin-bottom: 16px;
+    }
+    .profile-text {
+      color: var(--sub); font-size: 15.5px; line-height: 1.7; margin-bottom: 14px;
+    }
+    .highlight-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px;
+    }
+    .hl-box {
+      background: #fbf9fa; border: 1px solid rgba(0,0,0,0.06); border-radius: 18px; padding: 12px 14px;
+    }
+    .hl-box strong { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 2px; }
+    .hl-box span { font-size: 12px; color: var(--sub); }
     .quote {
       font-family: 'Playfair Display', serif; font-style: italic; font-size: 17.5px; color: var(--maroon);
-      background: var(--soft); padding: 20px 24px; border-radius: 24px; margin-top: 22px; text-align: center;
+      background: var(--soft); padding: 18px 22px; border-radius: 22px; margin-top: 18px;
     }
-    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
-    .why-box { background: #fbf9fa; border-radius: 24px; padding: 20px; border: 1px solid rgba(0,0,0,0.06); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+    .why-box { background: #fbf9fa; border-radius: 24px; padding: 22px; border: 1px solid rgba(0,0,0,0.06); }
     @media (max-width: 768px) {
-      .card { padding: 24px 18px; border-radius: 28px; }
-      .leaders-grid { grid-template-columns: 1fr; }
+      .card { padding: 24px 18px; border-radius: 30px; }
+      .profile-grid { grid-template-columns: 1fr; gap: 22px; }
+      .profile-name { font-size: 25px; }
+      .highlight-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -56,59 +84,88 @@
   <div class="top-bar">
     <div class="container top-inner">
       <a href="index.html" class="btn-back"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Back to Home</a>
-      <strong style="color:var(--maroon);font-size:14px;">PD INTERNATIONAL MAKEUP ACADEMY</strong>
+      <strong style="color:var(--maroon);font-size:14.5px;">PD INTERNATIONAL MAKEUP ACADEMY</strong>
     </div>
   </div>
 
   <div class="container">
-    <div class="card">
-      <span class="role-pill">Our Story & Leadership</span>
-      <h1 style="font-size:28px;font-weight:700;margin-bottom:12px;">About PD International Makeup Academy</h1>
-      <p style="color:var(--sub);font-size:15.5px;line-height:1.65;margin-bottom:12px;">
-        Located in New Market, Biharigarh, Chhutmalpur, Saharanpur, PD International Makeup Academy started with the artistic passion of <strong>Preeti Dhiman</strong> and grew into a full-scale commercial beauty parlour and professional training academy under the strategic market expansion, investment, and digital administration led by <strong>Shubham Kabeer</strong>.
-      </p>
-      <p style="color:var(--sub);font-size:15.5px;line-height:1.65;">
-        Together, we combine luxury bridal & salon services with transparent, technology-backed student systems—including online registration, digital attendance tracking, fee management, and monthly online assessments.
-      </p>
 
-      <div class="leaders-grid">
-        <div class="leader-card">
-          <div class="leader-photo">
-            <img src="PreetiDhiman.jpeg" alt="Preeti Dhiman" />
-          </div>
-          <span class="role-pill">Founder & Lead Makeup Artist</span>
-          <h2 style="font-size:20px;font-weight:700;margin-bottom:6px;">Preeti Dhiman</h2>
-          <p style="font-size:13.5px;color:var(--sub);line-height:1.55;">
-            Leads bridal artistry, salon beauty services, and hands-on practical training in makeup, skin aesthetics, and hair styling.
-          </p>
-        </div>
-
-        <div class="leader-card">
-          <div class="leader-photo">
-            <img src="ShubhamKabeer.png" alt="Shubham Kabeer" />
-          </div>
-          <span class="role-pill">Co-Founder & Managing Director</span>
-          <h2 style="font-size:20px;font-weight:700;margin-bottom:6px;">Shubham Kabeer</h2>
-          <p style="font-size:13.5px;color:var(--sub);line-height:1.55;">
-            Leads brand growth, studio infrastructure investment, digital marketing, and complete academy administration including online admissions, attendance, fees, and assessments.
-          </p>
-        </div>
+    <!-- Card 1: Preeti Dhiman -->
+    <div class="card profile-grid">
+      <div class="profile-img">
+        <img src="PreetiDhiman.jpeg" alt="Preeti Dhiman — Founder & Lead Makeup Artist" />
       </div>
-
-      <div class="quote">
-        “Beauty is not about hiding who you are—it is about enhancing the glow and confidence that already lives within you.”
+      <div>
+        <span class="badge-pill">Founder & Lead Makeup Artist</span>
+        <h1 class="profile-name">Preeti Dhiman</h1>
+        <div class="profile-sub">Senior Makeup Artist, Skin Specialist & Lead Educator</div>
+        <p class="profile-text">
+          Preeti Dhiman laid the artistic foundation of <strong>PD International Makeup Academy</strong> with a deep passion for bridal elegance, flawless skin aesthetics, and hands-on beauty education. Starting from a dedicated personal studio, her signature blending techniques and client-first care quickly earned widespread trust across Saharanpur and nearby regions.
+        </p>
+        <p class="profile-text">
+          As Lead Educator, she personally mentors every batch—guiding students through HD & Airbrush bridal artistry, advanced hair chemical science, Hydra facial protocols, and salon hygiene so they graduate with genuine practical confidence.
+        </p>
+        <div class="quote">
+          “Beauty is not about hiding who you are—it is about enhancing the glow and confidence that already lives within you.”
+        </div>
       </div>
     </div>
 
+    <!-- Card 2: Shubham Kabeer -->
+    <div class="card profile-grid">
+      <div class="profile-img">
+        <img src="ShubhamKabeer.png" alt="Shubham Kabeer — Co-Founder & Managing Director" />
+      </div>
+      <div>
+        <span class="badge-pill">Co-Founder & Managing Director</span>
+        <h2 class="profile-name">Shubham Kabeer</h2>
+        <div class="profile-sub">Brand Expansion, Studio Infrastructure & Digital Operations Head</div>
+        <p class="profile-text">
+          Shubham Kabeer spearheaded the commercial transformation of PD International Makeup Academy—turning a home-based beauty setup into a modern, high-footfall commercial salon and certified training institute in New Market, Biharigarh.
+        </p>
+        <p class="profile-text">
+          From strategic capital investment in advanced salon machinery and digital brand marketing to building a paperless administrative ecosystem, he oversees all back-office operations—including online student registrations, daily attendance tracking, fee records, and automated monthly online assessments.
+        </p>
+        <div class="highlight-strip">
+          <div class="hl-box">
+            <strong>Brand & Marketing</strong>
+            <span>Digital reach & commercial growth</span>
+          </div>
+          <div class="hl-box">
+            <strong>Infrastructure</strong>
+            <span>Modern salon & academy setup</span>
+          </div>
+          <div class="hl-box">
+            <strong>Digital Office</strong>
+            <span>Admissions, fees & online exams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Why Choose Us -->
     <div class="card">
-      <h2 style="font-size:22px;font-weight:700;">Why Students & Clients Choose Us</h2>
+      <h2 style="font-size:24px;font-weight:700;">Why Students & Clients Choose Us</h2>
       <div class="why-grid">
-        <div class="why-box"><h3 style="font-size:16px;margin-bottom:6px;color:var(--maroon);">Expert Trainers</h3><p style="font-size:13.5px;color:var(--sub);">Direct mentorship and step-by-step live demonstrations by senior artists.</p></div>
-        <div class="why-box"><h3 style="font-size:16px;margin-bottom:6px;color:var(--maroon);">Modern Infrastructure</h3><p style="font-size:13.5px;color:var(--sub);">Equipped with Hydra Facial systems, UV nail stations, and ergonomic salon chairs.</p></div>
-        <div class="why-box"><h3 style="font-size:16px;margin-bottom:6px;color:var(--maroon);">Digital Academy System</h3><p style="font-size:13.5px;color:var(--sub);">Structured monthly online exams, live leaderboards, and transparent student records.</p></div>
-        <div class="why-box"><h3 style="font-size:16px;margin-bottom:6px;color:var(--maroon);">Trusted by Hundreds</h3><p style="font-size:13.5px;color:var(--sub);">Hundreds of happy brides and successful academy alumni across the region.</p></div>
+        <div class="why-box">
+          <h3 style="font-size:16px;margin-bottom:6px;color:var(--maroon);">Expert Mentorship</h3>
+          <p style="font-size:13.5px;color:var(--sub);">Direct step-by-step demonstrations and live model practice led by Preeti Dhiman.</p>
+        </div>
+        <div class="why-box">
+          <h3 style="font-size:16px;margin-bottom:6px;color:var(--maroon);">Modern Infrastructure</h3>
+          <p style="font-size:13.5px;color:var(--sub);">Equipped with Hydra Facial machines, UV nail stations, and ergonomic salon chairs.</p>
+        </div>
+        <div class="why-box">
+          <h3 style="font-size:16px;margin-bottom:6px;color:var(--maroon);">Digital Academy System</h3>
+          <p style="font-size:13.5px;color:var(--sub);">Transparent online registrations, monthly tests, live leaderboards, and attendance tracking.</p>
+        </div>
+        <div class="why-box">
+          <h3 style="font-size:16px;margin-bottom:6px;color:var(--maroon);">Trusted by Hundreds</h3>
+          <p style="font-size:13.5px;color:var(--sub);">Hundreds of happy brides and successful certified alumni across the region.</p>
+        </div>
       </div>
     </div>
+
   </div>
 
   <script>lucide.createIcons();</script>
