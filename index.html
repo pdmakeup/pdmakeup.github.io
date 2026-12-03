@@ -45,7 +45,6 @@
       --radius-md: 22px;
       --radius-pill: 9999px;
       --transition-smooth: 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
-      --section-gap: 36px;
     }
 
     html {
@@ -133,7 +132,7 @@
     .quick-label { font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--text-primary); }
 
     /* ---------- SECTION & CARDS ---------- */
-    .section-block { margin-bottom: var(--section-gap); }
+    .section-block { margin-bottom: 32px; }
     .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .apple-card { background: var(--bg-card); border-radius: var(--radius-xl); padding: 30px; box-shadow: var(--shadow-apple); border: 1px solid var(--border-light); position: relative; }
     .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 12px; flex-wrap: wrap; }
@@ -159,17 +158,16 @@
     .about-stat strong { display: block; font-size: 17px; color: var(--brand-maroon); }
     .about-stat span { font-size: 12px; color: var(--text-secondary); }
 
-    /* ---------- DRAG CAROUSEL ---------- */
+    /* ---------- CAROUSEL (ORIGINAL DESIGN — only swipe added) ---------- */
     .carousel-wrapper { position: relative; display: flex; align-items: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; }
-    .carousel-track { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; will-change: transform; }
-    .carousel-track.dragging { cursor: grabbing; }
-    .carousel-wrapper:not(.dragging) .carousel-track { transition: transform 0.35s cubic-bezier(0.22, 0.9, 0.35, 1); }
+    .four-card-window { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; will-change: transform; }
+    .carousel-wrapper:not(.dragging) .four-card-window { transition: transform 0.35s cubic-bezier(0.22, 0.9, 0.35, 1); }
 
     .edge-arrow-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 15; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.08); background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--text-primary); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; -webkit-tap-highlight-color: transparent; }
     .edge-arrow-btn:hover { background: var(--brand-maroon); color: #ffffff; transform: translateY(-50%) scale(1.06); }
     .edge-arrow-btn:active { transform: translateY(-50%) scale(0.94); }
-    .edge-arrow-left { left: 6px; }
-    .edge-arrow-right { right: 6px; }
+    .edge-arrow-left { left: -16px; }
+    .edge-arrow-right { right: -16px; }
 
     .person-card { background: var(--bg-subtle); border-radius: var(--radius-lg); padding: 15px; border: 1px solid var(--border-light); text-align: center; transition: all var(--transition-smooth); }
     .person-card:hover { background: #ffffff; transform: translateY(-4px); box-shadow: var(--shadow-hover); }
@@ -202,13 +200,14 @@
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .gallery-item:hover img { transform: scale(1.05); }
 
-    .testimonial-track { width: 100%; display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .testimonial-card { background: var(--bg-subtle); border-radius: var(--radius-lg); padding: 26px 32px; display: flex; align-items: center; gap: 18px; border: 1px solid var(--border-light); min-height: 175px; }
+    .testimonial-window { width: 100%; display: grid; grid-template-columns: 1fr; will-change: transform; }
+    .carousel-wrapper:not(.dragging) .testimonial-window { transition: transform 0.35s cubic-bezier(0.22, 0.9, 0.35, 1); }
+    .testimonial-box { width: 100%; background: var(--bg-subtle); border-radius: var(--radius-lg); padding: 26px 32px; display: flex; align-items: center; gap: 18px; border: 1px solid var(--border-light); min-height: 175px; }
     .testimonial-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top center; flex-shrink: 0; border: 3px solid #ffffff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
     .stars { color: #f5a623; font-size: 15px; margin-top: 6px; letter-spacing: 2px; }
 
     /* ---------- CTA ---------- */
-    .cta-banner { background: #ffffff; border-radius: var(--radius-xl); padding: 28px 34px; box-shadow: var(--shadow-apple); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: var(--section-gap); }
+    .cta-banner { background: #ffffff; border-radius: var(--radius-xl); padding: 28px 34px; box-shadow: var(--shadow-apple); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
     .whatsapp-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: var(--radius-pill); background: #eefbf3; color: #157347; font-weight: 600; font-size: 14px; transition: transform var(--transition-smooth); }
     .whatsapp-pill:hover { transform: translateY(-2px); }
     .wa-icon { width: 34px; height: 34px; border-radius: 50%; background: #25d366; color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -238,7 +237,7 @@
     @media (max-width: 1024px) {
       .two-col-grid, .about-full-grid { grid-template-columns: 1fr; }
       .quick-grid { grid-template-columns: repeat(3, 1fr); }
-      .carousel-track { grid-template-columns: repeat(2, 1fr); }
+      .four-card-window { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -269,10 +268,10 @@
       .quick-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .mini-grid { grid-template-columns: repeat(3, 1fr); gap: 9px; }
 
-      .carousel-track { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .four-card-window { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .edge-arrow-btn { width: 36px; height: 36px; }
-      .edge-arrow-left { left: 2px; }
-      .edge-arrow-right { right: 2px; }
+      .edge-arrow-left { left: -10px; }
+      .edge-arrow-right { right: -10px; }
 
       .about-highlights { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .about-stat { padding: 10px; }
@@ -281,7 +280,7 @@
 
       .leaderboard-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .testimonial-card { flex-direction: column; text-align: center; padding: 24px 20px; }
+      .testimonial-box { flex-direction: column; text-align: center; padding: 24px 20px; }
       .footer-grid { grid-template-columns: 1fr; gap: 22px; }
 
       .cta-banner { flex-direction: column; text-align: center; padding: 24px 20px; }
@@ -300,13 +299,13 @@
       .hero-title { font-size: 26px; }
       .hero-actions { flex-direction: column; align-items: stretch; }
       .hero-actions .btn-primary, .hero-actions .btn-glass { justify-content: center; }
-      .carousel-track { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .four-card-window { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .person-card { padding: 10px; }
       .person-name { font-size: 14px; }
       .person-role { font-size: 12px; }
       .edge-arrow-btn { width: 32px; height: 32px; }
-      .edge-arrow-left { left: 0px; }
-      .edge-arrow-right { right: 0px; }
+      .edge-arrow-left { left: -6px; }
+      .edge-arrow-right { right: -6px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -549,7 +548,7 @@
           <button class="edge-arrow-btn edge-arrow-left" onclick="artistsCarousel.prev()" aria-label="Previous Artist">
             <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
           </button>
-          <div class="carousel-track" id="artistsWindow"></div>
+          <div class="four-card-window" id="artistsWindow"></div>
           <button class="edge-arrow-btn edge-arrow-right" onclick="artistsCarousel.next()" aria-label="Next Artist">
             <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
           </button>
@@ -564,7 +563,7 @@
           <button class="edge-arrow-btn edge-arrow-left" onclick="studioCarousel.prev()" aria-label="Previous Item">
             <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
           </button>
-          <div class="carousel-track" id="studioWindow"></div>
+          <div class="four-card-window" id="studioWindow"></div>
           <button class="edge-arrow-btn edge-arrow-right" onclick="studioCarousel.next()" aria-label="Next Item">
             <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
           </button>
@@ -618,7 +617,7 @@
           <button class="edge-arrow-btn edge-arrow-left" onclick="reviewsCarousel.prev()" aria-label="Previous Review">
             <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
           </button>
-          <div class="testimonial-track" id="reviewWindow"></div>
+          <div class="testimonial-window" id="reviewWindow"></div>
           <button class="edge-arrow-btn edge-arrow-right" onclick="reviewsCarousel.next()" aria-label="Next Review">
             <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
           </button>
@@ -638,7 +637,7 @@
           <span class="wa-icon"><i data-lucide="message-circle" style="width:18px;height:18px;"></i></span>
           <div>
             <div style="font-size:11px;opacity:0.8;">Chat on WhatsApp</div>
-            <div>+91 90680 85233</div>
+            <div>+91 90690 85233</div>
           </div>
         </a>
       </div>
@@ -791,45 +790,34 @@
     });
 
     /* ============================================================
-       DRAG CAROUSEL ENGINE
+       DRAG CAROUSEL — original layout preserved, only swipe added
        ============================================================ */
     function createDragCarousel(opts) {
       const wrapper = document.getElementById(opts.wrapperId);
       const track = document.getElementById(opts.trackId);
       if (!wrapper || !track) return null;
 
-      let items = [];
-      let itemWidth = 0;
-      let gap = 0;
       let currentIndex = 0;
+      let itemStep = 0;          // px per step (itemWidth + gap)
       let isDragging = false;
       let startX = 0, startY = 0;
       let startTranslate = 0;
       let currentTranslate = 0;
       let lastTime = 0, lastX = 0, velocity = 0;
-      let animFrame = null;
-      let autoTimer = null;
       let isHorizontalDrag = null;
+      let autoTimer = null;
+      let totalItems = 0;
 
-      function getVisibleCount() {
-        if (window.innerWidth <= 420) return 2;
-        if (window.innerWidth <= 1024) return 2;
-        return 4;
-      }
-
-      function layout() {
-        const visibleCount = getVisibleCount();
-        track.style.gridTemplateColumns = `repeat(${visibleCount}, 1fr)`;
+      function measure() {
+        totalItems = track.children.length;
+        if (!totalItems) return;
+        const first = track.children[0];
+        const rect = first.getBoundingClientRect();
         const style = getComputedStyle(track);
-        gap = parseFloat(style.columnGap) || 16;
-        const wrapperWidth = wrapper.clientWidth;
-        itemWidth = (wrapperWidth - gap * (visibleCount - 1)) / visibleCount;
-        // Wait for layout
-        requestAnimationFrame(() => {
-          const first = track.children[0];
-          if (first) itemWidth = first.getBoundingClientRect().width;
-          setTransform(-currentIndex * (itemWidth + gap), false);
-        });
+        const gap = parseFloat(style.columnGap) || 16;
+        itemStep = rect.width + gap;
+        // snap to current index after measure
+        setTransform(-currentIndex * itemStep, false);
       }
 
       function setTransform(px, animate) {
@@ -843,11 +831,9 @@
       }
 
       function goTo(index, animate = true) {
-        const total = items.length;
-        if (total === 0) return;
-        currentIndex = ((index % total) + total) % total;
-        const px = -currentIndex * (itemWidth + gap);
-        setTransform(px, animate);
+        if (!totalItems) return;
+        currentIndex = ((index % totalItems) + totalItems) % totalItems;
+        setTransform(-currentIndex * itemStep, animate);
       }
 
       function next() { goTo(currentIndex + 1, true); resetAuto(); }
@@ -867,7 +853,6 @@
         wrapper.classList.add('dragging');
         track.style.transition = 'none';
         if (autoTimer) clearInterval(autoTimer);
-        cancelAnimationFrame(animFrame);
       }
 
       function onPointerMove(e) {
@@ -880,11 +865,7 @@
           if (Math.abs(dx) > Math.abs(dy) + 2) isHorizontalDrag = true;
           else if (Math.abs(dy) > Math.abs(dx) + 2) isHorizontalDrag = false;
         }
-
-        if (isHorizontalDrag === false) return;
         if (isHorizontalDrag !== true) return;
-
-        // preventDefault only for touch to stop page scroll while dragging horizontally
         if (e.cancelable) e.preventDefault();
 
         const now = performance.now();
@@ -893,10 +874,8 @@
         lastX = point.clientX;
         lastTime = now;
 
-        // Rubber-band at edges for first/last (optional but keeps natural)
         let translate = startTranslate + dx;
-        const minPx = -(items.length - 1) * (itemWidth + gap);
-        // Allow slight overshoot
+        const minPx = -(totalItems - 1) * itemStep;
         const overshoot = 60;
         if (translate > overshoot) translate = overshoot + (translate - overshoot) * 0.3;
         if (translate < minPx - overshoot) translate = minPx - overshoot + (translate - (minPx - overshoot)) * 0.3;
@@ -910,21 +889,14 @@
         wrapper.classList.remove('dragging');
 
         if (isHorizontalDrag !== true) {
-          // Not a horizontal drag — snap back
           goTo(currentIndex, true);
           resetAuto();
           return;
         }
 
-        // Momentum + snap
-        const momentum = velocity * 250; // px
+        const momentum = velocity * 250;
         let targetPx = currentTranslate + momentum;
-        const step = itemWidth + gap;
-        let targetIndex = Math.round(-targetPx / step);
-        if (targetIndex < 0) targetIndex = 0;
-        // Loop: wrap
-        const total = items.length;
-        targetIndex = ((targetIndex % total) + total) % total;
+        let targetIndex = Math.round(-targetPx / itemStep);
         goTo(targetIndex, true);
         resetAuto();
       }
@@ -944,37 +916,26 @@
       wrapper.addEventListener('pointercancel', onPointerUp);
       wrapper.addEventListener('pointerleave', (e) => { if (isDragging) onPointerUp(); });
 
-      // Touch fallback
       wrapper.addEventListener('touchstart', onPointerDown, { passive: true });
       wrapper.addEventListener('touchmove', onPointerMove, { passive: false });
       wrapper.addEventListener('touchend', onPointerUp);
       wrapper.addEventListener('touchcancel', onPointerUp);
 
-      // Prevent click after drag on children
-      wrapper.addEventListener('click', (e) => {
-        if (Math.abs(currentTranslate - startTranslate) > 8 && isHorizontalDrag) {
-          e.stopPropagation();
-          e.preventDefault();
-        }
-      }, true);
-
       function render() {
         track.innerHTML = opts.renderItems();
-        items = track.children;
         lucide.createIcons();
         currentIndex = 0;
-        layout();
+        // wait for layout
+        requestAnimationFrame(() => { measure(); });
         resetAuto();
       }
 
-      function refresh() { layout(); }
-
       window.addEventListener('resize', () => {
         clearTimeout(wrapper._resizeTimer);
-        wrapper._resizeTimer = setTimeout(() => { layout(); }, 150);
+        wrapper._resizeTimer = setTimeout(() => { measure(); }, 150);
       });
 
-      return { render, next, prev, refresh, goTo };
+      return { render, next, prev, goTo, measure };
     }
 
     /* ---------- Best Artists ---------- */
@@ -1029,7 +990,7 @@
     });
     if (studioCarousel) studioCarousel.render();
 
-    /* ---------- Reviews (auto-scroll every 5s + drag + arrows) ---------- */
+    /* ---------- Reviews (auto-scroll + drag + arrows) ---------- */
     const studentReviews = [
       { name: 'Neelam', photo: 'Neelam.jpeg', text: 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.' },
       { name: 'Nishu', photo: 'Nishu.jpeg', text: 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.' },
@@ -1048,7 +1009,7 @@
       trackId: 'reviewWindow',
       autoInterval: 5000,
       renderItems: () => studentReviews.map(r => `
-        <div class="testimonial-card">
+        <div class="testimonial-box">
           ${r.photo ? `<img src="${r.photo}" alt="${r.name}" class="testimonial-avatar" loading="lazy" />` : `<div class="empty-avatar" style="width:72px;height:72px;flex-shrink:0;background:var(--brand-maroon-soft);"><i data-lucide="user" style="width:30px;height:30px;"></i></div>`}
           <div>
             <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:10px;">“${r.text}”</p>
