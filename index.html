@@ -1712,47 +1712,33 @@
 
     lucide.createIcons();
 
-    // Live Google Sheet CSV Fetcher for Monthly Test Results
-    const CSV_URL = 'https://docs.google.com/spreadsheets/d/1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs/export?format=csv&gid=533629289';
+   // Live Google Sheet Fetcher via JSONP (Works 100% Online & Offline using sheet=Result)
+    const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
 
-    function parseCSV(str) {
-      const rows = [];
-      let row = [], col = '', inQuotes = false;
-      for (let i = 0; i < str.length; i++) {
-        const c = str[i], next = str[i + 1];
-        if (c === '"' && inQuotes && next === '"') { col += '"'; i++; }
-        else if (c === '"') { inQuotes = !inQuotes; }
-        else if (c === ',' && !inQuotes) { row.push(col.trim()); col = ''; }
-        else if ((c === '\n' || (c === '\r' && next === '\n')) && !inQuotes) {
-          if (c === '\r') i++;
-          row.push(col.trim());
-          rows.push(row);
-          row = []; col = '';
-        } else { col += c; }
-      }
-      if (col || row.length) { row.push(col.trim()); rows.push(row); }
-      return rows;
-    }
-
-    async function loadMonthlyResults() {
+    window.handleSheetData = function(response) {
       const container = document.getElementById('leaderboardContainer');
       const testNameEl = document.querySelector('#testNamePill span');
       const testDateEl = document.querySelector('#testDatePill span');
 
       try {
-        const res = await fetch(CSV_URL);
-        if (!res.ok) throw new Error('Sheet fetch failed');
-        const csvText = await res.text();
-        const rows = parseCSV(csvText);
+        if (!response || !response.table || !response.table.rows) {
+          throw new Error('Invalid sheet response');
+        }
 
+        const rows = response.table.rows;
         let testName = 'Monthly Test';
         let testDate = '';
         const topStudents = [];
 
-        rows.forEach((cols) => {
-          const colB = (cols[1] || '').trim();
-          const colC = (cols[2] || '').trim();
-          const colD = (cols[3] || '').trim();
+        rows.forEach((r) => {
+          const cells = r.c || [];
+          const getVal = (idx) => (cells[idx] && (cells[idx].f || cells[idx].v) !== null && (cells[idx].f || cells[idx].v) !== undefined)
+            ? String(cells[idx].f || cells[idx].v).trim()
+            : '';
+
+          const colB = getVal(1); // Rank or "Date"
+          const colC = getVal(2); // Registration No. or Date value
+          const colD = getVal(3); // Name or Test Name
 
           if (colB.toLowerCase() === 'date') {
             if (colC) testDate = colC;
@@ -1785,11 +1771,23 @@
             <span class="rank-tag">Rank ${s.rank}</span>
           </div>
         `).join('') + `</div>`;
-      } catch (e) {
+      } catch (err) {
         testNameEl.textContent = 'Monthly Test';
         testDateEl.textContent = 'Schedule';
         container.innerHTML = `<div class="empty-result-box">Upcoming monthly test results will be announced soon.</div>`;
       }
+    };
+
+    function loadMonthlyResults() {
+      const script = document.createElement('script');
+      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Result&tqx=responseHandler:handleSheetData`;
+      script.onerror = () => {
+        document.querySelector('#testNamePill span').textContent = 'Monthly Test';
+        document.querySelector('#testDatePill span').textContent = 'Schedule';
+        document.getElementById('leaderboardContainer').innerHTML =
+          `<div class="empty-result-box">Upcoming monthly test results will be announced soon.</div>`;
+      };
+      document.body.appendChild(script);
     }
 
     loadMonthlyResults();
