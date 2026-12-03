@@ -1712,7 +1712,7 @@
 
     lucide.createIcons();
 
-  // Live Google Sheet Fetcher via JSONP (Fixed headers=4 so Rank 1, 2, 3 always appear)
+  // Live Google Sheet Fetcher via JSONP (Extracts Rank 1, 2, 3 even when merged into Google headers)
     const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
 
     window.handleSheetData = function(response) {
@@ -1729,47 +1729,84 @@
         const rows = response.table.rows || [];
         let testName = 'Monthly Test';
         let testDate = '';
-        const topStudents = [];
+        const rankMap = {};
 
-        colsHeader.forEach((c) => {
-          const lbl = (c && c.label) ? String(c.label) : '';
-          const dateMatch = lbl.match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
-          if (dateMatch) testDate = dateMatch[0];
-          const testMatch = lbl.match(/Monthly Test[^\n\r]*/i);
-          if (testMatch) testName = testMatch[0].replace(/\s*RESULT\s*Name\s*$/i, '').trim();
-        });
+        // 1. Extract Date, Clean Test Name, and Merged Top 3 Names from Google Header Labels
+        const colBLabel = (colsHeader[1] && colsHeader[1].label) ? String(colsHeader[1].label) : '';
+        const colCLabel = (colsHeader[2] && colsHeader[2].label) ? String(colsHeader[2].label) : '';
+        const colDLabel = (colsHeader[3] && colsHeader[3].label) ? String(colsHeader[3].label) : '';
 
+        const dateMatch = (colCLabel + ' ' + colDLabel).match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
+        if (dateMatch) testDate = dateMatch[0];
+
+        if (colDLabel) {
+          const nameMarker = colDLabel.search(/\bName\b/i);
+          if (nameMarker !== -1) {
+            // Everything before "Name" is Test Title (remove "RESULT" if present)
+            const rawTitle = colDLabel.slice(0, nameMarker).replace(/\bRESULT\b/gi, '').trim();
+            if (rawTitle) testName = rawTitle;
+
+            // Everything after "Name" contains Rank 1, 2, 3 student names merged by Google
+            const afterName = colDLabel.slice(nameMarker + 4).trim();
+            if (afterName) {
+              // Match registration numbers in Col C to know exact count of merged top students
+              const regMatches = colCLabel.match(/\b\d{8,}\b/g) || [];
+              const mergedCount = regMatches.length;
+
+              if (mergedCount > 0) {
+                const words = afterName.split(/\s+/);
+                // Split names cleanly across merged ranks (1, 2, 3...)
+                let idx = 0;
+                for (let r = 1; r <= mergedCount && idx < words.length; r++) {
+                  const remainingRanks = mergedCount - r + 1;
+                  const remainingWords = words.length - idx;
+                  // Single word name if remaining words == remaining ranks, else 2 words (First + Last name)
+                  const take = (remainingWords > remainingRanks) ? 2 : 1;
+                  rankMap[r] = words.slice(idx, idx + take).join(' ');
+                  idx += take;
+                }
+              }
+            }
+          } else {
+            testName = colDLabel.replace(/\bRESULT\b/gi, '').trim();
+          }
+        }
+
+        // 2. Extract Rows (Rank 1..10 or Rank 4..10)
         rows.forEach((r) => {
           const cells = r.c || [];
           const getVal = (idx) => (cells[idx] && (cells[idx].f || cells[idx].v) !== null && (cells[idx].f || cells[idx].v) !== undefined)
             ? String(cells[idx].f || cells[idx].v).trim()
             : '';
 
-          const colB = getVal(1); // Rank (handles "🏆 1", "1", etc.)
-          const colC = getVal(2); // Registration No. or Date
-          const colD = getVal(3); // Student Name or Test Name
+          const colB = getVal(1);
+          const colC = getVal(2);
+          const colD = getVal(3);
 
           if (colB.toLowerCase() === 'date') {
             if (colC) testDate = colC;
-            if (colD) testName = colD;
+            if (colD) testName = colD.replace(/\bName\b/gi, '').trim();
           }
 
           const cleanRank = colB.replace(/[^\d]/g, '');
           const rankNum = parseInt(cleanRank, 10);
           if (!isNaN(rankNum) && rankNum >= 1 && rankNum <= 10 && colD && colD.toLowerCase() !== 'name') {
-            topStudents.push({ rank: rankNum, name: colD });
+            rankMap[rankNum] = colD;
           }
         });
 
-        testNameEl.textContent = testName;
+        testNameEl.textContent = testName || 'Monthly Test';
         testDateEl.textContent = testDate || 'Latest Assessment';
+
+        const topStudents = Object.keys(rankMap)
+          .map(k => ({ rank: parseInt(k, 10), name: rankMap[k] }))
+          .filter(item => item.rank >= 1 && item.rank <= 10 && item.name)
+          .sort((a, b) => a.rank - b.rank);
 
         if (topStudents.length === 0) {
           container.innerHTML = `<div class="empty-result-box">Upcoming monthly test results will be announced soon.</div>`;
           return;
         }
-
-        topStudents.sort((a, b) => a.rank - b.rank);
 
         container.innerHTML = `<div class="leaderboard-grid">` + topStudents.map(s => `
           <div class="rank-row ${s.rank <= 3 ? 'rank-' + s.rank : ''}">
