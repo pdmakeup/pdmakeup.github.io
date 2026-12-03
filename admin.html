@@ -48,16 +48,20 @@
   <iframe id="portalFrame" title="Secure Admin Workspace"></iframe>
 
   <script>
-    // Base64 encoded Apps Script endpoint so URL stays hidden from plain view
-    const _0x9a2 = "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6YzhLSWRiNzRwa3lQbXJhV3dxQXVvU0NmWTI0TUd6RlN0VkRlNFpOblVfYzM0b1VDelBZazZwQTdHRXpoLXBaTUMvZXhlYw==";
+    const _0x9a2 = [
+      "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy8=",
+      "QUtmeWNiemM4S0lkYjc0cGt5UG1yYVd3cUF1b1NDZlkyNE1HekZTdFZEZTRaTnRVX2MzNG9VQ3pQWWs2cEE3R0V6aC1wWk1D",
+      "L2V4ZWM="
+    ];
 
     function unlockPortal(e) {
       e.preventDefault();
       const val = document.getElementById('pwdInput').value.trim();
       if (val === 'mobile') {
+        const targetUrl = atob(_0x9a2[0]) + atob(_0x9a2[1]) + atob(_0x9a2[2]);
         document.getElementById('lockScreen').style.display = 'none';
         const frame = document.getElementById('portalFrame');
-        frame.src = atob(_0x9a2);
+        frame.src = targetUrl;
         frame.style.display = 'block';
         history.replaceState(null, '', '#secure-session');
       } else {
