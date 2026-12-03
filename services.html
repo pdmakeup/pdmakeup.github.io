@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parlour Services Catalog — PD International Makeup Academy</title>
+  <link rel="icon" type="image/png" href="Pdlogo2.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { --bg: #f6f3f5; --maroon: #7a1438; --soft: #f6e8ed; --text: #1d1d1f; --sub: #6e6e73; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .top-bar {
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 14px 0; margin-bottom: 28px;
+    }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+      background: #ffffff; border: 1px solid rgba(0,0,0,0.08); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text);
+    }
+    .btn-book {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 999px;
+      background: var(--maroon); color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none;
+    }
+    .hero-head {
+      background: #ffffff; border-radius: 36px; padding: 34px; margin-bottom: 24px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .cat-card {
+      background: #ffffff; border-radius: 36px; padding: 30px; margin-bottom: 22px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.04);
+    }
+    .cat-title { font-size: 21px; font-weight: 700; color: var(--maroon); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .sub-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sub); margin: 16px 0 12px; }
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .srv-tile {
+      background: #fbf9fa; border: 1px solid rgba(0,0,0,0.06); border-radius: 22px; padding: 16px 12px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; transition: transform 0.2s;
+    }
+    .srv-tile:hover { transform: translateY(-3px); background: #ffffff; box-shadow: 0 10px 24px rgba(122,20,56,0.08); }
+    .srv-icon {
+      width: 40px; height: 40px; border-radius: 14px; background: var(--soft); color: var(--maroon);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .srv-tile span { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-inner">
+      <a href="index.html" class="btn-back"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Back to Home</a>
+      <strong style="color:var(--maroon);font-size:15px;">PD INTERNATIONAL MAKEUP ACADEMY</strong>
+      <a href="https://wa.me/919068085233?text=Hello%2C%20I%20would%20like%20to%20book%20a%20parlour%20service." target="_blank" class="btn-book">Book Appointment</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-head">
+      <div>
+        <h1 style="font-size:28px;font-weight:700;margin-bottom:6px;">Complete Parlour Service Catalog</h1>
+        <p style="color:var(--sub);font-size:15px;">Explore our full range of Bridal Makeup, Hair, Skin, Facial, Nail Art & Spa services.</p>
+      </div>
+    </div>
+
+    <!-- MAKEUP -->
+    <div class="cat-card">
+      <h2 class="cat-title"><i data-lucide="crown"></i> Makeup Services</h2>
+      <div class="sub-label">Bridal Makeup</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Basic Bridal Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="camera"></i></div><span>HD Bridal Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wind"></i></div><span>Air Brush Bridal Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="award"></i></div><span>Signature Bridal Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Royal Signature Makeup</span></div>
+      </div>
+
+      <div class="sub-label">Engagement & Reception Makeup</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Basic Engagement Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="camera"></i></div><span>HD Engagement Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wind"></i></div><span>Air Brush Reception Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="award"></i></div><span>Signature Reception Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Royal Signature Reception</span></div>
+      </div>
+
+      <div class="sub-label">Party & Side Makeup</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Basic Party Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="camera"></i></div><span>HD Party Makeup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wind"></i></div><span>Air Brush Party Makeup</span></div>
+      </div>
+    </div>
+
+    <!-- HAIR -->
+    <div class="cat-card">
+      <h2 class="cat-title"><i data-lucide="scissors"></i> Hair Styling, Cutting & Treatments</h2>
+      <div class="sub-label">Hair Styling</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Temporary Straight</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flame"></i></div><span>Ironing</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="refresh-cw"></i></div><span>Temporary Curls</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="waves"></i></div><span>Temporary Crimping</span></div>
+      </div>
+
+      <div class="sub-label">Hair Cutting</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Straight Cut</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>U Cut</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>V Cut</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Front Cut</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Layer Cut</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Step Cut</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Layer With Step</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Baby Cut</span></div>
+      </div>
+
+      <div class="sub-label">Hair Treatments</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flask-conical"></i></div><span>Chemical Straightening (Rebonding & Keratin)</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="droplets"></i></div><span>Deep Conditioning</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="shield-check"></i></div><span>Hydra Damage Repair & Moisture</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Hair Botox for Shine & Frizz</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="heart-pulse"></i></div><span>Protein Treatment</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="leaf"></i></div><span>Scalp Treatment (Dandruff & Oiliness)</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="zap"></i></div><span>Laser Hair Treatment</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="droplets"></i></div><span>Hair Spa</span></div>
+      </div>
+    </div>
+
+    <!-- SKIN & FACIAL -->
+    <div class="cat-card">
+      <h2 class="cat-title"><i data-lucide="sun"></i> Skin Treatments, Facials & Bleaching</h2>
+      <div class="sub-label">Skin Therapy & Advanced Facials</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="zap"></i></div><span>Laser & Light Therapy</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Chemical Peels for Skin Brightening</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wind"></i></div><span>Oxygen Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="droplets"></i></div><span>Hydra Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Korean Hydra Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="plus-circle"></i></div><span>O3+ Facial</span></div>
+      </div>
+
+      <div class="sub-label">Herbal & Luxury Facials</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="leaf"></i></div><span>Herbal Cleanup</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="apple"></i></div><span>Natural Fruit Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sun"></i></div><span>Papaya Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Gold Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="gem"></i></div><span>Diamond Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="circle-dot"></i></div><span>Pearl Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flower-2"></i></div><span>Lotus Facial</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="leaf"></i></div><span>Herbal Bleach</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sun-dim"></i></div><span>D-Tan Treatment</span></div>
+      </div>
+    </div>
+
+    <!-- NAIL ART -->
+    <div class="cat-card">
+      <h2 class="cat-title"><i data-lucide="gem"></i> Nail Art & Extensions</h2>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Chrome Effect</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="star"></i></div><span>Glitter Effect</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wand-2"></i></div><span>Nail Filing & Shaping</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="palette"></i></div><span>Gel Polish</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="gem"></i></div><span>Gel Nail Extension</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Acrylic Nail Extension</span></div>
+      </div>
+    </div>
+
+    <!-- PRE-BRIDAL, MEHNDI, WAXING & OTHER -->
+    <div class="cat-card">
+      <h2 class="cat-title"><i data-lucide="flower-2"></i> Pre-Bridal, Mehndi, Waxing & Body Care</h2>
+      <div class="sub-label">Pre-Bridal & Mehndi</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="heart"></i></div><span>Complete Pre-Bridal Package</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Full Body Polishing</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flower-2"></i></div><span>Basic Mehndi</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flower-2"></i></div><span>Arabic Mehndi</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Bridal Mehndi</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="hand"></i></div><span>Manicure & Pedicure</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="smile"></i></div><span>Eyebrow, Upper Lips & Forehead</span></div>
+      </div>
+
+      <div class="sub-label">Waxing Varieties</div>
+      <div class="items-grid">
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Rica Wax</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Chocolate Wax</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Honey & Fruit Wax</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Hard & Soft Wax</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Hot & Cold Wax</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Bean & Laser Wax</span></div>
+        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Full Body Waxing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

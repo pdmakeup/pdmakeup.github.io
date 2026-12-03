@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Attendance — PD International Makeup Academy</title>
+  <link rel="icon" type="image/png" href="Pdlogo2.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { --bg: #f6f3f5; --maroon: #7a1438; --soft: #f6e8ed; --text: #1d1d1f; --sub: #6e6e73; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .top-bar {
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 14px 0; margin-bottom: 28px;
+    }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+      background: #ffffff; border: 1px solid rgba(0,0,0,0.08); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text);
+    }
+    .card {
+      background: #ffffff; border-radius: 38px; padding: 38px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.04); text-align: center;
+    }
+    .cal-icon {
+      width: 68px; height: 68px; border-radius: 24px; background: var(--soft); color: var(--maroon);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-inner">
+      <a href="index.html" class="btn-back"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Back to Home</a>
+      <strong style="color:var(--maroon);font-size:15px;">PD INTERNATIONAL MAKEUP ACADEMY</strong>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="cal-icon"><i data-lucide="calendar-days" style="width:32px;height:32px;"></i></div>
+      <h1 style="font-size:26px;font-weight:700;margin-bottom:10px;">Student Monthly Attendance Portal</h1>
+      <p style="color:var(--sub);font-size:15px;max-width:520px;margin:0 auto 24px;">
+        Calendar-based daily attendance tracking and monthly present day records will be connected here shortly.
+      </p>
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--maroon);color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;">
+        Return to Homepage
+      </a>
+    </div>
+  </div>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
