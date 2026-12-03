@@ -6,7 +6,7 @@
   <title>PD International Makeup Academy</title>
   <meta name="description" content="PD International Makeup Academy — Premier Beauty Parlour Services and Professional Makeup Education in Biharigarh, Saharanpur." />
 
-  <!-- Favicon (Round White Background Logo 2) -->
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="Pdlogo2.png" />
   <link rel="apple-touch-icon" href="Pdlogo2.png" />
 
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
-  <!-- Lucide Icons (UI Icons) -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -55,7 +55,7 @@
     .container {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
     /* Top Info Strip */
@@ -78,7 +78,7 @@
     .top-info-left {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
@@ -120,7 +120,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-light);
@@ -130,20 +130,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 78px;
-      gap: 16px;
+      height: 76px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand img {
-      height: 50px;
+      height: 46px;
       width: auto;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand-text {
@@ -153,14 +155,14 @@
 
     .brand-title {
       font-weight: 700;
-      font-size: 16.5px;
+      font-size: 15.5px;
       letter-spacing: -0.01em;
       color: var(--brand-maroon);
       line-height: 1.15;
     }
 
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-primary);
       letter-spacing: 0.08em;
@@ -171,7 +173,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       list-style: none;
     }
 
@@ -189,7 +191,6 @@
 
     .nav-link:hover { color: var(--brand-maroon); }
 
-    /* Dropdown Menu */
     .dropdown { position: relative; }
 
     .dropdown-menu {
@@ -234,7 +235,7 @@
     .btn-primary {
       background: var(--brand-maroon);
       color: #ffffff;
-      padding: 12px 24px;
+      padding: 11px 22px;
       border-radius: var(--radius-pill);
       font-size: 14px;
       font-weight: 600;
@@ -244,6 +245,7 @@
       transition: all 0.25s ease;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
@@ -257,7 +259,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #ffffff;
-      padding: 12px 24px;
+      padding: 11px 22px;
       border-radius: var(--radius-pill);
       font-size: 14px;
       font-weight: 600;
@@ -267,6 +269,7 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
       transition: all 0.25s ease;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-glass:hover {
@@ -279,24 +282,23 @@
       display: none;
       background: var(--bg-page);
       border: none;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    /* Full-Bleed Hero Banner with Left-to-Right Black Fade */
-    .hero-section {
-      padding: 24px 0 16px;
-    }
+    /* Full-Bleed Hero Banner (Auto-Rotating, No Arrows) */
+    .hero-section { padding: 22px 0 14px; }
 
     .hero-banner {
       position: relative;
       border-radius: var(--radius-xl);
       overflow: hidden;
-      min-height: 490px;
+      min-height: 480px;
       display: flex;
       align-items: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
@@ -317,14 +319,11 @@
       object-fit: cover;
       object-position: center right;
       opacity: 0;
-      transition: opacity 1s ease-in-out;
+      transition: opacity 1.1s ease-in-out;
     }
 
-    .hero-slide.active {
-      opacity: 1;
-    }
+    .hero-slide.active { opacity: 1; }
 
-    /* Left dark black overlay fading smoothly to transparent on right */
     .hero-gradient {
       position: absolute;
       inset: 0;
@@ -333,7 +332,7 @@
         90deg,
         rgba(10, 10, 12, 0.92) 0%,
         rgba(10, 10, 12, 0.78) 38%,
-        rgba(10, 10, 12, 0.35) 68%,
+        rgba(10, 10, 12, 0.34) 68%,
         rgba(10, 10, 12, 0.04) 100%
       );
     }
@@ -341,7 +340,7 @@
     .hero-content {
       position: relative;
       z-index: 3;
-      padding: 54px 52px;
+      padding: 50px 48px;
       max-width: 650px;
       color: #ffffff;
     }
@@ -355,7 +354,7 @@
     }
 
     .hero-title {
-      font-size: clamp(32px, 4.4vw, 52px);
+      font-size: clamp(28px, 4.4vw, 52px);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.08;
@@ -364,7 +363,7 @@
     }
 
     .hero-desc {
-      font-size: 16.5px;
+      font-size: 16px;
       color: rgba(255, 255, 255, 0.86);
       max-width: 490px;
       margin-bottom: 18px;
@@ -377,7 +376,7 @@
       font-size: 14px;
       font-weight: 600;
       color: #ffffff;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
     }
 
@@ -386,37 +385,8 @@
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-    }
-
-    .hero-nav-arrows {
-      position: absolute;
-      right: 24px;
-      bottom: 24px;
-      z-index: 4;
-      display: flex;
-      gap: 10px;
-    }
-
-    .hero-arrow {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(10px);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .hero-arrow:hover {
-      background: #ffffff;
-      color: #1d1d1f;
     }
 
     /* Quick Access Pill Strip */
@@ -424,16 +394,16 @@
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 14px;
-      margin: 22px 0 34px;
+      margin: 22px 0 32px;
     }
 
     .quick-card {
       background: var(--bg-card);
-      border-radius: 26px;
-      padding: 16px 14px;
+      border-radius: 24px;
+      padding: 15px 14px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       box-shadow: var(--shadow-apple);
       border: 1px solid var(--border-light);
       transition: all 0.25s ease;
@@ -446,9 +416,9 @@
     }
 
     .quick-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
       background: var(--brand-maroon-soft);
       color: var(--brand-maroon);
       display: flex;
@@ -465,7 +435,7 @@
     }
 
     /* Section Containers */
-    .section-block { margin-bottom: 34px; }
+    .section-block { margin-bottom: 32px; }
 
     .two-col-grid {
       display: grid;
@@ -476,16 +446,17 @@
     .apple-card {
       background: var(--bg-card);
       border-radius: var(--radius-xl);
-      padding: 32px;
+      padding: 30px;
       box-shadow: var(--shadow-apple);
       border: 1px solid var(--border-light);
+      position: relative;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -525,20 +496,20 @@
     .mini-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
+      gap: 11px;
     }
 
     .mini-tile {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 16px 8px;
+      padding: 15px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       transition: all 0.22s ease;
     }
 
@@ -550,9 +521,9 @@
     }
 
     .mini-tile-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 15px;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
       background: var(--brand-maroon-soft);
       color: var(--brand-maroon);
       display: flex;
@@ -571,7 +542,7 @@
     .about-full-grid {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
-      gap: 34px;
+      gap: 32px;
       align-items: center;
     }
 
@@ -592,63 +563,76 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin: 20px 0 24px;
+      margin: 18px 0 22px;
     }
 
     .about-stat {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       border-radius: 20px;
-      padding: 14px;
+      padding: 13px;
     }
 
     .about-stat strong {
       display: block;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--brand-maroon);
     }
 
     .about-stat span {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-secondary);
     }
 
-    /* Horizontal 4-Card Carousel (Best Artists & Studio Showcase) */
-    .carousel-controls {
+    /* Carousel Wrapper with Left/Right Edge Floating Arrows + Touch Swipe */
+    .carousel-wrapper {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
+      touch-action: pan-y;
     }
 
-    .circle-arrow-btn {
-      width: 38px;
-      height: 38px;
+    .edge-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 15;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1px solid var(--border-light);
-      background: var(--bg-page);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--text-primary);
-      display: inline-flex;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
 
-    .circle-arrow-btn:hover {
+    .edge-arrow-btn:hover {
       background: var(--brand-maroon);
       color: #ffffff;
+      transform: translateY(-50%) scale(1.06);
     }
 
+    .edge-arrow-left { left: -16px; }
+    .edge-arrow-right { right: -16px; }
+
     .four-card-window {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     .person-card {
       background: var(--bg-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       border: 1px solid var(--border-light);
       text-align: center;
       transition: all 0.25s ease;
@@ -663,9 +647,9 @@
     .person-photo {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 24px;
+      border-radius: 22px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       background: #efe6ea;
       display: flex;
       align-items: center;
@@ -676,6 +660,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
     }
 
     .empty-avatar {
@@ -713,7 +698,7 @@
       margin-top: 2px;
     }
 
-    /* Live Monthly Test Results (Top 1 to 10) */
+    /* Live Monthly Test Results */
     .result-card {
       background: linear-gradient(145deg, #ffffff 0%, #fcf8fa 100%);
     }
@@ -751,14 +736,8 @@
       background: #ffffff;
       border: 1px solid var(--border-light);
       border-radius: 20px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.025);
-      transition: transform 0.2s ease;
-    }
-
-    .rank-row:hover {
-      transform: translateX(4px);
-      border-color: rgba(122, 20, 56, 0.2);
     }
 
     .rank-left {
@@ -768,11 +747,11 @@
     }
 
     .rank-badge {
-      width: 36px;
-      height: 36px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -786,7 +765,7 @@
     .rank-3 .rank-badge { background: linear-gradient(135deg, #e6b980, #eacda3); color: #450a1f; }
 
     .student-name {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -802,16 +781,16 @@
 
     .empty-result-box {
       text-align: center;
-      padding: 40px 20px;
+      padding: 36px 20px;
       background: var(--bg-subtle);
       border-radius: var(--radius-lg);
       border: 1px dashed rgba(122, 20, 56, 0.25);
       color: var(--text-secondary);
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 500;
     }
 
-    /* Gallery & Student Reviews (10 Loop) */
+    /* Gallery & Student Reviews (Auto-Scroll + Side Arrows + Photos) */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -835,14 +814,15 @@
     .gallery-item:hover img { transform: scale(1.05); }
 
     .testimonial-box {
+      width: 100%;
       background: var(--bg-subtle);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: 26px 32px;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       border: 1px solid var(--border-light);
-      min-height: 165px;
+      min-height: 175px;
     }
 
     .testimonial-avatar {
@@ -850,6 +830,7 @@
       height: 72px;
       border-radius: 50%;
       object-fit: cover;
+      object-position: top center;
       flex-shrink: 0;
       border: 3px solid #ffffff;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
@@ -866,15 +847,15 @@
     .cta-banner {
       background: #ffffff;
       border-radius: var(--radius-xl);
-      padding: 28px 36px;
+      padding: 28px 34px;
       box-shadow: var(--shadow-apple);
       border: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .whatsapp-pill {
@@ -907,15 +888,15 @@
     .footer {
       background: var(--brand-maroon-dark);
       color: rgba(255, 255, 255, 0.85);
-      border-radius: 42px 42px 0 0;
-      padding: 56px 0 28px;
+      border-radius: 40px 40px 0 0;
+      padding: 50px 0 26px;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.75fr 0.9fr 1.2fr 0.8fr;
-      gap: 32px;
-      padding-bottom: 40px;
+      gap: 28px;
+      padding-bottom: 36px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -923,7 +904,7 @@
       color: #ffffff;
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .footer ul {
@@ -972,7 +953,7 @@
     }
 
     .footer-bottom {
-      padding-top: 22px;
+      padding-top: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -982,7 +963,7 @@
       color: rgba(255, 255, 255, 0.7);
     }
 
-    /* Responsive */
+    /* Mobile & Tablet Responsive Rules */
     @media (max-width: 1024px) {
       .two-col-grid,
       .about-full-grid { grid-template-columns: 1fr; }
@@ -992,19 +973,25 @@
     }
 
     @media (max-width: 768px) {
+      .container { padding: 0 14px; }
+      .apple-card { padding: 22px 18px; border-radius: 30px; }
+      .brand-title { font-size: 13.5px; }
+      .brand-sub { font-size: 10px; }
+      .btn-primary { padding: 9px 15px; font-size: 13px; }
       .nav-links {
         display: none;
         position: absolute;
-        top: 78px;
-        left: 16px;
-        right: 16px;
+        top: 76px;
+        left: 14px;
+        right: 14px;
         background: #ffffff;
         flex-direction: column;
         align-items: flex-start;
-        padding: 20px;
-        border-radius: 28px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        padding: 18px;
+        border-radius: 26px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
         border: 1px solid var(--border-light);
+        gap: 6px;
       }
       .nav-links.active { display: flex; }
       .dropdown-menu {
@@ -1013,19 +1000,24 @@
         opacity: 1;
         visibility: visible;
         box-shadow: none;
-        padding-left: 12px;
+        padding: 4px 0 4px 12px;
       }
       .mobile-menu-btn { display: inline-flex; }
-      .hero-banner { min-height: 440px; }
-      .hero-content { padding: 34px 24px; }
+      .hero-banner { min-height: 420px; border-radius: 30px; }
+      .hero-content { padding: 32px 22px; }
       .hero-gradient {
-        background: linear-gradient(180deg, rgba(10,10,12,0.88) 0%, rgba(10,10,12,0.65) 65%, rgba(10,10,12,0.35) 100%);
+        background: linear-gradient(180deg, rgba(10,10,12,0.88) 0%, rgba(10,10,12,0.68) 65%, rgba(10,10,12,0.35) 100%);
       }
-      .quick-grid { grid-template-columns: repeat(2, 1fr); }
-      .mini-grid { grid-template-columns: repeat(3, 1fr); }
-      .about-highlights,
-      .leaderboard-grid,
-      .gallery-grid { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .mini-grid { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+      .four-card-window { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .edge-arrow-btn { width: 36px; height: 36px; }
+      .edge-arrow-left { left: -10px; }
+      .edge-arrow-right { right: -10px; }
+      .about-highlights { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .leaderboard-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-box { flex-direction: column; text-align: center; padding: 24px 20px; }
       .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -1046,18 +1038,17 @@
         </a>
       </div>
 
-      <!-- Direct SVG Social Media Icons -->
       <div class="top-socials">
-        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram" title="Instagram">
+        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
         </a>
-        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube" title="YouTube">
+        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </a>
-        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook" title="Facebook">
+        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
         </a>
-        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="X" title="X (Twitter)">
+        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="X">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
       </div>
@@ -1076,7 +1067,6 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <!-- Home with Hidden Admin Popup on Hover -->
         <li class="dropdown">
           <a href="#home" class="nav-link">Home</a>
           <div class="dropdown-menu" style="min-width:170px;">
@@ -1093,7 +1083,6 @@
         <li><a href="#artists" class="nav-link">Best Artists</a></li>
         <li><a href="#gallery" class="nav-link">Gallery</a></li>
 
-        <!-- Student Dropdown -->
         <li class="dropdown">
           <span class="nav-link">
             Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
@@ -1125,10 +1114,10 @@
         <li><a href="#contact" class="nav-link">Contact Us</a></li>
       </ul>
 
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div style="display:flex;align-items:center;gap:8px;">
         <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
           <span>Register Now</span>
-          <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
         </a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
           <i data-lucide="menu" style="width:20px;height:20px;"></i>
@@ -1139,7 +1128,7 @@
 
   <main class="container">
 
-    <!-- Full-Bleed Hero Section with 5 Rotating Photos & Left Black Fade -->
+    <!-- Full-Bleed Hero Banner (Auto-Rotating, No Arrows) -->
     <section id="home" class="hero-section">
       <div class="hero-banner">
         <div class="hero-slides" id="heroSlides">
@@ -1170,47 +1159,38 @@
             <a href="https://wa.me/919068085233?text=Hello%20PD%20International%2C%20I%20would%20like%20to%20book%20a%20service." target="_blank" rel="noopener" class="btn-glass">Book Service</a>
           </div>
         </div>
-
-        <div class="hero-nav-arrows">
-          <button class="hero-arrow" onclick="changeHeroSlide(-1)" aria-label="Previous Slide">
-            <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
-          </button>
-          <button class="hero-arrow" onclick="changeHeroSlide(1)" aria-label="Next Slide">
-            <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
-          </button>
-        </div>
       </div>
 
       <!-- Quick Action Strip -->
       <div class="quick-grid">
         <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="quick-card">
-          <div class="quick-icon"><i data-lucide="graduation-cap" style="width:20px;height:20px;"></i></div>
+          <div class="quick-icon"><i data-lucide="graduation-cap" style="width:19px;height:19px;"></i></div>
           <span class="quick-label">Academy Registration</span>
         </a>
         <a href="#fees-card" onclick="alert('Student Fees Card portal will be connected soon.'); return false;" class="quick-card">
-          <div class="quick-icon"><i data-lucide="credit-card" style="width:20px;height:20px;"></i></div>
+          <div class="quick-icon"><i data-lucide="credit-card" style="width:19px;height:19px;"></i></div>
           <span class="quick-label">Check Fees Card</span>
         </a>
         <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="quick-card">
-          <div class="quick-icon"><i data-lucide="clipboard-check" style="width:20px;height:20px;"></i></div>
+          <div class="quick-icon"><i data-lucide="clipboard-check" style="width:19px;height:19px;"></i></div>
           <span class="quick-label">Online Test Portal</span>
         </a>
         <a href="attendance.html" class="quick-card">
-          <div class="quick-icon"><i data-lucide="calendar-check" style="width:20px;height:20px;"></i></div>
+          <div class="quick-icon"><i data-lucide="calendar-check" style="width:19px;height:19px;"></i></div>
           <span class="quick-label">Student Attendance</span>
         </a>
         <a href="#results" class="quick-card">
-          <div class="quick-icon"><i data-lucide="trophy" style="width:20px;height:20px;"></i></div>
+          <div class="quick-icon"><i data-lucide="trophy" style="width:19px;height:19px;"></i></div>
           <span class="quick-label">Test Leaderboard</span>
         </a>
         <a href="#contact" class="quick-card">
-          <div class="quick-icon"><i data-lucide="map-pin" style="width:20px;height:20px;"></i></div>
+          <div class="quick-icon"><i data-lucide="map-pin" style="width:19px;height:19px;"></i></div>
           <span class="quick-label">Visit Location</span>
         </a>
       </div>
     </section>
 
-    <!-- Full-Width About Us Section -->
+    <!-- Full-Width About Us Section (Founder Preeti Dhiman & Co-Founder Shubham Kabeer) -->
     <section id="about" class="section-block">
       <div class="apple-card about-full-grid">
         <div class="about-img">
@@ -1218,14 +1198,14 @@
         </div>
         <div>
           <span class="person-badge" style="margin-bottom:10px;">About Us</span>
-          <h2 class="card-title" style="font-size:28px;margin-bottom:12px;">About PD International Makeup Academy</h2>
-          <p style="font-size:15.5px;color:var(--text-secondary);margin-bottom:10px;">
-            Located in Biharigarh, Saharanpur, PD International Makeup Academy blends a luxury client beauty studio with a structured professional training academy. Under the mentorship of Preeti Dhiman, we focus on modern bridal artistry, advanced skin aesthetics, and hands-on career education.
+          <h2 class="card-title" style="font-size:26px;margin-bottom:12px;">About PD International Makeup Academy</h2>
+          <p style="font-size:15px;color:var(--text-secondary);margin-bottom:10px;">
+            Located in Biharigarh, Saharanpur, PD International Makeup Academy blends a luxury client beauty studio with certified professional education. Founded by <strong>Preeti Dhiman</strong> (Founder & Lead Makeup Artist) and expanded into a modern market-leading brand with <strong>Shubham Kabeer</strong> (Co-Founder & Managing Director), we bring together creative artistry and structured digital academy management.
           </p>
           <div class="about-highlights">
             <div class="about-stat">
               <strong>Certified</strong>
-              <span>Professional Courses</span>
+              <span>Academy Courses</span>
             </div>
             <div class="about-stat">
               <strong>Modern</strong>
@@ -1245,7 +1225,6 @@
 
     <!-- Parlour Services & Academy Courses -->
     <section class="section-block two-col-grid">
-      <!-- Parlour Services -->
       <div id="services" class="apple-card">
         <div class="card-header">
           <div>
@@ -1300,7 +1279,6 @@
         </div>
       </div>
 
-      <!-- Academy Courses -->
       <div id="courses" class="apple-card">
         <div class="card-header">
           <div>
@@ -1356,45 +1334,43 @@
       </div>
     </section>
 
-    <!-- All-Time Best Artists (Preeti Dhiman + Top 5 Students, 4 Visible + Arrow Slide) -->
+    <!-- All-Time Best Artists (Side Arrows + Touch Swipe) -->
     <section id="artists" class="section-block">
       <div class="apple-card">
         <div class="card-header">
           <div>
             <h2 class="card-title">All-Time Best Artists</h2>
-            <p class="card-subtitle">Celebrating our lead mentor and top-performing academy artists</p>
-          </div>
-          <div class="carousel-controls">
-            <button class="circle-arrow-btn" onclick="slideArtists(-1)" aria-label="Previous Artist">
-              <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
-            </button>
-            <button class="circle-arrow-btn" onclick="slideArtists(1)" aria-label="Next Artist">
-              <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
-            </button>
+            <p class="card-subtitle">Celebrating our lead educator and top-performing academy artists</p>
           </div>
         </div>
-        <div class="four-card-window" id="artistsWindow"></div>
+        <div class="carousel-wrapper" id="artistsSwipeArea">
+          <button class="edge-arrow-btn edge-arrow-left" onclick="slideArtists(-1)" aria-label="Previous Artist">
+            <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
+          </button>
+          <div class="four-card-window" id="artistsWindow"></div>
+          <button class="edge-arrow-btn edge-arrow-right" onclick="slideArtists(1)" aria-label="Next Artist">
+            <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Studio & Equipment Showcase (No "Our Team" Heading — Starts with Preeti Dhiman + Studio Machines) -->
+    <!-- Studio & Equipment Showcase (Side Arrows + Touch Swipe, No Heading) -->
     <section class="section-block">
       <div class="apple-card">
-        <div class="card-header" style="justify-content:flex-end;margin-bottom:16px;">
-          <div class="carousel-controls">
-            <button class="circle-arrow-btn" onclick="slideStudio(-1)" aria-label="Previous Item">
-              <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
-            </button>
-            <button class="circle-arrow-btn" onclick="slideStudio(1)" aria-label="Next Item">
-              <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
-            </button>
-          </div>
+        <div class="carousel-wrapper" id="studioSwipeArea">
+          <button class="edge-arrow-btn edge-arrow-left" onclick="slideStudio(-1)" aria-label="Previous Item">
+            <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
+          </button>
+          <div class="four-card-window" id="studioWindow"></div>
+          <button class="edge-arrow-btn edge-arrow-right" onclick="slideStudio(1)" aria-label="Next Item">
+            <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
+          </button>
         </div>
-        <div class="four-card-window" id="studioWindow"></div>
       </div>
     </section>
 
-    <!-- Live Monthly Test Leaderboard (Top 1 to 10) -->
+    <!-- Live Monthly Test Leaderboard -->
     <section id="results" class="section-block">
       <div class="apple-card result-card">
         <div class="card-header">
@@ -1420,7 +1396,7 @@
       </div>
     </section>
 
-    <!-- Gallery & Student Reviews (10 Infinite Loop Reviews, No Numbers) -->
+    <!-- Gallery & Student Reviews (Auto-Scroll + Photos + Side Arrows + Swipe) -->
     <section id="gallery" class="section-block two-col-grid">
       <div class="apple-card">
         <div class="card-header">
@@ -1446,17 +1422,17 @@
             <h2 class="card-title">What Our Students Say</h2>
             <p class="card-subtitle">Verified experiences from our academy learners</p>
           </div>
-          <div class="carousel-controls">
-            <button class="circle-arrow-btn" onclick="changeReview(-1)" aria-label="Previous Review">
-              <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
-            </button>
-            <button class="circle-arrow-btn" onclick="changeReview(1)" aria-label="Next Review">
-              <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
-            </button>
-          </div>
         </div>
 
-        <div class="testimonial-box" id="reviewBox"></div>
+        <div class="carousel-wrapper" id="reviewSwipeArea">
+          <button class="edge-arrow-btn edge-arrow-left" onclick="changeReview(-1)" aria-label="Previous Review">
+            <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
+          </button>
+          <div class="testimonial-box" id="reviewBox"></div>
+          <button class="edge-arrow-btn edge-arrow-right" onclick="changeReview(1)" aria-label="Next Review">
+            <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1572,34 +1548,46 @@
       document.getElementById('navLinks').classList.toggle('active');
     });
 
-    // Hero 5-Photo Slideshow
+    // Touch Swipe Helper for Mobile & Tablets
+    function enableSwipe(elementId, onSwipeLeft, onSwipeRight) {
+      const el = document.getElementById(elementId);
+      let startX = 0;
+      el.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].screenX; }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - startX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) onSwipeLeft();
+          else onSwipeRight();
+        }
+      }, { passive: true });
+    }
+
+    // Hero 5-Photo Auto Slideshow (No Arrows)
     let currentHero = 0;
     const heroSlides = document.querySelectorAll('.hero-slide');
-    function showHeroSlide(index) {
-      heroSlides.forEach(s => s.classList.remove('active'));
-      currentHero = (index + heroSlides.length) % heroSlides.length;
+    setInterval(() => {
+      heroSlides[currentHero].classList.remove('active');
+      currentHero = (currentHero + 1) % heroSlides.length;
       heroSlides[currentHero].classList.add('active');
-    }
-    function changeHeroSlide(dir) {
-      showHeroSlide(currentHero + dir);
-    }
-    setInterval(() => changeHeroSlide(1), 5000);
+    }, 4500);
 
-    // All-Time Best Artists (Preeti Dhiman #1 + Top 5 Students with blank placeholder photos)
+    // All-Time Best Artists (Preeti Dhiman + 6 Senior Artists)
     const bestArtists = [
-      { name: 'Preeti Dhiman', role: 'Founder & Lead Makeup Artist', badge: 'Master Artist', photo: 'PreetiDhiman.jpeg' },
-      { name: 'Neelam', role: 'Bridal & Editorial Makeup', badge: 'Best Artist', photo: '' },
-      { name: 'Nishu', role: 'HD & Party Makeup', badge: 'Best Artist', photo: '' },
-      { name: 'Anushka', role: 'Skin & Bridal Artistry', badge: 'Best Artist', photo: '' },
-      { name: 'Nancy', role: 'Nail Art & Hair Styling', badge: 'Best Artist', photo: '' },
-      { name: 'Anjani', role: 'Glam & Reception Makeup', badge: 'Best Artist', photo: '' }
+      { name: 'Preeti Dhiman', role: 'Lead Makeup Artist & Educator', badge: 'Founder', photo: 'PreetiDhiman.jpeg' },
+      { name: 'Neelam', role: 'Mehandi and Bridal Makeup', badge: 'Best Artist', photo: 'Neelam.jpeg' },
+      { name: 'Nishu', role: 'HD Party Makeup & Hair Style', badge: 'Best Artist', photo: 'Nishu.jpeg' },
+      { name: 'Anushka', role: 'Nail Art & Bridal Artistry', badge: 'Best Artist', photo: 'Anushka.jpeg' },
+      { name: 'Nancy', role: 'HD Makeup & Hair Styling', badge: 'Best Artist', photo: 'Nancy.jpeg' },
+      { name: 'Kavita', role: 'Bridal Makeup & Party Makeup', badge: 'Best Artist', photo: 'Kavita.jpeg' },
+      { name: 'Sindhu', role: 'Makeup Artist & Body Massage', badge: 'Best Artist', photo: '' }
     ];
     let artistOffset = 0;
 
     function renderArtists() {
       const win = document.getElementById('artistsWindow');
+      const count = window.innerWidth <= 768 ? 2 : 4;
       const visible = [];
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < count; i++) {
         visible.push(bestArtists[(artistOffset + i) % bestArtists.length]);
       }
       win.innerHTML = visible.map(a => `
@@ -1622,10 +1610,11 @@
       renderArtists();
     }
     renderArtists();
+    enableSwipe('artistsSwipeArea', () => slideArtists(1), () => slideArtists(-1));
 
-    // Studio & Equipment Showcase (Starts with Preeti Dhiman + Salon Equipment)
+    // Studio & Equipment Showcase (Starts with Preeti Dhiman — Founder & Lead Makeup Artist)
     const studioItems = [
-      { name: 'Preeti Dhiman', role: 'Senior Makeup Artist & Educator', badge: 'Lead Mentor', photo: 'PreetiDhiman.jpeg' },
+      { name: 'Preeti Dhiman', role: 'Founder & Lead Makeup Artist', badge: 'Lead Mentor', photo: 'PreetiDhiman.jpeg' },
       { name: 'Luxury Salon Chairs', role: 'Ergonomic Hydraulic Styling Comfort', badge: 'Studio Comfort', photo: 'Red Salon Chair.png' },
       { name: 'Hydra Facial Machine', role: 'Advanced Skin Cleansing & Glow Tech', badge: 'Skin Equipment', photo: 'salon.png' },
       { name: 'UV Nail Art Station', role: 'Gel & Acrylic Extension Curing', badge: 'Nail Studio', photo: 'shopphoto1.jpeg' },
@@ -1635,8 +1624,9 @@
 
     function renderStudio() {
       const win = document.getElementById('studioWindow');
+      const count = window.innerWidth <= 768 ? 2 : 4;
       const visible = [];
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < count; i++) {
         visible.push(studioItems[(studioOffset + i) % studioItems.length]);
       }
       win.innerHTML = visible.map(item => `
@@ -1655,28 +1645,33 @@
       renderStudio();
     }
     renderStudio();
+    enableSwipe('studioSwipeArea', () => slideStudio(1), () => slideStudio(-1));
+    window.addEventListener('resize', () => { renderArtists(); renderStudio(); });
 
-    // 10 Student Reviews (Infinite Loop, No Numbers)
+    // 10 Student Reviews (With Photos + Auto-Scroll + Swipe)
     const studentReviews = [
-      { name: 'Neelam', text: 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.' },
-      { name: 'Nishu', text: 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.' },
-      { name: 'Anushka', text: 'From basic foundation matching to luxury HD bridal looks, the training environment here helped me master every detail.' },
-      { name: 'Nancy', text: 'The modern salon setup, Hydra facial training, and nail art sessions prepared me to handle real clients effortlessly.' },
-      { name: 'Anjani', text: 'Joining PD International was the best decision for my career. The monthly tests keep us sharp and confident.' },
-      { name: 'Damanjeet Kaur', text: 'Personal attention from faculty and step-by-step demonstrations made learning advanced hair chemical treatments very easy.' },
-      { name: 'Simran Kaur', text: 'I learned bridal makeup, saree draping, and professional client hygiene under one roof. Truly the best beauty academy.' },
-      { name: 'Reena Rana', text: 'The supportive atmosphere and live model practice sessions transformed my skills from beginner to certified artist.' },
-      { name: 'Prince Saini', text: 'Professional infrastructure, updated beauty machines, and structured modules make PD International stand out from every other institute.' },
-      { name: 'Vandana', text: 'Every session builds real confidence. I am proud to be trained at PD International Makeup Academy.' }
+      { name: 'Neelam', photo: 'Neelam.jpeg', text: 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.' },
+      { name: 'Nishu', photo: 'Nishu.jpeg', text: 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.' },
+      { name: 'Anushka', photo: 'Anushka.jpeg', text: 'From basic foundation matching to luxury HD bridal looks, the training environment here helped me master every detail.' },
+      { name: 'Nancy', photo: 'Nancy.jpeg', text: 'The modern salon setup, Hydra facial training, and nail art sessions prepared me to handle real clients effortlessly.' },
+      { name: 'Anjani', photo: 'Anjani.jpeg', text: 'Joining PD International was the best decision for my career. The monthly tests keep us sharp and confident.' },
+      { name: 'Damanjeet Kaur', photo: '', text: 'Personal attention from faculty and step-by-step demonstrations made learning advanced hair chemical treatments very easy.' },
+      { name: 'Simran Kaur', photo: '', text: 'I learned bridal makeup, saree draping, and professional client hygiene under one roof. Truly the best beauty academy.' },
+      { name: 'Reena Rana', photo: '', text: 'The supportive atmosphere and live model practice sessions transformed my skills from beginner to certified artist.' },
+      { name: 'Prince Saini', photo: '', text: 'Professional infrastructure, updated beauty machines, and structured modules make PD International stand out from every other institute.' },
+      { name: 'Vandana', photo: '', text: 'Every session builds real confidence. I am proud to be trained at PD International Makeup Academy.' }
     ];
     let reviewIdx = 0;
 
     function renderReview() {
       const r = studentReviews[reviewIdx];
       document.getElementById('reviewBox').innerHTML = `
-        <div class="empty-avatar" style="width:66px;height:66px;flex-shrink:0;background:var(--brand-maroon-soft);">
-          <i data-lucide="user" style="width:28px;height:28px;"></i>
-        </div>
+        ${r.photo
+          ? `<img src="${r.photo}" alt="${r.name}" class="testimonial-avatar" />`
+          : `<div class="empty-avatar" style="width:72px;height:72px;flex-shrink:0;background:var(--brand-maroon-soft);">
+               <i data-lucide="user" style="width:30px;height:30px;"></i>
+             </div>`
+        }
         <div>
           <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:10px;">“${r.text}”</p>
           <strong style="font-size:14.5px;color:var(--brand-maroon);">— ${r.name}</strong>
@@ -1690,8 +1685,10 @@
       renderReview();
     }
     renderReview();
+    enableSwipe('reviewSwipeArea', () => changeReview(1), () => changeReview(-1));
+    setInterval(() => changeReview(1), 4000);
 
-    // Live Google Sheet CSV Fetcher for Monthly Test Results (Top 1 to 10, Names & Ranks Only)
+    // Live Google Sheet CSV Fetcher for Monthly Test Results
     const CSV_URL = 'https://docs.google.com/spreadsheets/d/1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs/export?format=csv&gid=533629289';
 
     function parseCSV(str) {
@@ -1738,7 +1735,6 @@
             if (colD) testName = colD;
           }
 
-          // Extract numeric rank (handles emojis like "🥇 1" or "1")
           const cleanRank = colB.replace(/[^\d]/g, '');
           const rankNum = parseInt(cleanRank, 10);
           if (!isNaN(rankNum) && rankNum >= 1 && rankNum <= 10 && colD && colD.toLowerCase() !== 'name') {
