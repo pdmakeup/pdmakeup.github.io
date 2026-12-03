@@ -45,19 +45,12 @@
   </div>
 
   <script>
-    const _0x9a2 = [
-      "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy8=",
-      "QUtmeWNiemM4S0lkYjc0cGt5UG1yYVd3cUF1b1NDZlkyNE1HekZTdFZEZTRaTnRVX2MzNG9VQ3pQWWs2cEE3R0V6aC1wWk1D",
-      "L2V4ZWM="
-    ];
-
     function unlockPortal(e) {
       e.preventDefault();
       const val = document.getElementById('pwdInput').value.trim();
       if (val === 'mobile') {
         document.getElementById('unlockBtn').textContent = 'Opening Portal...';
-        const targetUrl = atob(_0x9a2[0]) + atob(_0x9a2[1]) + atob(_0x9a2[2]);
-        window.location.replace(targetUrl);
+        window.location.href = "https://script.google.com/macros/s/AKfycbzc8KIdb74pkyPmraWwqAuoSCfY24MGzFStVDe4ZNtU_c34oUCzPYk6pA7GEzh-pZMC/exec";
       } else {
         document.getElementById('errMsg').style.display = 'block';
         document.getElementById('pwdInput').value = '';
