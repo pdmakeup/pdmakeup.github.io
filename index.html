@@ -1712,7 +1712,7 @@
 
     lucide.createIcons();
 
-   // Live Google Sheet Fetcher via JSONP (Works 100% Online & Offline using sheet=Result)
+  // Live Google Sheet Fetcher via JSONP (Fixed headers=4 so Rank 1, 2, 3 always appear)
     const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
 
     window.handleSheetData = function(response) {
@@ -1721,14 +1721,23 @@
       const testDateEl = document.querySelector('#testDatePill span');
 
       try {
-        if (!response || !response.table || !response.table.rows) {
+        if (!response || !response.table) {
           throw new Error('Invalid sheet response');
         }
 
-        const rows = response.table.rows;
+        const colsHeader = response.table.cols || [];
+        const rows = response.table.rows || [];
         let testName = 'Monthly Test';
         let testDate = '';
         const topStudents = [];
+
+        colsHeader.forEach((c) => {
+          const lbl = (c && c.label) ? String(c.label) : '';
+          const dateMatch = lbl.match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
+          if (dateMatch) testDate = dateMatch[0];
+          const testMatch = lbl.match(/Monthly Test[^\n\r]*/i);
+          if (testMatch) testName = testMatch[0].replace(/\s*RESULT\s*Name\s*$/i, '').trim();
+        });
 
         rows.forEach((r) => {
           const cells = r.c || [];
@@ -1736,9 +1745,9 @@
             ? String(cells[idx].f || cells[idx].v).trim()
             : '';
 
-          const colB = getVal(1); // Rank or "Date"
-          const colC = getVal(2); // Registration No. or Date value
-          const colD = getVal(3); // Name or Test Name
+          const colB = getVal(1); // Rank (handles "🏆 1", "1", etc.)
+          const colC = getVal(2); // Registration No. or Date
+          const colD = getVal(3); // Student Name or Test Name
 
           if (colB.toLowerCase() === 'date') {
             if (colC) testDate = colC;
@@ -1780,7 +1789,7 @@
 
     function loadMonthlyResults() {
       const script = document.createElement('script');
-      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Result&tqx=responseHandler:handleSheetData`;
+      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Result&headers=4&tqx=responseHandler:handleSheetData`;
       script.onerror = () => {
         document.querySelector('#testNamePill span').textContent = 'Monthly Test';
         document.querySelector('#testDatePill span').textContent = 'Schedule';
