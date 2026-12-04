@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <style>
     :root {
@@ -303,6 +303,7 @@
       align-items: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
       background: #141416;
+      isolation: isolate;
     }
 
     .hero-slides {
@@ -320,6 +321,7 @@
       object-position: center right;
       opacity: 0;
       transition: opacity 1.1s ease-in-out;
+      will-change: opacity;
     }
 
     .hero-slide.active { opacity: 1; }
@@ -407,6 +409,7 @@
       box-shadow: var(--shadow-apple);
       border: 1px solid var(--border-light);
       transition: all 0.25s ease;
+      min-width: 0;
     }
 
     .quick-card:hover {
@@ -645,6 +648,7 @@
       text-align: center;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       user-select: none;
+      min-width: 0;
     }
 
     .person-card:hover {
@@ -708,9 +712,10 @@
       margin-top: 2px;
     }
 
-    /* Live Monthly Test Results */
+    /* Live Monthly Test Results (Top 3 Podium + Ranks 4-10) */
     .result-card {
       background: linear-gradient(145deg, #ffffff 0%, #fcf8fa 100%);
+      overflow: hidden;
     }
 
     .result-meta {
@@ -732,11 +737,69 @@
       gap: 6px;
     }
 
-    .leaderboard-grid {
+    .leaderboard-podium {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 8px 0 18px;
+    }
+
+    .podium-card {
+      min-width: 0;
+      min-height: 154px;
+      padding: 18px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.035);
+    }
+
+    .podium-card.first { background: linear-gradient(160deg, #fff9e8, #ffffff); border-color: rgba(215, 170, 65, 0.34); }
+    .podium-card.second { background: linear-gradient(160deg, #f5f7f9, #ffffff); border-color: rgba(145, 157, 170, 0.3); }
+    .podium-card.third { background: linear-gradient(160deg, #fbf1e8, #ffffff); border-color: rgba(184, 128, 75, 0.25); }
+
+    .podium-number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #402b0a;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+    }
+
+    .second .podium-number { color: #26313b; background: linear-gradient(135deg, #e0e4e8, #bcc4cc); }
+    .third .podium-number { color: #573719; background: linear-gradient(135deg, #e6b980, #eacda3); }
+
+    .podium-place {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .podium-name {
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .leaderboard-rest {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .rank-row {
@@ -746,8 +809,9 @@
       background: #ffffff;
       border: 1px solid var(--border-light);
       border-radius: 20px;
-      padding: 13px 18px;
+      padding: 12px 15px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.025);
+      min-width: 0;
     }
 
     .rank-left {
@@ -762,6 +826,7 @@
       border-radius: 50%;
       font-weight: 700;
       font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -770,14 +835,11 @@
       flex-shrink: 0;
     }
 
-    .rank-1 .rank-badge { background: linear-gradient(135deg, #f6d365, #fda085); color: #450a1f; }
-    .rank-2 .rank-badge { background: linear-gradient(135deg, #e0e4e8, #bcc4cc); color: #1d1d1f; }
-    .rank-3 .rank-badge { background: linear-gradient(135deg, #e6b980, #eacda3); color: #450a1f; }
-
     .student-name {
       font-size: 15px;
       font-weight: 600;
       color: var(--text-primary);
+      overflow-wrap: anywhere;
     }
 
     .rank-tag {
@@ -787,6 +849,7 @@
       background: var(--bg-page);
       padding: 4px 12px;
       border-radius: var(--radius-pill);
+      flex-shrink: 0;
     }
 
     .empty-result-box {
@@ -987,14 +1050,20 @@
 
     @media (max-width: 768px) {
       .container { padding: 0 14px; }
-      .apple-card { padding: 22px 16px; border-radius: 30px; }
+      .top-strip { font-size: 11px; }
+      .top-info-left { gap: 7px 13px; }
+      .top-info-item:first-child span { max-width: 245px; }
+      .nav-inner { height: 66px; }
+      .brand img { height: 40px; }
+      .apple-card { padding: 22px 16px; border-radius: 24px; }
+      .card-title { font-size: 20px; }
       .brand-title { font-size: 13.5px; }
       .brand-sub { font-size: 10px; }
       .btn-primary { padding: 9px 15px; font-size: 13px; }
       .nav-links {
         display: none;
         position: absolute;
-        top: 76px;
+        top: 66px;
         left: 14px;
         right: 14px;
         background: #ffffff;
@@ -1016,8 +1085,11 @@
         padding: 4px 0 4px 12px;
       }
       .mobile-menu-btn { display: inline-flex; }
-      .hero-banner { min-height: 420px; border-radius: 30px; }
+      .hero-section { padding-top: 14px; }
+      .hero-banner { min-height: 390px; border-radius: 30px; }
       .hero-content { padding: 32px 22px; }
+      .hero-title { font-size: clamp(27px, 8vw, 39px); }
+      .hero-desc { font-size: 14px; }
       .hero-gradient {
         background: linear-gradient(180deg, rgba(10,10,12,0.88) 0%, rgba(10,10,12,0.68) 65%, rgba(10,10,12,0.35) 100%);
       }
@@ -1029,10 +1101,30 @@
       .edge-arrow-left { left: -8px; }
       .edge-arrow-right { right: -8px; }
       .about-highlights { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .leaderboard-grid { grid-template-columns: 1fr; }
+      .leaderboard-podium { gap: 8px; }
+      .podium-card { min-height: 136px; padding: 14px 7px; border-radius: 17px; }
+      .podium-name { font-size: 13px; }
+      .podium-number { width: 36px; height: 36px; font-size: 15px; }
+      .leaderboard-rest { grid-template-columns: 1fr; }
+      .result-meta { width: 100%; }
+      .meta-pill { max-width: 100%; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .review-slide { flex-direction: column; text-align: center; padding: 24px 26px; }
+      .footer { border-radius: 28px 28px 0 0; }
       .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 380px) {
+      .brand-title { font-size: 12px; }
+      .brand-sub { font-size: 9px; }
+      .nav-inner > div .btn-primary { padding: 8px 10px; font-size: 11px; }
+      .leaderboard-podium { grid-template-columns: 1fr; }
+      .podium-card { min-height: 105px; }
+      .about-highlights { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -1133,7 +1225,7 @@
           <span>Register Now</span>
           <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
         </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-controls="navLinks" aria-expanded="false">
           <i data-lucide="menu" style="width:20px;height:20px;"></i>
         </button>
       </div>
@@ -1146,7 +1238,7 @@
     <section id="home" class="hero-section">
       <div class="hero-banner">
         <div class="hero-slides" id="heroSlides">
-          <img src="Hero1.jpeg" class="hero-slide active" alt="PD International Makeup Academy" />
+          <img src="Hero1.jpeg" class="hero-slide active" alt="PD International Makeup Academy" fetchpriority="high" decoding="async" />
           <img src="Hero2.jpeg" class="hero-slide" alt="Bridal Makeup Artistry" />
           <img src="Hero3.jpg" class="hero-slide" alt="Professional Academy Training" />
           <img src="Hero4.jpeg" class="hero-slide" alt="Luxury Beauty Services" />
@@ -1557,7 +1649,9 @@
   <script>
     // Mobile Menu
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      document.getElementById('navLinks').classList.toggle('active');
+      const nav = document.getElementById('navLinks');
+      const isOpen = nav.classList.toggle('active');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(isOpen));
     });
 
     // Hero 5-Photo Auto Slideshow
@@ -1710,10 +1804,69 @@
       if (!reviewPaused) scrollTrack('reviewTrack', 1);
     }, 4000);
 
-    lucide.createIcons();
+    window.addEventListener('load', () => {
+      if (window.lucide) window.lucide.createIcons();
+    }, { once: true });
 
-    // Live Google Sheet Fetcher via JSONP (Guaranteed Rank 1, 2, 3 extraction)
+    // Live Google Sheet Leaderboard (Shows Student Names Only — No Registration Numbers)
     const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
+
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+
+    const readCell = (cells, index) => {
+      const cell = cells[index];
+      if (!cell) return '';
+      const value = cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== ''
+        ? cell.f : cell.v;
+      return value === null || value === undefined ? '' : String(value).trim();
+    };
+
+    const getRankNumber = (value) => {
+      const match = String(value ?? '').match(/\d+/);
+      if (!match) return NaN;
+      const rank = Number(match[0]);
+      return Number.isInteger(rank) && rank >= 1 && rank <= 10 ? rank : NaN;
+    };
+
+    const renderLeaderboard = (rankMap) => {
+      const container = document.getElementById('leaderboardContainer');
+      const students = Object.keys(rankMap)
+        .map(key => ({ rank: Number(key), name: String(rankMap[key] || '').trim() }))
+        .filter(item => item.rank >= 1 && item.rank <= 10 && item.name)
+        .sort((a, b) => a.rank - b.rank);
+
+      if (!students.length) {
+        container.innerHTML = '<div class="empty-result-box">Upcoming monthly test results will be announced soon.</div>';
+        return;
+      }
+
+      const topThree = [1, 2, 3].map(rank => students.find(s => s.rank === rank)).filter(Boolean);
+      const podiumClass = { 1: 'first', 2: 'second', 3: 'third' };
+      const podium = topThree.map(s => `
+        <div class="podium-card ${podiumClass[s.rank]}">
+          <span class="podium-number">${s.rank}</span>
+          <span class="podium-place">${s.rank === 1 ? '1st Place' : s.rank === 2 ? '2nd Place' : '3rd Place'}</span>
+          <span class="podium-name">${escapeHTML(s.name)}</span>
+        </div>
+      `).join('');
+
+      const remaining = students.filter(s => s.rank > 3).map(s => `
+        <div class="rank-row">
+          <div class="rank-left">
+            <span class="rank-badge">#${s.rank}</span>
+            <span class="student-name">${escapeHTML(s.name)}</span>
+          </div>
+          <span class="rank-tag">Rank ${s.rank}</span>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        ${podium ? `<div class="leaderboard-podium">${podium}</div>` : ''}
+        ${remaining ? `<div class="leaderboard-rest">${remaining}</div>` : ''}
+      `;
+    };
 
     window.handleSheetData = function(response) {
       const container = document.getElementById('leaderboardContainer');
@@ -1721,115 +1874,101 @@
       const testDateEl = document.querySelector('#testDatePill span');
 
       try {
-        if (!response || !response.table) {
-          throw new Error('Invalid sheet response');
-        }
+        if (!response || !response.table) throw new Error('Invalid sheet response');
 
-        const colsHeader = response.table.cols || [];
+        const columns = response.table.cols || [];
         const rows = response.table.rows || [];
         let testName = 'Monthly Test';
         let testDate = '';
         const rankMap = {};
 
-        // 1. Extract Rows First (e.g., Rank 4..10 or 1..10)
-        rows.forEach((r) => {
-          const cells = r.c || [];
-          const getVal = (idx) => (cells[idx] && (cells[idx].f || cells[idx].v) !== null && (cells[idx].f || cells[idx].v) !== undefined)
-            ? String(cells[idx].f || cells[idx].v).trim()
-            : '';
-
-          const colB = getVal(1);
-          const colC = getVal(2);
-          const colD = getVal(3);
+        rows.forEach(row => {
+          const cells = row.c || [];
+          const colB = readCell(cells, 1); // Rank
+          const colC = readCell(cells, 2); // Registration No. or Date
+          const colD = readCell(cells, 3); // Student Name or Test Name
 
           if (colB.toLowerCase() === 'date') {
             if (colC) testDate = colC;
             if (colD) testName = colD.replace(/\bName\b/gi, '').trim();
+            return;
           }
 
-          const cleanRank = colB.replace(/[^\d]/g, '');
-          const rankNum = parseInt(cleanRank, 10);
-          if (!isNaN(rankNum) && rankNum >= 1 && rankNum <= 10 && colD && colD.toLowerCase() !== 'name') {
-            rankMap[rankNum] = colD;
+          const rank = getRankNumber(colB);
+          // Column D holds the student's Name (Column C is Registration No.)
+          const studentName = colD;
+          if (Number.isFinite(rank) && studentName && studentName.toLowerCase() !== 'name') {
+            rankMap[rank] = studentName;
           }
         });
 
-        // 2. Extract Date, Clean Test Name, and Merged Top Ranks (1, 2, 3) from Google Header Labels
-        const allHeaderText = colsHeader.map(c => (c && c.label) ? String(c.label) : '').join(' ');
-        const dateMatch = allHeaderText.match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
+        const headerText = columns.map(c => c && c.label ? String(c.label) : '').join(' ');
+        const dateMatch = headerText.match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
         if (dateMatch && !testDate) testDate = dateMatch[0];
 
-        const colDLabel = (colsHeader[3] && colsHeader[3].label) ? String(colsHeader[3].label) : '';
-        if (colDLabel) {
-          const nameMarker = colDLabel.search(/\bName\b/i);
-          if (nameMarker !== -1) {
-            const rawTitle = colDLabel.slice(0, nameMarker).replace(/\bRESULT\b/gi, '').trim();
-            if (rawTitle) testName = rawTitle;
-
-            const afterName = colDLabel.slice(nameMarker + 4).trim();
-            if (afterName && !rankMap[1]) {
-              const existingRanks = Object.keys(rankMap).map(Number);
-              const minExisting = existingRanks.length > 0 ? Math.min(...existingRanks) : 4;
-              const missingCount = Math.min(3, minExisting - 1);
-
-              if (missingCount > 0) {
-                const words = afterName.split(/\s+/);
-                let idx = 0;
-                for (let r = 1; r <= missingCount && idx < words.length; r++) {
-                  const remainingRanks = missingCount - r + 1;
-                  const remainingWords = words.length - idx;
-                  const take = (remainingWords > remainingRanks) ? 2 : 1;
-                  rankMap[r] = words.slice(idx, idx + take).join(' ');
-                  idx += take;
+        const nameHeader = columns[3] && columns[3].label ? String(columns[3].label) : '';
+        if (nameHeader) {
+          const marker = nameHeader.search(/\bName\b/i);
+          const cleanHeader = nameHeader.replace(/\bRESULT\b/gi, '').trim();
+          if (marker !== -1) {
+            const title = nameHeader.slice(0, marker).replace(/\bRESULT\b/gi, '').trim();
+            if (title) testName = title;
+            if (!rankMap[1]) {
+              const tail = nameHeader.slice(marker + 4).trim();
+              const existing = Object.keys(rankMap).map(Number);
+              const missing = Math.min(3, (existing.length ? Math.min(...existing) : 4) - 1);
+              if (tail && missing > 0) {
+                const words = tail.split(/\s+/);
+                let position = 0;
+                for (let rank = 1; rank <= missing && position < words.length; rank++) {
+                  const leftRanks = missing - rank + 1;
+                  const leftWords = words.length - position;
+                  const take = leftWords > leftRanks ? 2 : 1;
+                  rankMap[rank] = words.slice(position, position + take).join(' ');
+                  position += take;
                 }
               }
             }
-          } else {
-            const cleaned = colDLabel.replace(/\bRESULT\b/gi, '').trim();
-            if (cleaned) testName = cleaned;
+          } else if (cleanHeader) {
+            testName = cleanHeader;
           }
         }
 
         testNameEl.textContent = testName || 'Monthly Test';
         testDateEl.textContent = testDate || 'Latest Assessment';
-
-        const topStudents = Object.keys(rankMap)
-          .map(k => ({ rank: parseInt(k, 10), name: rankMap[k] }))
-          .filter(item => item.rank >= 1 && item.rank <= 10 && item.name)
-          .sort((a, b) => a.rank - b.rank);
-
-        if (topStudents.length === 0) {
-          container.innerHTML = `<div class="empty-result-box">Upcoming monthly test results will be announced soon.</div>`;
-          return;
-        }
-
-        container.innerHTML = `<div class="leaderboard-grid">` + topStudents.map(s => `
-          <div class="rank-row ${s.rank <= 3 ? 'rank-' + s.rank : ''}">
-            <div class="rank-left">
-              <span class="rank-badge">#${s.rank}</span>
-              <span class="student-name">${s.name}</span>
-            </div>
-            <span class="rank-tag">Rank ${s.rank}</span>
-          </div>
-        `).join('') + `</div>`;
-      } catch (err) {
+        renderLeaderboard(rankMap);
+      } catch (error) {
         testNameEl.textContent = 'Monthly Test';
         testDateEl.textContent = 'Schedule';
-        container.innerHTML = `<div class="empty-result-box">Upcoming monthly test results will be announced soon.</div>`;
+        container.innerHTML = '<div class="empty-result-box">Results could not be loaded right now. Please try again shortly.</div>';
       }
     };
 
     function loadMonthlyResults() {
       const script = document.createElement('script');
       script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Result&headers=4&tqx=responseHandler:handleSheetData`;
+      script.async = true;
       script.onerror = () => {
         document.querySelector('#testNamePill span').textContent = 'Monthly Test';
         document.querySelector('#testDatePill span').textContent = 'Schedule';
         document.getElementById('leaderboardContainer').innerHTML =
-          `<div class="empty-result-box">Upcoming monthly test results will be announced soon.</div>`;
+          '<div class="empty-result-box">Results could not be loaded right now. Please try again shortly.</div>';
       };
       document.body.appendChild(script);
     }
+
+    // Defer off-screen images for faster first display
+    document.querySelectorAll('img').forEach(img => {
+      if (!img.classList.contains('hero-slide') || !img.classList.contains('active')) {
+        img.loading = 'lazy';
+      }
+      img.decoding = 'async';
+    });
+
+    // Close mobile navigation after choosing a section
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active'));
+    });
 
     loadMonthlyResults();
   </script>
