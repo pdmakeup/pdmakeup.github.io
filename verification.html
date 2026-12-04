@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student & Certificate Verification — PD International Makeup Academy</title>
+  <meta name="description" content="Official Student and Certificate Verification Portal of PD International Makeup Academy." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Pdlogo2.png" />
+  <link rel="apple-touch-icon" href="Pdlogo2.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <style>
+    :root {
+      --bg-page: #f5f5f7;
+      --bg-card: #ffffff;
+      --brand-maroon: #7a1438;
+      --brand-maroon-soft: #f6e8ed;
+      --green-text: #1e7e4f;
+      --green-bg: #e7f6ee;
+      --green-border: #bfe6d1;
+      --red-text: #b42318;
+      --red-bg: #fef3f2;
+      --red-border: #fecdca;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border-light: rgba(0, 0, 0, 0.08);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Top Back Navigation */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--brand-maroon);
+      border-color: rgba(122, 20, 56, 0.25);
+    }
+
+    /* Main Verification Card */
+    .card {
+      background: var(--bg-card);
+      border-radius: 28px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border-light);
+      gap: 12px;
+    }
+
+    .portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .portal-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #f2f2f4;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .portal-brand h2 {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .portal-brand span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+      white-space: nowrap;
+    }
+
+    .status-pill.invalid {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .card-body {
+      padding: 36px 28px 30px;
+    }
+
+    .hero-center {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .award-emblem {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-center h1 {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .hero-center p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .reg-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid #d2d2d7;
+      font-size: 15.5px;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .reg-input:focus {
+      border-color: #1d1d1f;
+      box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
+    }
+
+    .verify-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      border: none;
+      background: #141416;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .verify-btn:hover {
+      background: #2c2c30;
+      transform: translateY(-1px);
+    }
+
+    .helper-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 14px;
+    }
+
+    .card-footer-secure {
+      background: #fafafa;
+      border-top: 1px solid var(--border-light);
+      padding: 20px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .secure-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .secure-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Result Card */
+    .result-card {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .verified-banner {
+      text-align: center;
+      padding: 32px 24px 26px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .shield-circle {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--green-bg);
+      color: var(--green-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shield-circle.invalid {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .verified-banner h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--green-text);
+      margin-bottom: 6px;
+    }
+
+    .verified-banner h2.invalid {
+      color: var(--red-text);
+    }
+
+    .verified-banner p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .details-list {
+      padding: 8px 28px 12px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-light);
+      gap: 16px;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-key {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .detail-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .valid-badge {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .result-footer-note {
+      border-top: 1px solid var(--border-light);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: #fafafa;
+    }
+
+    @media (max-width: 600px) {
+      .card-top-bar { padding: 16px 18px; }
+      .card-body { padding: 28px 18px 24px; }
+      .details-list { padding: 6px 18px 10px; }
+      .hero-center h1 { font-size: 21px; }
+      .detail-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .detail-val { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <!-- Back to Home -->
+    <div class="top-nav">
+      <a href="index.html" class="back-link">
+        <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
+        <span>Back to Academy Home</span>
+      </a>
+    </div>
+
+    <!-- Verification Search Card -->
+    <div class="card">
+      <div class="card-top-bar">
+        <div class="portal-brand">
+          <div class="portal-icon-box">
+            <i data-lucide="graduation-cap" style="width:20px;height:20px;"></i>
+          </div>
+          <div>
+            <h2>PD INTERNATIONAL</h2>
+            <span>MAKEUP ACADEMY</span>
+          </div>
+        </div>
+        <span class="status-pill">Official Portal</span>
+      </div>
+
+      <div class="card-body">
+        <div class="hero-center">
+          <div class="award-emblem">
+            <i data-lucide="award" style="width:36px;height:36px;"></i>
+          </div>
+          <h1>Student & Certificate Verification</h1>
+          <p>Verify the authenticity of a student or certificate issued by PD International Makeup Academy.</p>
+        </div>
+
+        <form id="verifyForm" class="form-group">
+          <label for="regInput" class="form-label">Enter Your Registration Number</label>
+          <input
+            type="text"
+            id="regInput"
+            class="reg-input"
+            placeholder="e.g. 2601 0718 3040"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="verify-btn">
+            <span>Verify Record</span>
+            <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
+          </button>
+        </form>
+
+        <p class="helper-note">Please enter the registration number as printed on your ID card or certificate.</p>
+      </div>
+
+      <div class="card-footer-secure">
+        <i data-lucide="shield-check" style="width:18px;height:18px;color:var(--text-secondary);"></i>
+        <div class="secure-title">Secure Student & Certificate Verification</div>
+        <div class="secure-sub">Official verification system of PD International Makeup Academy</div>
+        <div class="secure-sub">© 2026 PD International Makeup Academy</div>
+      </div>
+    </div>
+
+    <!-- Verification Result Card -->
+    <div class="card result-card" id="resultCard">
+      <div class="card-top-bar">
+        <strong style="font-size:15.5px;">Verification Result</strong>
+        <span class="status-pill" id="resultTopPill">
+          <i data-lucide="check-circle-2" style="width:13px;height:13px;"></i>
+          <span>Verified</span>
+        </span>
+      </div>
+
+      <div id="resultContent"></div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      if (window.lucide) window.lucide.createIcons();
+    }, { once: true });
+
+    // Sample verified database (We will connect your live Google Sheet here next)
+    const studentDatabase = {
+      '260107183040': {
+        name: 'Priti Devi',
+        regFormatted: '2601 0718 3040',
+        course: 'Professional Makeup',
+        academy: 'PD International Makeup Academy',
+        status: 'Valid'
+      }
+    };
+
+    const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+
+    document.getElementById('verifyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const rawInput = document.getElementById('regInput').value.trim();
+      const cleanReg = rawInput.replace(/\s+/g, '');
+      const resultCard = document.getElementById('resultCard');
+      const resultTopPill = document.getElementById('resultTopPill');
+      const resultContent = document.getElementById('resultContent');
+
+      const record = studentDatabase[cleanReg];
+
+      if (record) {
+        resultTopPill.className = 'status-pill';
+        resultTopPill.innerHTML = `<i data-lucide="check-circle-2" style="width:13px;height:13px;"></i><span>Verified</span>`;
+
+        resultContent.innerHTML = `
+          <div class="verified-banner">
+            <div class="shield-circle">
+              <i data-lucide="shield-check" style="width:28px;height:28px;"></i>
+            </div>
+            <h2>Record Verified</h2>
+            <p>This student record is officially registered with PD International Makeup Academy.</p>
+          </div>
+          <div class="details-list">
+            <div class="detail-row">
+              <span class="detail-key">Student Name</span>
+              <span class="detail-val">${escapeHTML(record.name)}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-key">Registration No.</span>
+              <span class="detail-val">${escapeHTML(record.regFormatted)}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-key">Course</span>
+              <span class="detail-val">${escapeHTML(record.course)}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-key">Academy</span>
+              <span class="detail-val">${escapeHTML(record.academy)}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-key">Record Status</span>
+              <span class="valid-badge">${escapeHTML(record.status)}</span>
+            </div>
+          </div>
+          <div class="result-footer-note">
+            This record is available in the official academy database.
+          </div>
+        `;
+      } else {
+        resultTopPill.className = 'status-pill invalid';
+        resultTopPill.innerHTML = `<i data-lucide="x-circle" style="width:13px;height:13px;"></i><span>Not Found</span>`;
+
+        resultContent.innerHTML = `
+          <div class="verified-banner">
+            <div class="shield-circle invalid">
+              <i data-lucide="shield-alert" style="width:28px;height:28px;"></i>
+            </div>
+            <h2 class="invalid">Record Not Found</h2>
+            <p>No student or certificate record matched registration number <strong>${escapeHTML(rawInput)}</strong>.</p>
+          </div>
+          <div class="result-footer-note">
+            Please double-check the registration number or contact PD International Makeup Academy at +91 90680 85233.
+          </div>
+        `;
+      }
+
+      resultCard.classList.add('show');
+      if (window.lucide) window.lucide.createIcons();
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
