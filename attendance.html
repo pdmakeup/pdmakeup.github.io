@@ -4,55 +4,705 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Attendance — PD International Makeup Academy</title>
+  <meta name="description" content="Official Monthly Student Attendance Portal of PD International Makeup Academy." />
+
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="Pdlogo2.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="apple-touch-icon" href="Pdlogo2.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
   <style>
-    :root { --bg: #f6f3f5; --maroon: #7a1438; --soft: #f6e8ed; --text: #1d1d1f; --sub: #6e6e73; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    :root {
+      --bg-page: #f6f3f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #fbf9fa;
+      --brand-maroon: #7a1438;
+      --brand-maroon-dark: #450a1f;
+      --brand-maroon-soft: #f6e8ed;
+
+      --green-text: #157347;
+      --green-bg: #e7f6ee;
+      --green-border: #bfe6d1;
+
+      --red-text: #b42318;
+      --red-bg: #fef3f2;
+      --red-border: #fecdca;
+
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --holiday-text: #5b21b6;
+      --holiday-bg: #f3e8ff;
+      --holiday-border: #ddd6fe;
+
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border-light: rgba(0, 0, 0, 0.07);
+      --shadow-apple: 0 12px 36px rgba(0, 0, 0, 0.045);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      padding: 22px 16px 54px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
     .top-bar {
-      background: rgba(255,255,255,0.88); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 100;
-      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 14px 0; margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .top-inner { display: flex; align-items: center; justify-content: space-between; }
-    .btn-back {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
-      background: #ffffff; border: 1px solid rgba(0,0,0,0.08); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text);
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      background: #ffffff;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s ease;
     }
-    .card {
-      background: #ffffff; border-radius: 38px; padding: 38px;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.04); text-align: center;
+
+    .back-link:hover {
+      color: var(--brand-maroon);
+      transform: translateY(-1px);
     }
-    .cal-icon {
-      width: 68px; height: 68px; border-radius: 24px; background: var(--soft); color: var(--maroon);
-      display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      color: var(--brand-maroon);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+    }
+
+    /* Header Card */
+    .header-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-apple);
+      border: 1px solid var(--border-light);
+      margin-bottom: 22px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-row img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .header-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .month-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-maroon);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(122, 20, 56, 0.22);
+    }
+
+    /* Search & Legend Bar */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 380px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #d2d2d7;
+      background: var(--bg-subtle);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--brand-maroon);
+      box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1);
+    }
+
+    .legend-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .legend-p { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .legend-a { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .legend-h { background: var(--holiday-bg); color: var(--holiday-text); border: 1px solid var(--holiday-border); }
+    .legend-n { background: #f2f2f5; color: var(--text-secondary); border: 1px solid var(--border-light); }
+
+    /* Student Cards Grid */
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .student-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-apple);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(122, 20, 56, 0.08);
+    }
+
+    .student-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .student-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: var(--brand-maroon-soft);
+      color: var(--brand-maroon);
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .student-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .student-reg {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pct-badge {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .pct-high { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .pct-mid { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .pct-low { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+
+    /* Day-by-Day Attendance Grid (1 to End of Month) */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .day-cell {
+      border-radius: 11px;
+      padding: 6px 2px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: 1px solid transparent;
+    }
+
+    .day-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-status {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .day-present {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .day-absent {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .day-holiday {
+      background: var(--holiday-bg);
+      color: var(--holiday-text);
+      border-color: var(--holiday-border);
+    }
+
+    .day-holiday .day-status {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .day-na {
+      background: #f5f5f7;
+      color: #9e9ea4;
+      border-color: rgba(0, 0, 0, 0.04);
+    }
+
+    .state-box {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px dashed rgba(122, 20, 56, 0.25);
+    }
+
+    @media (max-width: 900px) {
+      .students-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .header-card { padding: 22px 16px; border-radius: 24px; }
+      .header-title { font-size: 20px; }
+      .student-card { padding: 18px 14px; border-radius: 22px; }
+      .days-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+      .day-holiday .day-status { font-size: 7.5px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
-    <div class="container top-inner">
-      <a href="index.html" class="btn-back"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Back to Home</a>
-      <strong style="color:var(--maroon);font-size:15px;">PD INTERNATIONAL MAKEUP ACADEMY</strong>
-    </div>
-  </div>
-
   <div class="container">
-    <div class="card">
-      <div class="cal-icon"><i data-lucide="calendar-days" style="width:32px;height:32px;"></i></div>
-      <h1 style="font-size:26px;font-weight:700;margin-bottom:10px;">Student Monthly Attendance Portal</h1>
-      <p style="color:var(--sub);font-size:15px;max-width:520px;margin:0 auto 24px;">
-        Calendar-based daily attendance tracking and monthly present day records will be connected here shortly.
-      </p>
-      <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--maroon);color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;">
-        Return to Homepage
+    <!-- Top Navigation -->
+    <div class="top-bar">
+      <a href="index.html" class="back-link">
+        <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
+        <span>Back to Academy Home</span>
       </a>
+      <div class="live-badge">
+        <i data-lucide="calendar-check" style="width:15px;height:15px;"></i>
+        <span>Official Attendance Portal</span>
+      </div>
     </div>
+
+    <!-- Header & Search Card -->
+    <section class="header-card">
+      <div class="header-top">
+        <div class="brand-row">
+          <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.png';" alt="PD Logo" />
+          <div>
+            <h1 class="header-title">Monthly Student Attendance</h1>
+            <p class="header-sub">PD International Makeup Academy • Live Attendance Record</p>
+          </div>
+        </div>
+
+        <div class="month-pill" id="monthYearBadge">
+          <i data-lucide="calendar" style="width:16px;height:16px;"></i>
+          <span>Loading Period...</span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <i data-lucide="search" style="width:16px;height:16px;"></i>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by student name or last 4 digits..."
+          />
+        </div>
+
+        <div class="legend-group">
+          <span class="legend-item legend-p">✔ Present</span>
+          <span class="legend-item legend-a">✖ Absent</span>
+          <span class="legend-item legend-h">Holiday</span>
+          <span class="legend-item legend-n">— Not Joined</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attendance Cards Container -->
+    <section id="attendanceContainer">
+      <div class="state-box">Loading monthly attendance records...</div>
+    </section>
   </div>
 
-  <script>lucide.createIcons();</script>
+  <script>
+    const ATTENDANCE_SHEET_ID = '148cRtDcZcdFZQpqgyUfAulOMLN7YufS16djgWQn_viU';
+    let allStudents = [];
+    let totalDaysInMonth = 31;
+    let activeDateColumns = {}; // Maps day number (1..31) -> column index in sheet
+
+    window.addEventListener('load', () => {
+      if (window.lucide) window.lucide.createIcons();
+    }, { once: true });
+
+    const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+
+    const readCell = (cells, index) => {
+      const cell = cells[index];
+      if (!cell) return '';
+      const val = (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '')
+        ? cell.f : cell.v;
+      return val === null || val === undefined ? '' : String(val).trim();
+    };
+
+    // Mask Registration Number to show ONLY last 4 digits: "XXXX XXXX 7378"
+    function maskRegNumber(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length >= 4) {
+        return `XXXX XXXX ${digits.slice(-4)}`;
+      }
+      const trimmed = String(raw || '').trim();
+      return trimmed ? `XXXX XXXX ${trimmed.slice(-4)}` : 'XXXX XXXX ----';
+    }
+
+    // Calculate exact days in given Month Name & Year (e.g., October 2026 -> 31, Feb 2026 -> 28)
+    function getDaysInMonth(monthName, yearStr) {
+      const months = {
+        january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+        july: 7, august: 8, september: 9, october: 10, november: 11, december: 12
+      };
+      const m = months[String(monthName || '').trim().toLowerCase()];
+      const y = parseInt(yearStr, 10) || new Date().getFullYear();
+      if (!m) return 31;
+      return new Date(y, m, 0).getDate();
+    }
+
+    function getPercentageClass(pctStr) {
+      const num = parseFloat(String(pctStr || '').replace('%', ''));
+      if (isNaN(num)) return 'pct-mid';
+      if (num >= 75) return 'pct-high';
+      if (num >= 50) return 'pct-mid';
+      return 'pct-low';
+    }
+
+    function renderStudents(list) {
+      const container = document.getElementById('attendanceContainer');
+
+      if (!list.length) {
+        container.innerHTML = '<div class="state-box">No matching student attendance record found.</div>';
+        return;
+      }
+
+      container.innerHTML = `<div class="students-grid">${list.map(st => {
+        const initials = st.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'PD';
+        const pctClass = getPercentageClass(st.percentage);
+
+        let daysHTML = '';
+        for (let day = 1; day <= totalDaysInMonth; day++) {
+          const colIdx = activeDateColumns[day];
+          if (colIdx === undefined) {
+            // Date column is missing in sheet -> Parlour Holiday
+            daysHTML += `
+              <div class="day-cell day-holiday" title="Day ${day}: Holiday">
+                <span class="day-num">${day}</span>
+                <span class="day-status">Holiday</span>
+              </div>
+            `;
+          } else {
+            const mark = (st.days[day] || '').trim();
+            if (mark.includes('✔') || mark.toLowerCase() === 'p' || mark.toLowerCase() === 'present') {
+              daysHTML += `
+                <div class="day-cell day-present" title="Day ${day}: Present">
+                  <span class="day-num">${day}</span>
+                  <span class="day-status">✔</span>
+                </div>
+              `;
+            } else if (mark.includes('✖') || mark.includes('✘') || mark.toLowerCase() === 'a' || mark.toLowerCase() === 'absent') {
+              daysHTML += `
+                <div class="day-cell day-absent" title="Day ${day}: Absent">
+                  <span class="day-num">${day}</span>
+                  <span class="day-status">✖</span>
+                </div>
+              `;
+            } else {
+              daysHTML += `
+                <div class="day-cell day-na" title="Day ${day}: Not Enrolled / Blank">
+                  <span class="day-num">${day}</span>
+                  <span class="day-status">—</span>
+                </div>
+              `;
+            }
+          }
+        }
+
+        return `
+          <article class="student-card">
+            <div class="student-top">
+              <div class="student-identity">
+                <div class="avatar-circle">${escapeHTML(initials)}</div>
+                <div>
+                  <h2 class="student-name">${escapeHTML(st.name)}</h2>
+                  <div class="student-reg">${escapeHTML(st.maskedReg)}</div>
+                </div>
+              </div>
+              <div class="pct-badge ${pctClass}">
+                ${escapeHTML(st.percentage || '0%')}
+              </div>
+            </div>
+
+            <div class="days-grid">
+              ${daysHTML}
+            </div>
+          </article>
+        `;
+      }).join('')}</div>`;
+    }
+
+    window.handleAttendanceSheet = function(response) {
+      const container = document.getElementById('attendanceContainer');
+      const monthBadge = document.querySelector('#monthYearBadge span');
+
+      try {
+        if (!response || !response.table || !response.table.rows) {
+          throw new Error('Invalid sheet response');
+        }
+
+        const rows = response.table.rows;
+        let monthName = '';
+        let yearVal = '';
+        let headerRowIndex = -1;
+
+        // 1. Find Month, Year, and the Header Row containing "Registration No."
+        rows.forEach((row, idx) => {
+          const cells = row.c || [];
+          const colA = readCell(cells, 0);
+          const colB = readCell(cells, 1);
+
+          if (colA.toLowerCase() === 'month' && idx + 1 < rows.length) {
+            const nextCells = rows[idx + 1].c || [];
+            monthName = readCell(nextCells, 0);
+            yearVal = readCell(nextCells, 1);
+          }
+
+          if (colA.toLowerCase().includes('registration') || colB.toLowerCase().includes('student name')) {
+            headerRowIndex = idx;
+          }
+        });
+
+        monthBadge.textContent = (monthName && yearVal)
+          ? `${monthName} ${yearVal}`
+          : (monthName || 'Current Month');
+
+        totalDaysInMonth = getDaysInMonth(monthName, yearVal);
+
+        if (headerRowIndex === -1) {
+          throw new Error('Header row not found');
+        }
+
+        // 2. Map whichever date numbers (1..31) exist in the header row (Col D onwards)
+        const headerCells = rows[headerRowIndex].c || [];
+        activeDateColumns = {};
+        for (let c = 3; c < headerCells.length; c++) {
+          const dayNum = parseInt(readCell(headerCells, c), 10);
+          if (!isNaN(dayNum) && dayNum >= 1 && dayNum <= 31) {
+            activeDateColumns[dayNum] = c;
+          }
+        }
+
+        // 3. Extract ONLY the students present in Monthly Report tab
+        const parsedStudents = [];
+        for (let r = headerRowIndex + 1; r < rows.length; r++) {
+          const cells = rows[r].c || [];
+          const regRaw = readCell(cells, 0);
+          const name = readCell(cells, 1);
+          const pct = readCell(cells, 2);
+
+          if (!name) continue;
+
+          const dayMarks = {};
+          Object.keys(activeDateColumns).forEach(dayStr => {
+            const d = Number(dayStr);
+            const colIdx = activeDateColumns[d];
+            dayMarks[d] = readCell(cells, colIdx);
+          });
+
+          parsedStudents.push({
+            name: name,
+            maskedReg: maskRegNumber(regRaw),
+            last4: regRaw.replace(/\D/g, '').slice(-4),
+            percentage: pct,
+            days: dayMarks
+          });
+        }
+
+        allStudents = parsedStudents;
+        renderStudents(allStudents);
+      } catch (err) {
+        monthBadge.textContent = 'Attendance Report';
+        container.innerHTML = '<div class="state-box">Unable to load attendance report right now. Please try again shortly.</div>';
+      }
+    };
+
+    function loadAttendanceData() {
+      const script = document.createElement('script');
+      script.src = `https://docs.google.com/spreadsheets/d/${ATTENDANCE_SHEET_ID}/gviz/tq?sheet=Monthly%20Report&headers=0&tqx=responseHandler:handleAttendanceSheet`;
+      script.async = true;
+      script.onerror = () => {
+        document.querySelector('#monthYearBadge span').textContent = 'Attendance Report';
+        document.getElementById('attendanceContainer').innerHTML =
+          '<div class="state-box">Network error while loading attendance. Please check your connection.</div>';
+      };
+      document.body.appendChild(script);
+    }
+
+    // Live Search Filter (Name or Last 4 Digits)
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const q = this.value.trim().toLowerCase();
+      if (!q) {
+        renderStudents(allStudents);
+        return;
+      }
+      const filtered = allStudents.filter(st =>
+        st.name.toLowerCase().includes(q) || st.last4.includes(q)
+      );
+      renderStudents(filtered);
+    });
+
+    loadAttendanceData();
+  </script>
 </body>
 </html>
