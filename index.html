@@ -201,7 +201,7 @@
       background: #ffffff;
       border-radius: 24px;
       padding: 10px;
-      min-width: 225px;
+      min-width: 235px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
       border: 1px solid var(--border-light);
       opacity: 0;
@@ -1194,25 +1194,29 @@
             Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
           </span>
           <div class="dropdown-menu">
-            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Online Assessment</span>
-            </a>
-            <a href="#results" class="dropdown-item">
-              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Monthly Star Performers</span>
+            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
+              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Academy Registration</span>
             </a>
             <a href="attendance.html" class="dropdown-item">
               <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
               <span>Attendance</span>
             </a>
-            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Academy Registration</span>
-            </a>
-            <a href="#fees-card" onclick="alert('Student Fees Card portal will be connected soon.'); return false;" class="dropdown-item">
+            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="dropdown-item">
               <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Check Fees Card</span>
+              <span>Check Fees</span>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
+              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Monthly Test</span>
+            </a>
+            <a href="#results" class="dropdown-item">
+              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Monthly Star Performers</span>
+            </a>
+            <a href="verification.html" class="dropdown-item">
+              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Student Verification</span>
             </a>
           </div>
         </li>
@@ -1267,31 +1271,31 @@
         </div>
       </div>
 
-      <!-- Quick Action Strip -->
+      <!-- Quick Action Strip (Matching Exact Student Menu Sequence) -->
       <div class="quick-grid">
         <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="quick-card">
           <div class="quick-icon"><i data-lucide="graduation-cap" style="width:19px;height:19px;"></i></div>
           <span class="quick-label">Academy Registration</span>
         </a>
-        <a href="#fees-card" onclick="alert('Student Fees Card portal will be connected soon.'); return false;" class="quick-card">
+        <a href="attendance.html" class="quick-card">
+          <div class="quick-icon"><i data-lucide="calendar-check" style="width:19px;height:19px;"></i></div>
+          <span class="quick-label">Attendance</span>
+        </a>
+        <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="quick-card">
           <div class="quick-icon"><i data-lucide="credit-card" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Check Fees Card</span>
+          <span class="quick-label">Check Fees</span>
         </a>
         <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="quick-card">
           <div class="quick-icon"><i data-lucide="clipboard-check" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Online Assessment</span>
-        </a>
-        <a href="attendance.html" class="quick-card">
-          <div class="quick-icon"><i data-lucide="calendar-check" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Student Attendance</span>
+          <span class="quick-label">Monthly Test</span>
         </a>
         <a href="#results" class="quick-card">
           <div class="quick-icon"><i data-lucide="trophy" style="width:19px;height:19px;"></i></div>
           <span class="quick-label">Star Performers</span>
         </a>
-        <a href="#contact" class="quick-card">
-          <div class="quick-icon"><i data-lucide="map-pin" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Visit Location</span>
+        <a href="verification.html" class="quick-card">
+          <div class="quick-icon"><i data-lucide="shield-check" style="width:19px;height:19px;"></i></div>
+          <span class="quick-label">Student Verification</span>
         </a>
       </div>
     </section>
@@ -1594,11 +1598,12 @@
         <div>
           <h4>Student Corner</h4>
           <ul>
-            <li><a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener">Registration</a></li>
-            <li><a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener">Online Assessment</a></li>
-            <li><a href="#results">Monthly Star Performers</a></li>
+            <li><a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener">Academy Registration</a></li>
             <li><a href="attendance.html">Attendance</a></li>
-            <li><a href="#fees-card" onclick="alert('Student Fees Card portal will be connected soon.'); return false;">Fees Card</a></li>
+            <li><a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;">Check Fees</a></li>
+            <li><a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener">Monthly Test</a></li>
+            <li><a href="#results">Monthly Star Performers</a></li>
+            <li><a href="verification.html">Student Verification</a></li>
           </ul>
         </div>
 
@@ -1714,7 +1719,7 @@
       });
     }
 
-    // Render All-Time Best Artists
+    // Render All-Time Best Artists (Includes Sindhu.jpeg)
     const bestArtists = [
       { name: 'Preeti Dhiman', role: 'Lead Makeup Artist & Educator', badge: 'Founder', photo: 'PreetiDhiman.jpeg' },
       { name: 'Neelam', role: 'Mehandi and Bridal Makeup', badge: 'Best Artist', photo: 'Neelam.jpeg' },
@@ -1722,7 +1727,7 @@
       { name: 'Anushka', role: 'Nail Art & Bridal Artistry', badge: 'Best Artist', photo: 'Anushka.jpeg' },
       { name: 'Nancy', role: 'HD Makeup & Hair Styling', badge: 'Best Artist', photo: 'Nancy.jpeg' },
       { name: 'Kavita', role: 'Bridal Makeup & Party Makeup', badge: 'Best Artist', photo: 'Kavita.jpeg' },
-      { name: 'Sindhu', role: 'Makeup Artist & Body Massage', badge: 'Best Artist', photo: '' }
+      { name: 'Sindhu', role: 'Makeup Artist & Body Massage', badge: 'Best Artist', photo: 'Sindhu.jpeg' }
     ];
 
     document.getElementById('artistsTrack').innerHTML = bestArtists.map(a => `
