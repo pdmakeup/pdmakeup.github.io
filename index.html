@@ -153,21 +153,15 @@
       flex-direction: column;
     }
 
-    .brand-title {
+    .brand-title,
+    .brand-sub {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 700;
-      font-size: 15.5px;
+      font-size: 14.5px;
       letter-spacing: -0.01em;
       color: var(--brand-maroon);
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-primary);
-      letter-spacing: 0.08em;
+      line-height: 1.2;
       text-transform: uppercase;
-      margin-top: 2px;
     }
 
     .nav-links {
@@ -712,7 +706,7 @@
       margin-top: 2px;
     }
 
-    /* Live Monthly Leaderboard (Top 3 Podium + Ranks 4-10) */
+    /* Live Monthly Leaderboard */
     .result-card {
       background: linear-gradient(145deg, #ffffff 0%, #fcf8fa 100%);
       overflow: hidden;
@@ -863,7 +857,7 @@
       font-weight: 500;
     }
 
-    /* Gallery & Student Reviews (Smooth Drag-Scroll + Infinite Loop) */
+    /* Gallery & Student Reviews */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1057,8 +1051,7 @@
       .brand img { height: 40px; }
       .apple-card { padding: 22px 16px; border-radius: 24px; }
       .card-title { font-size: 20px; }
-      .brand-title { font-size: 13.5px; }
-      .brand-sub { font-size: 10px; }
+      .brand-title, .brand-sub { font-size: 12.5px; }
       .btn-primary { padding: 9px 15px; font-size: 13px; }
       .nav-links {
         display: none;
@@ -1115,8 +1108,7 @@
     }
 
     @media (max-width: 380px) {
-      .brand-title { font-size: 12px; }
-      .brand-sub { font-size: 9px; }
+      .brand-title, .brand-sub { font-size: 11px; }
       .nav-inner > div .btn-primary { padding: 8px 10px; font-size: 11px; }
       .leaderboard-podium { grid-template-columns: 1fr; }
       .podium-card { min-height: 105px; }
@@ -1164,7 +1156,7 @@
   <!-- Sticky Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand">
+      <a href="index.html" class="brand">
         <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
         <div class="brand-text">
           <span class="brand-title">PD INTERNATIONAL</span>
@@ -1174,7 +1166,7 @@
 
       <ul class="nav-links" id="navLinks">
         <li class="dropdown">
-          <a href="#home" class="nav-link">Home</a>
+          <a href="index.html" class="nav-link">Home</a>
           <div class="dropdown-menu" style="min-width:170px;">
             <a href="admin.html" class="dropdown-item">
               <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
@@ -1183,11 +1175,11 @@
           </div>
         </li>
 
-        <li><a href="#about" class="nav-link">About Us</a></li>
-        <li><a href="#services" class="nav-link">Services</a></li>
-        <li><a href="#courses" class="nav-link">Courses</a></li>
-        <li><a href="#artists" class="nav-link">Best Artists</a></li>
-        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="courses.html" class="nav-link">Courses</a></li>
+        <li><a href="index.html#artists" class="nav-link">Best Artists</a></li>
+        <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
 
         <li class="dropdown">
           <span class="nav-link">
@@ -1210,7 +1202,7 @@
               <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
               <span>Monthly Test</span>
             </a>
-            <a href="#results" class="dropdown-item">
+            <a href="index.html#results" class="dropdown-item">
               <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
               <span>Monthly Star Performers</span>
             </a>
@@ -1221,7 +1213,7 @@
           </div>
         </li>
 
-        <li><a href="#contact" class="nav-link">Contact Us</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
       </ul>
 
       <div style="display:flex;align-items:center;gap:8px;">
@@ -1587,11 +1579,11 @@
         <div>
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="#home">Home</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="courses.html">Courses</a></li>
-            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="index.html#gallery">Gallery</a></li>
           </ul>
         </div>
 
@@ -1602,7 +1594,7 @@
             <li><a href="attendance.html">Attendance</a></li>
             <li><a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;">Check Fees</a></li>
             <li><a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener">Monthly Test</a></li>
-            <li><a href="#results">Monthly Star Performers</a></li>
+            <li><a href="index.html#results">Monthly Star Performers</a></li>
             <li><a href="verification.html">Student Verification</a></li>
           </ul>
         </div>
@@ -1652,14 +1644,12 @@
   </footer>
 
   <script>
-    // Mobile Menu
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       const nav = document.getElementById('navLinks');
       const isOpen = nav.classList.toggle('active');
       document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Hero 5-Photo Auto Slideshow
     let currentHero = 0;
     const heroSlides = document.querySelectorAll('.hero-slide');
     setInterval(() => {
@@ -1668,7 +1658,6 @@
       heroSlides[currentHero].classList.add('active');
     }, 4500);
 
-    // Smooth Scroll-Snap Track Controller
     function scrollTrack(trackId, dir) {
       const track = document.getElementById(trackId);
       const firstItem = track.firstElementChild;
@@ -1692,7 +1681,6 @@
       }
     }
 
-    // Desktop Mouse Drag Support
     function enableMouseDrag(trackId) {
       const slider = document.getElementById(trackId);
       let isDown = false, startX, scrollLeft;
@@ -1719,7 +1707,6 @@
       });
     }
 
-    // Render All-Time Best Artists
     const bestArtists = [
       { name: 'Preeti Dhiman', role: 'Lead Makeup Artist & Educator', badge: 'Founder', photo: 'PreetiDhiman.jpeg' },
       { name: 'Neelam', role: 'Mehandi and Bridal Makeup', badge: 'Best Artist', photo: 'Neelam.jpeg' },
@@ -1745,7 +1732,6 @@
     `).join('');
     enableMouseDrag('artistsTrack');
 
-    // Render Studio & Equipment Showcase (Updated Extensions)
     const studioItems = [
       { name: 'Preeti Dhiman', role: 'Founder & Lead Makeup Artist', badge: 'Lead Mentor', photo: 'PreetiDhiman.jpeg' },
       { name: 'Luxury Salon Chairs', role: 'Ergonomic Hydraulic Styling Comfort', badge: 'Studio Comfort', photo: 'Red Salon Chair.jpg' },
@@ -1766,7 +1752,6 @@
     `).join('');
     enableMouseDrag('studioTrack');
 
-    // Render 10 Student Reviews
     const studentReviews = [
       { name: 'Neelam', photo: 'Neelam.jpeg', text: 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.' },
       { name: 'Nishu', photo: 'Nishu.jpeg', text: 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.' },
@@ -1797,7 +1782,6 @@
     `).join('');
     enableMouseDrag('reviewTrack');
 
-    // Auto-scroll reviews every 4 seconds
     let reviewPaused = false;
     const revTrackEl = document.getElementById('reviewTrack');
     revTrackEl.addEventListener('touchstart', () => reviewPaused = true, { passive: true });
@@ -1813,7 +1797,6 @@
       if (window.lucide) window.lucide.createIcons();
     }, { once: true });
 
-    // Live Google Sheet Leaderboard
     const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
 
     const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -1962,7 +1945,6 @@
       document.body.appendChild(script);
     }
 
-    // Defer off-screen images for faster first display
     document.querySelectorAll('img').forEach(img => {
       if (!img.classList.contains('hero-slide') || !img.classList.contains('active')) {
         img.loading = 'lazy';
@@ -1970,7 +1952,6 @@
       img.decoding = 'async';
     });
 
-    // Close mobile navigation after choosing a section
     document.querySelectorAll('#navLinks a').forEach(link => {
       link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active'));
     });
