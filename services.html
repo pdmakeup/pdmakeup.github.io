@@ -4,200 +4,867 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Parlour Services Catalog — PD International Makeup Academy</title>
-  <link rel="icon" type="image/png" href="Pdlogo2.png" />
+  <meta name="description" content="Parlour Services Catalog — Bridal Makeup, Hair Treatments, Hydra Facial, Nail Art & Spa at PD International Makeup Academy." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="Pdlogo2.jpg" />
+  <link rel="apple-touch-icon" href="Pdlogo2.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
   <style>
-    :root { --bg: #f6f3f5; --maroon: #7a1438; --soft: #f6e8ed; --text: #1d1d1f; --sub: #6e6e73; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-    .top-bar {
-      background: rgba(255,255,255,0.88); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 100;
-      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 14px 0; margin-bottom: 28px;
+    :root {
+      --bg-page: #f6f3f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #fbf9fa;
+      --brand-maroon: #7a1438;
+      --brand-maroon-dark: #450a1f;
+      --brand-maroon-soft: #f6e8ed;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border-light: rgba(0, 0, 0, 0.06);
+      --radius-pill: 9999px;
     }
-    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .btn-back {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
-      background: #ffffff; border: 1px solid rgba(0,0,0,0.08); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text);
-    }
-    .btn-book {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 999px;
-      background: var(--maroon); color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none;
-    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg-page); color: var(--text-primary); line-height: 1.5; padding-bottom: 54px; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+    .services-container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+    /* Shared Top Strip & Sticky Navbar */
+    .top-strip { background: #ffffff; border-bottom: 1px solid var(--border-light); font-size: 12.5px; color: var(--text-secondary); padding: 9px 0; }
+    .top-strip-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .top-info-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .top-info-item { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .top-info-item:hover { color: var(--brand-maroon); }
+    .top-socials { display: flex; align-items: center; gap: 9px; }
+    .social-circle { width: 29px; height: 29px; border-radius: 50%; background: var(--bg-page); display: inline-flex; align-items: center; justify-content: center; color: var(--text-primary); transition: all 0.25s ease; }
+    .social-circle:hover { background: var(--brand-maroon); color: #ffffff; transform: translateY(-2px); }
+
+    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); margin-bottom: 28px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { height: 46px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title, .brand-sub { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; color: var(--brand-maroon); line-height: 1.2; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-link { font-size: 14px; font-weight: 500; color: var(--text-primary); transition: color 0.2s; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 10px 0; }
+    .nav-link:hover { color: var(--brand-maroon); }
+    .dropdown { position: relative; }
+    .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px); background: #ffffff; border-radius: 24px; padding: 10px; min-width: 235px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); border: 1px solid var(--border-light); opacity: 0; visibility: hidden; transition: all 0.22s ease; }
+    .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; font-size: 13.5px; font-weight: 500; color: var(--text-primary); transition: background 0.2s, color 0.2s; }
+    .dropdown-item:hover { background: var(--brand-maroon-soft); color: var(--brand-maroon); }
+    .btn-primary { background: var(--brand-maroon); color: #ffffff; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; border: none; cursor: pointer; white-space: nowrap; }
+    .btn-primary:hover { background: var(--brand-maroon-dark); transform: translateY(-2px); }
+    .mobile-menu-btn { display: none; background: var(--bg-page); border: none; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+
+    /* Services Page Content */
     .hero-head {
       background: #ffffff; border-radius: 36px; padding: 34px; margin-bottom: 24px;
       box-shadow: 0 12px 36px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
     }
     .cat-card {
       background: #ffffff; border-radius: 36px; padding: 30px; margin-bottom: 22px;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.04);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.05);
     }
-    .cat-title { font-size: 21px; font-weight: 700; color: var(--maroon); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
-    .sub-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sub); margin: 16px 0 12px; }
+    .cat-title { font-size: 21px; font-weight: 700; color: var(--brand-maroon); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .sub-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin: 18px 0 12px; }
     .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+
+    /* Interactive Service Tile (Collapsed = Clean Squircle, Expanded = Full-Width Rich Card) */
     .srv-tile {
-      background: #fbf9fa; border: 1px solid rgba(0,0,0,0.06); border-radius: 22px; padding: 16px 12px;
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; transition: transform 0.2s;
+      background: #fbf9fa;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 22px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
     }
-    .srv-tile:hover { transform: translateY(-3px); background: #ffffff; box-shadow: 0 10px 24px rgba(122,20,56,0.08); }
+
+    .srv-tile:hover {
+      transform: translateY(-3px);
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(122,20,56,0.08);
+      border-color: rgba(122,20,56,0.18);
+    }
+
     .srv-icon {
-      width: 40px; height: 40px; border-radius: 14px; background: var(--soft); color: var(--maroon);
-      display: flex; align-items: center; justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--brand-maroon-soft);
+      color: var(--brand-maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .srv-tile span { font-size: 13px; font-weight: 600; line-height: 1.3; }
+
+    .srv-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    /* Expanded State */
+    .srv-tile.expanded {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, #ffffff 0%, #fcf7f9 100%);
+      border: 1.5px solid rgba(122, 20, 56, 0.28);
+      box-shadow: 0 18px 42px rgba(122, 20, 56, 0.11);
+      padding: 24px 26px;
+      align-items: flex-start;
+      text-align: left;
+      transform: none;
+      animation: expandReveal 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes expandReveal {
+      from { opacity: 0.7; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .srv-tile.expanded .srv-header-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .srv-tile:not(.expanded) .srv-header-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .srv-tile.expanded .srv-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--brand-maroon);
+      color: #ffffff;
+    }
+
+    .srv-tile.expanded .srv-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-maroon);
+    }
+
+    .srv-details {
+      display: none;
+      width: 100%;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(122, 20, 56, 0.1);
+    }
+
+    .srv-tile.expanded .srv-details {
+      display: block;
+    }
+
+    .srv-desc {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .btn-book-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-maroon);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-book-mini:hover {
+      background: var(--brand-maroon-dark);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .container, .services-container { padding: 0 14px; }
+      .top-strip { font-size: 11px; }
+      .nav-inner { height: 66px; }
+      .brand img { height: 40px; }
+      .brand-title, .brand-sub { font-size: 12.5px; }
+      .btn-primary { padding: 9px 15px; font-size: 13px; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 14px; right: 14px; background: #ffffff; flex-direction: column; align-items: flex-start; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); border: 1px solid var(--border-light); gap: 6px; }
+      .nav-links.active { display: flex; }
+      .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; padding: 4px 0 4px 12px; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero-head, .cat-card { padding: 24px 18px; border-radius: 28px; }
+      .items-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .srv-tile.expanded { padding: 20px 18px; }
+      .srv-tile.expanded .srv-title { font-size: 16.5px; }
+      .srv-desc { font-size: 13.8px; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
-    <div class="container top-inner">
-      <a href="index.html" class="btn-back"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Back to Home</a>
-      <strong style="color:var(--maroon);font-size:15px;">PD INTERNATIONAL MAKEUP ACADEMY</strong>
-      <a href="https://wa.me/919068085233?text=Hello%2C%20I%20would%20like%20to%20book%20a%20parlour%20service." target="_blank" class="btn-book">Book Appointment</a>
+  <!-- Top Info Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-info-left">
+        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="top-info-item">
+          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
+          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)</span>
+        </a>
+        <a href="tel:+919068085233" class="top-info-item">
+          <i data-lucide="phone" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
+          <span>+91 90680 85233</span>
+        </a>
+      </div>
+      <div class="top-socials">
+        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="X">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
     </div>
   </div>
 
-  <div class="container">
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
+        <div class="brand-text">
+          <span class="brand-title">PD INTERNATIONAL</span>
+          <span class="brand-sub">MAKEUP ACADEMY</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="dropdown">
+          <a href="index.html" class="nav-link">Home</a>
+          <div class="dropdown-menu" style="min-width:170px;">
+            <a href="admin.html" class="dropdown-item">
+              <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
+              <span>Admin</span>
+            </a>
+          </div>
+        </li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="services.html" class="nav-link" style="color:var(--brand-maroon);font-weight:600;">Services</a></li>
+        <li><a href="courses.html" class="nav-link">Courses</a></li>
+        <li><a href="index.html#artists" class="nav-link">Best Artists</a></li>
+        <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+
+        <li class="dropdown">
+          <span class="nav-link">
+            Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
+          </span>
+          <div class="dropdown-menu">
+            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
+              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Academy Registration</span>
+            </a>
+            <a href="attendance.html" class="dropdown-item">
+              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Attendance</span>
+            </a>
+            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="dropdown-item">
+              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Check Fees</span>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
+              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Monthly Test</span>
+            </a>
+            <a href="index.html#results" class="dropdown-item">
+              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Monthly Star Performers</span>
+            </a>
+            <a href="verification.html" class="dropdown-item">
+              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Student Verification</span>
+            </a>
+          </div>
+        </li>
+
+        <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
+          <span>Register Now</span>
+          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="services-container" id="catalogRoot">
     <div class="hero-head">
       <div>
         <h1 style="font-size:28px;font-weight:700;margin-bottom:6px;">Complete Parlour Service Catalog</h1>
-        <p style="color:var(--sub);font-size:15px;">Explore our full range of Bridal Makeup, Hair, Skin, Facial, Nail Art & Spa services.</p>
+        <p style="color:var(--text-secondary);font-size:15px;">Explore our full range of Bridal Makeup, Hair, Skin, Facial, Nail Art & Spa services.</p>
       </div>
+      <a href="https://wa.me/919068085233?text=Hello%2C%20I%20would%20like%20to%20book%20a%20parlour%20service." target="_blank" rel="noopener" class="btn-primary">
+        <span>Book Appointment</span>
+        <i data-lucide="calendar" style="width:15px;height:15px;"></i>
+      </a>
     </div>
 
-    <!-- MAKEUP -->
-    <div class="cat-card">
-      <h2 class="cat-title"><i data-lucide="crown"></i> Makeup Services</h2>
-      <div class="sub-label">Bridal Makeup</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Basic Bridal Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="camera"></i></div><span>HD Bridal Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wind"></i></div><span>Air Brush Bridal Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="award"></i></div><span>Signature Bridal Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Royal Signature Makeup</span></div>
-      </div>
-
-      <div class="sub-label">Engagement & Reception Makeup</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Basic Engagement Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="camera"></i></div><span>HD Engagement Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wind"></i></div><span>Air Brush Reception Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="award"></i></div><span>Signature Reception Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Royal Signature Reception</span></div>
-      </div>
-
-      <div class="sub-label">Party & Side Makeup</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Basic Party Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="camera"></i></div><span>HD Party Makeup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wind"></i></div><span>Air Brush Party Makeup</span></div>
-      </div>
-    </div>
-
-    <!-- HAIR -->
-    <div class="cat-card">
-      <h2 class="cat-title"><i data-lucide="scissors"></i> Hair Styling, Cutting & Treatments</h2>
-      <div class="sub-label">Hair Styling</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Temporary Straight</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flame"></i></div><span>Ironing</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="refresh-cw"></i></div><span>Temporary Curls</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="waves"></i></div><span>Temporary Crimping</span></div>
-      </div>
-
-      <div class="sub-label">Hair Cutting</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Straight Cut</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>U Cut</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>V Cut</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Front Cut</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Layer Cut</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Step Cut</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Layer With Step</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="scissors"></i></div><span>Baby Cut</span></div>
-      </div>
-
-      <div class="sub-label">Hair Treatments</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flask-conical"></i></div><span>Chemical Straightening (Rebonding & Keratin)</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="droplets"></i></div><span>Deep Conditioning</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="shield-check"></i></div><span>Hydra Damage Repair & Moisture</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Hair Botox for Shine & Frizz</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="heart-pulse"></i></div><span>Protein Treatment</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="leaf"></i></div><span>Scalp Treatment (Dandruff & Oiliness)</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="zap"></i></div><span>Laser Hair Treatment</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="droplets"></i></div><span>Hair Spa</span></div>
-      </div>
-    </div>
-
-    <!-- SKIN & FACIAL -->
-    <div class="cat-card">
-      <h2 class="cat-title"><i data-lucide="sun"></i> Skin Treatments, Facials & Bleaching</h2>
-      <div class="sub-label">Skin Therapy & Advanced Facials</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="zap"></i></div><span>Laser & Light Therapy</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Chemical Peels for Skin Brightening</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wind"></i></div><span>Oxygen Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="droplets"></i></div><span>Hydra Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Korean Hydra Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="plus-circle"></i></div><span>O3+ Facial</span></div>
-      </div>
-
-      <div class="sub-label">Herbal & Luxury Facials</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="leaf"></i></div><span>Herbal Cleanup</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="apple"></i></div><span>Natural Fruit Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sun"></i></div><span>Papaya Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Gold Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="gem"></i></div><span>Diamond Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="circle-dot"></i></div><span>Pearl Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flower-2"></i></div><span>Lotus Facial</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="leaf"></i></div><span>Herbal Bleach</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sun-dim"></i></div><span>D-Tan Treatment</span></div>
-      </div>
-    </div>
-
-    <!-- NAIL ART -->
-    <div class="cat-card">
-      <h2 class="cat-title"><i data-lucide="gem"></i> Nail Art & Extensions</h2>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Chrome Effect</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="star"></i></div><span>Glitter Effect</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="wand-2"></i></div><span>Nail Filing & Shaping</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="palette"></i></div><span>Gel Polish</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="gem"></i></div><span>Gel Nail Extension</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Acrylic Nail Extension</span></div>
-      </div>
-    </div>
-
-    <!-- PRE-BRIDAL, MEHNDI, WAXING & OTHER -->
-    <div class="cat-card">
-      <h2 class="cat-title"><i data-lucide="flower-2"></i> Pre-Bridal, Mehndi, Waxing & Body Care</h2>
-      <div class="sub-label">Pre-Bridal & Mehndi</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="heart"></i></div><span>Complete Pre-Bridal Package</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="sparkles"></i></div><span>Full Body Polishing</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flower-2"></i></div><span>Basic Mehndi</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="flower-2"></i></div><span>Arabic Mehndi</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="crown"></i></div><span>Bridal Mehndi</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="hand"></i></div><span>Manicure & Pedicure</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="smile"></i></div><span>Eyebrow, Upper Lips & Forehead</span></div>
-      </div>
-
-      <div class="sub-label">Waxing Varieties</div>
-      <div class="items-grid">
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Rica Wax</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Chocolate Wax</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Honey & Fruit Wax</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Hard & Soft Wax</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Hot & Cold Wax</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Bean & Laser Wax</span></div>
-        <div class="srv-tile"><div class="srv-icon"><i data-lucide="check-circle"></i></div><span>Full Body Waxing</span></div>
-      </div>
-    </div>
+    <div id="catalogContainer"></div>
   </div>
 
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    const serviceCatalog = [
+      {
+        category: 'Makeup Services',
+        icon: 'crown',
+        groups: [
+          {
+            label: 'Bridal Makeup',
+            items: [
+              {
+                name: 'Basic Bridal Makeup',
+                icon: 'sparkles',
+                desc: 'Designed for brides who prefer timeless elegance with a soft, natural radiance that feels comfortable throughout long wedding rituals. Our artists focus on thorough skin hydration, seamless foundation blending, and classic eye definition that complements traditional bridal attire. The trained team at PD International Makeup Academy uses authentic, skin-safe cosmetics so your look stays fresh and crease-free for hours. It remains a popular choice for intimate daytime weddings and brides seeking effortless grace.'
+              },
+              {
+                name: 'HD Bridal Makeup',
+                icon: 'camera',
+                desc: 'High-Definition Bridal Makeup is crafted specifically to look flawless both in person and under high-resolution wedding cameras. Using light-diffusing pigments, our specialists softly blur fine lines, pores, and uneven skin texture without creating a heavy or cakey layer. The expert team at PD International Makeup Academy custom-blends shades to match your exact undertone for a luminous, camera-ready finish. Brides love this service because every close-up photograph captures natural, glowing skin.'
+              },
+              {
+                name: 'Air Brush Bridal Makeup',
+                icon: 'wind',
+                desc: 'Air Brush Bridal Makeup delivers a feather-light, waterproof, and sweat-resistant finish using a precision airgun mist that settles evenly onto the skin. Ideal for summer weddings, emotional ceremonies, and long celebrations, this technique creates an ultra-smooth, velvet-like complexion that never feels heavy. At PD International Makeup Academy, our certified artists master controlled layering for transfer-proof durability that lasts well past midnight. Clients choose it for its breathable comfort and streak-free perfection.'
+              },
+              {
+                name: 'Signature Bridal Makeup',
+                icon: 'award',
+                desc: 'Signature Bridal Makeup combines luxury international products, advanced eye artistry, and customized face sculpting tailored to your unique facial structure. From detailed skin prep and seamless contouring to intricate shimmer eye work and precision lash styling, every step is executed with meticulous care. Led by the senior artists at PD International Makeup Academy, this look balances regal glamour with modern sophistication. It is one of our most requested bridal packages for grand wedding celebrations.'
+              },
+              {
+                name: 'Royal Signature Makeup',
+                icon: 'crown',
+                desc: 'Royal Signature Makeup is our pinnacle luxury bridal experience, created for brides who desire a truly unforgettable, red-carpet transformation. Featuring ultra-luxe global formulations, bespoke multi-dimensional eye detailing, and red-carpet skin luminosity, this service elevates every feature with refined artistry. The senior leadership team at PD International Makeup Academy dedicates extra prep and styling time to ensure absolute perfection from every angle. Brides adore this signature service for its unmatched staying power and majestic finish.'
+              }
+            ]
+          },
+          {
+            label: 'Engagement & Reception Makeup',
+            items: [
+              {
+                name: 'Basic Engagement Makeup',
+                icon: 'sparkles',
+                desc: 'Basic Engagement Makeup offers a fresh, youthful, and polished glow tailored for ring ceremonies and family celebrations. Our artists accentuate your eyes with soft shimmer tones while keeping the skin dewy, balanced, and naturally radiant. The team at PD International Makeup Academy pairs your makeup palette seamlessly with your engagement outfit and jewellery. Clients appreciate how light, comfortable, and photogenic this look feels throughout the celebration.'
+              },
+              {
+                name: 'HD Engagement Makeup',
+                icon: 'camera',
+                desc: 'HD Engagement Makeup ensures your skin looks silky smooth and radiant under bright stage lights and candid photography. By combining targeted color correction with high-definition skin finishes, we create a balanced, sculpted look that highlights your best features. At PD International Makeup Academy, our specialists focus on clean blending and long-lasting wear so you can celebrate worry-free. It is a top favorite for brides-to-be wanting modern glamour with natural skin texture.'
+              },
+              {
+                name: 'Air Brush Reception Makeup',
+                icon: 'wind',
+                desc: 'Air Brush Reception Makeup gives you a sleek, high-glamour evening finish that withstands warm stage lights and hours of greeting guests. The micro-mist application builds a luminous, water-resistant base that prevents creasing or oil breakthrough during lively reception events. Our experienced artists at PD International Makeup Academy pair this flawless base with bold or smokey evening eye looks. Clients love its weightless feel and enduring evening radiance.'
+              },
+              {
+                name: 'Signature Reception Makeup',
+                icon: 'award',
+                desc: 'Signature Reception Makeup is tailored for newlyweds making a grand evening entrance in designer lehengas or contemporary gowns. Our artists craft defined cheekbones, captivating eye blends, and a luminous satin skin finish using premium international makeup lines. At PD International Makeup Academy, every detail is customized to suit evening lighting and your personal style. This service is highly praised by clients for its sophisticated, editorial-grade finish.'
+              },
+              {
+                name: 'Royal Signature Reception',
+                icon: 'crown',
+                desc: 'Royal Signature Reception delivers the ultimate star-studded evening makeover with luxurious skin prep, precision sculpting, and couture eye artistry. Designed to stand out under grand banquet chandeliers and flash photography, this look exudes confidence and modern elegance. The expert stylists at PD International Makeup Academy ensure flawless harmony between your makeup, hairstyle, and evening ensemble. Clients choose this package when they want show-stopping glamour that lasts all night.'
+              }
+            ]
+          },
+          {
+            label: 'Party & Side Makeup',
+            items: [
+              {
+                name: 'Basic Party Makeup',
+                icon: 'sparkles',
+                desc: 'Basic Party Makeup is perfect for bridesmaids, family members, and guests attending weddings, festivals, or special dinners. Our artists create a clean, glowing complexion paired with soft eye makeup and flattering lip shades that enhance your natural beauty. At PD International Makeup Academy, we ensure quick, hygienic, and personalized styling so you look effortlessly put together. Guests love this service for its fresh, elegant appeal and reliable hold.'
+              },
+              {
+                name: 'HD Party Makeup',
+                icon: 'camera',
+                desc: 'HD Party Makeup provides a refined, camera-ready finish for close family members, sisters of the bride, and special event attendees. Using high-definition concealers and silky foundations, our team evens out skin tone while keeping the finish breathable and luminous. The makeup specialists at PD International Makeup Academy customize every look to complement your outfit and occasion. It is widely loved for looking super natural in daylight as well as evening photos.'
+              },
+              {
+                name: 'Air Brush Party Makeup',
+                icon: 'wind',
+                desc: 'Air Brush Party Makeup offers a long-wearing, smudge-proof glam look that stays intact through dancing, outdoor functions, and humid weather. The fine mist formula settles seamlessly into the skin, creating a soft-focus glow that resists sweat and touch-ups. Our certified artists at PD International Makeup Academy deliver precision airbrushing with top-tier hygienic standards. Clients prefer this option whenever they need all-day perfection with zero heaviness.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        category: 'Hair Styling, Cutting & Treatments',
+        icon: 'scissors',
+        groups: [
+          {
+            label: 'Hair Styling',
+            items: [
+              {
+                name: 'Temporary Straight',
+                icon: 'sparkles',
+                desc: 'Temporary Straight styling transforms frizzy or wavy hair into sleek, glossy, and manageable strands in a single salon session. Before applying controlled heat, our stylists coat your hair with nourishing thermal protectants to preserve natural shine and moisture. The hair team at PD International Makeup Academy works in fine sections for a smooth, frizz-free drape that moves naturally. Clients love this quick makeover for parties, office events, and festive gatherings.'
+              },
+              {
+                name: 'Ironing',
+                icon: 'flame',
+                desc: 'Professional Hair Ironing delivers a pin-straight, mirror-shine finish with zero flyaways using salon-grade ceramic and titanium plates. Our stylists adjust temperature settings specifically to suit fine, normal, or coarse hair textures so your strands remain healthy and soft. At PD International Makeup Academy, every ironing session includes anti-humidity serum protection for lasting sleekness. It is a go-to favorite for clients seeking a sharp, polished everyday or event look.'
+              },
+              {
+                name: 'Temporary Curls',
+                icon: 'refresh-cw',
+                desc: 'Temporary Curls add instant volume, bounce, and romantic movement—ranging from soft beach waves to defined Hollywood ringlets. Our stylists use professional curling wands and lightweight hold sprays so your curls stay springy without feeling stiff or sticky. The styling experts at PD International Makeup Academy shape the curls to frame your face beautifully. Clients adore this service for engagement parties, receptions, and festive celebrations.'
+              },
+              {
+                name: 'Temporary Crimping',
+                icon: 'waves',
+                desc: 'Temporary Crimping creates bold, textured micro-waves that add dramatic volume and modern edge to open hair or intricate bridal braids. Using precision crimping irons and heat-shielding mists, our stylists build root lift and grip that holds elaborate hairstyles effortlessly. At PD International Makeup Academy, crimping is performed gently to maintain hair softness while maximizing fullness. It is especially popular among clients with fine hair looking for instant, eye-catching volume.'
+              }
+            ]
+          },
+          {
+            label: 'Hair Cutting',
+            items: [
+              {
+                name: 'Straight Cut',
+                icon: 'scissors',
+                desc: 'A classic Straight Cut removes split ends and creates a crisp, even hemline that makes your hair look thicker, healthier, and well-groomed. Our stylists carefully align every section to ensure balanced length and effortless daily manageability. At PD International Makeup Academy, we pair precision scissor work with a nourishing blow-dry finish. Clients regularly choose this timeless cut to refresh their hair health and maintain a neat, clean silhouette.'
+              },
+              {
+                name: 'U Cut',
+                icon: 'scissors',
+                desc: 'The U Cut shapes the back of your hair into a graceful, rounded curve that retains overall length while adding gentle movement at the ends. This versatile cut flatters almost every face shape and looks equally stunning when worn open or tied in a ponytail. Our experienced hairstylists at PD International Makeup Academy customize the depth of the curve to match your hair density. It remains one of our most popular cuts for women seeking soft, feminine flow.'
+              },
+              {
+                name: 'V Cut',
+                icon: 'scissors',
+                desc: 'The V Cut tapers your hair into a striking, sharp V-shaped point at the back, creating dramatic movement and a lighter, modern silhouette. Ideal for medium to long hair, this style removes excess bulk while keeping impressive length down the center. The precision cutting team at PD International Makeup Academy sculpts clean, symmetrical angles that frame your back and shoulders beautifully. Clients love the V Cut for its stylish, contemporary flair and effortless bounce.'
+              },
+              {
+                name: 'Front Cut',
+                icon: 'scissors',
+                desc: 'A customized Front Cut—including curtain bangs, wispy fringes, or side-swept flicks—instantly refreshes your appearance without sacrificing your overall hair length. Our stylists study your forehead shape, cheekbones, and natural hair parting to craft face-framing pieces that grow out gracefully. At PD International Makeup Academy, every front cut is styled with a round brush for soft, natural movement. Clients adore how this subtle change elevates both open hair and updos.'
+              },
+              {
+                name: 'Layer Cut',
+                icon: 'scissors',
+                desc: 'The Layer Cut introduces graduated lengths throughout your hair to create airy volume, natural bounce, and effortless texture. By blending soft layers seamlessly, our stylists prevent hair from looking flat or heavy while enhancing its natural wave. The hair experts at PD International Makeup Academy tailor layer placement to suit your face structure and styling routine. It is a perennial client favorite for adding lively movement and modern sophistication.'
+              },
+              {
+                name: 'Step Cut',
+                icon: 'scissors',
+                desc: 'The Step Cut creates distinct, structured tiers of length that give straight or wavy hair bold volume and visible dimension. Each tier is carefully measured and blended by our stylists so the steps fall smoothly without harsh lines. At PD International Makeup Academy, we finish the cut with a volumetric blow-dry that highlights every sculpted tier. Clients with medium or long hair love this style for its bouncy, dynamic look.'
+              },
+              {
+                name: 'Layer With Step',
+                icon: 'scissors',
+                desc: 'Layer With Step combines the structured fullness of a step cut with the soft, flowing transitions of feathered layers for maximum volume and movement. This hybrid technique adds remarkable body to flat hair while keeping the ends light, airy, and easy to style at home. Our senior hairstylists at PD International Makeup Academy craft each section with precision scissor control. It is one of our highest-rated haircuts for clients wanting a complete, glamorous hair transformation.'
+              },
+              {
+                name: 'Baby Cut',
+                icon: 'scissors',
+                desc: 'Our Baby Cut service is specially designed to give young children a neat, adorable, and comfortable haircut in a calm, friendly salon environment. Our patient stylists work quickly and gently, ensuring tidy edges and easy-to-maintain length for active kids. At PD International Makeup Academy, we maintain strict hygiene and sanitized tools for every child’s safety and comfort. Parents trust our team for stress-free, cute, and well-balanced kids’ haircuts.'
+              }
+            ]
+          },
+          {
+            label: 'Hair Treatments',
+            items: [
+              {
+                name: 'Chemical Straightening (Rebonding & Keratin)',
+                icon: 'flask-conical',
+                desc: 'Chemical Straightening through Rebonding and Keratin transforms unruly, frizzy, or curly hair into sleek, silky, and effortlessly manageable locks for months. After analyzing your hair’s porosity and elasticity, our specialists apply authentic salon formulas that restructure and smooth the hair shaft safely. The hair care team at PD International Makeup Academy follows strict processing timings and deep neutralization for lasting shine without breakage. Clients love waking up every day to salon-smooth, frizz-free hair.'
+              },
+              {
+                name: 'Deep Conditioning',
+                icon: 'droplets',
+                desc: 'Deep Conditioning restores lost moisture, softness, and elasticity to dry, rough, or heat-stressed hair strands. Using nutrient-rich masks infused with botanical oils and vitamins, our therapists penetrate deep into the hair cuticle to revive dull tresses. At PD International Makeup Academy, gentle steam therapy is paired with relaxing scalp massage to maximize absorption. Clients notice immediate detangling ease, silkiness, and healthy shine after just one session.'
+              },
+              {
+                name: 'Hydra Damage Repair & Moisture',
+                icon: 'shield-check',
+                desc: 'Hydra Damage Repair & Moisture is an intensive therapy crafted for brittle, over-processed, or sun-damaged hair needing structural revival. Our specialists infuse concentrated hydrating lipids and amino acids into weakened cuticles to reduce split ends and breakage. The trained hair team at PD International Makeup Academy customizes the treatment mask according to your scalp and strand condition. Clients love how soft, resilient, and deeply nourished their hair feels afterward.'
+              },
+              {
+                name: 'Hair Botox for Shine & Frizz',
+                icon: 'sparkles',
+                desc: 'Hair Botox is a non-chemical, deeply restorative anti-aging hair treatment packed with proteins, collagen, and essential vitamins that fill gaps in damaged fibers. Unlike harsh straighteners, it tames stubborn frizz while preserving your hair’s natural body and adding a mirror-like gloss. At PD International Makeup Academy, our specialists perform this luxury therapy using authentic, formaldehyde-free formulations. It is a top client favorite for reviving dull, rough hair into plush, luminous strands.'
+              },
+              {
+                name: 'Protein Treatment',
+                icon: 'heart-pulse',
+                desc: 'Our Protein Treatment rebuilds strength and elasticity in weak, limp, or chemically colored hair by replenishing depleted keratin bonds. Ideal for hair prone to snapping or thinning from frequent styling, this therapy reinforces the hair shaft from root to tip. The hair care experts at PD International Makeup Academy balance protein infusion with soothing hydration so hair feels strong yet silky. Clients rely on this treatment to restore bounce and vitality to stressed hair.'
+              },
+              {
+                name: 'Scalp Treatment (Dandruff & Oiliness)',
+                icon: 'leaf',
+                desc: 'Our targeted Scalp Treatment deeply purifies clogged follicles, relieves flakiness, and balances excess sebum production for a healthy, refreshed scalp. Using gentle exfoliating cleansers, soothing botanical extracts, and steam therapy, our specialists eliminate buildup without stripping natural moisture. At PD International Makeup Academy, every session includes a circulation-boosting massage that promotes stronger hair roots. Clients appreciate the immediate cooling relief and long-lasting scalp cleanliness.'
+              },
+              {
+                name: 'Laser Hair Treatment',
+                icon: 'zap',
+                desc: 'Laser Hair Treatment uses low-level therapeutic light energy to stimulate dormant hair follicles, improve scalp blood circulation, and encourage thicker, healthier hair growth. This painless, non-invasive therapy helps reduce excessive hair fall while strengthening existing strands at the root. Our trained technicians at PD International Makeup Academy follow safe, structured protocols tailored to your hair thinning concerns. Clients value this modern, comfortable solution for revitalizing scalp health.'
+              },
+              {
+                name: 'Hair Spa',
+                icon: 'droplets',
+                desc: 'Our signature Hair Spa combines deep-nourishing hair creams, ozone steam therapy, and a stress-relieving head, neck, and shoulder massage. This holistic ritual unclogs scalp pores, repairs dry ends, and leaves your hair extraordinarily soft, fragrant, and glossy. At PD International Makeup Academy, we select specialized spa ampoules tailored to hair fall, dryness, or color care. It is one of our most loved self-care treatments for instant relaxation and visible hair rejuvenation.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        category: 'Skin Treatments, Facials & Bleaching',
+        icon: 'sun',
+        groups: [
+          {
+            label: 'Skin Therapy & Advanced Facials',
+            items: [
+              {
+                name: 'Laser & Light Therapy',
+                icon: 'zap',
+                desc: 'Laser & Light Therapy uses targeted LED and non-invasive light wavelengths to calm acne inflammation, stimulate collagen, and fade uneven pigmentation. Each light spectrum works gently beneath the skin’s surface to accelerate natural cellular repair with zero downtime. At PD International Makeup Academy, our trained skin specialists customize wavelength settings to match your specific skin concern. Clients love this advanced, pain-free treatment for clearer, firmer, and more even-toned skin.'
+              },
+              {
+                name: 'Chemical Peels for Skin Brightening',
+                icon: 'sparkles',
+                desc: 'Our gentle Chemical Peels exfoliate dead, dull surface cells using controlled, dermatologist-grade fruit and lactic acids to reveal brighter, smoother skin underneath. This treatment effectively targets stubborn tanning, acne marks, fine lines, and uneven texture without harsh scrubbing. The skin therapists at PD International Makeup Academy carefully neutralize and soothe the skin with hydrating serums post-peel. Clients choose this service for a visibly clearer, radiant complexion.'
+              },
+              {
+                name: 'Oxygen Facial',
+                icon: 'wind',
+                desc: 'The Oxygen Facial infuses pressurized pure oxygen along with vitamin-rich hydrating serums directly into tired, congested skin for an instant plumping glow. Ideal before weddings, parties, or after travel, this treatment boosts micro-circulation and revives dull complexions immediately. At PD International Makeup Academy, our specialists perform this cooling, soothing therapy with complete hygiene and care. Clients adore how fresh, dewy, and energized their face looks right after the session.'
+              },
+              {
+                name: 'Hydra Facial',
+                icon: 'droplets',
+                desc: 'Our multi-step Hydra Facial uses advanced vortex-suction technology to painlessly extract blackheads, unclog pores, and saturate the skin with hyaluronic acid and antioxidants. Unlike traditional extractions, it leaves zero redness while delivering deep hydration and a smooth, refined texture. The certified aestheticians at PD International Makeup Academy customize serum boosters to target your skin’s exact needs. It is our highest-rated facial for immediate, glass-like radiance.'
+              },
+              {
+                name: 'Korean Hydra Facial',
+                icon: 'sparkles',
+                desc: 'The Korean Hydra Facial blends deep hydro-dermabrasion cleansing with Korean K-beauty glass-skin ampoules, ultrasonic infusion, and cooling cryo-toning. Designed to minimize pores, calm redness, and flood the skin with multi-layered moisture, it creates a translucent, dewy luminosity. At PD International Makeup Academy, our skin experts execute every step with precision equipment and luxury formulations. Brides and skincare lovers rave about its ultra-plump, radiant finish.'
+              },
+              {
+                name: 'O3+ Facial',
+                icon: 'plus-circle',
+                desc: 'The O3+ Facial is a renowned professional brightening and tan-removal therapy formulated to deliver instant luminosity and even skin tone. Enriched with active vitamin C, niacinamide, and soothing peel-off masks, it targets dullness, sun spots, and fatigue in a single session. Our trained skin specialists at PD International Makeup Academy follow authentic O3+ protocols for safe, visible results. Clients trust this facial before major occasions for a crisp, glowing complexion.'
+              }
+            ]
+          },
+          {
+            label: 'Herbal & Luxury Facials',
+            items: [
+              {
+                name: 'Herbal Cleanup',
+                icon: 'leaf',
+                desc: 'Our Herbal Cleanup offers a gentle, refreshing skin purification using natural botanical cleansers, mild scrubs, steam, and soothing herbal packs. Designed to clear daily pollution, surface oil, and minor blackheads without irritating sensitive skin, it keeps your pores breathing freely. At PD International Makeup Academy, our therapists use calming lymphatic massage strokes for a healthy natural flush. It is an ideal monthly maintenance ritual for fresh, clean skin.'
+              },
+              {
+                name: 'Natural Fruit Facial',
+                icon: 'apple',
+                desc: 'The Natural Fruit Facial harnesses the gentle exfoliating enzymes and antioxidants of fresh fruit extracts to brighten tired, stressed skin. Rich in natural vitamins, this therapy softens rough patches, restores moisture balance, and imparts a healthy, youthful sheen. Our caring skin team at PD International Makeup Academy pairs the treatment with a relaxing facial massage that melts away tension. Clients with normal to dry skin love its gentle, refreshing feel.'
+              },
+              {
+                name: 'Papaya Facial',
+                icon: 'sun',
+                desc: 'Our Papaya Facial utilizes natural papain enzymes to dissolve dead skin buildup, fade mild blemishes, and smooth uneven skin texture gently. Known for its natural skin-clearing properties, papaya helps brighten tanned complexions without harsh chemicals. At PD International Makeup Academy, our aestheticians finish the session with a cooling, pore-tightening mask for lasting clarity. Clients frequently choose this facial for clear, soft, and balanced skin.'
+              },
+              {
+                name: 'Gold Facial',
+                icon: 'crown',
+                desc: 'The Gold Facial infuses skin-revitalizing 24K gold-enriched creams and masks to boost elasticity, improve circulation, and impart a warm, regal glow. Ideal for festive occasions and pre-wedding pampering, this luxury facial helps soften fine lines and revive dull complexions. Our skilled therapists at PD International Makeup Academy perform extended acupressure massage for deep relaxation and radiance. Clients love the luminous, golden-hour sheen it leaves behind.'
+              },
+              {
+                name: 'Diamond Facial',
+                icon: 'gem',
+                desc: 'Our Diamond Facial gently polishes away dull surface cells using fine diamond-dust exfoliators to reveal refined, silky, and illuminated skin. Designed to improve skin texture, minimize the appearance of pores, and boost natural firmness, it delivers an instant polished finish. At PD International Makeup Academy, every step is performed with precision care and deeply hydrating serums. It is a favorite choice for brides and partygoers seeking a bright, crystal-clear glow.'
+              },
+              {
+                name: 'Pearl Facial',
+                icon: 'circle-dot',
+                desc: 'The Pearl Facial enriches your skin with marine pearl minerals and amino acids that soothe redness, balance oil, and create a soft, luminous sheen. Especially beneficial for sensitive or combination skin, it helps even out complexion tone while keeping the skin calm and hydrated. Our trained aestheticians at PD International Makeup Academy apply gentle massage techniques to enhance nutrient absorption. Clients adore the velvety, porcelain-like finish after this facial.'
+              },
+              {
+                name: 'Lotus Facial',
+                icon: 'flower-2',
+                desc: 'Our Lotus Facial combines pure botanical lotus extracts with hydrating plant actives to detoxify, cool, and deeply moisturize stressed skin. Known for its soothing and anti-oxidant properties, lotus helps restore natural skin suppleness and calm environmental irritation. At PD International Makeup Academy, we pair this gentle herbal ritual with relaxing facial massage for complete rejuvenation. Clients love its light, refreshing feel and soft, dewy glow.'
+              },
+              {
+                name: 'Herbal Bleach',
+                icon: 'leaf',
+                desc: 'Our Herbal Bleach gently lightens facial hair to blend seamlessly with your natural skin tone while brightening dullness with soothing botanical extracts. Formulated with aloe vera and calming plant actives, it minimizes tingling and keeps sensitive skin comfortable throughout the process. The skin specialists at PD International Makeup Academy perform a careful pre-check and apply post-bleach hydration for a smooth, even finish. Clients prefer this gentle option for instant facial brightness.'
+              },
+              {
+                name: 'D-Tan Treatment',
+                icon: 'sun-dim',
+                desc: 'Our D-Tan Treatment effectively lifts stubborn sun tan, UV dullness, and uneven pigmentation from the face, neck, and arms without bleaching facial hair. Using lactic acid, kojic extracts, and cooling botanical packs, it restores your skin’s natural clarity and moisture barrier safely. At PD International Makeup Academy, our therapists customize application time to suit your skin sensitivity. It is one of our most requested services after summer outings and outdoor events.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        category: 'Nail Art & Extensions',
+        icon: 'gem',
+        groups: [
+          {
+            label: 'Nail Studio Services',
+            items: [
+              {
+                name: 'Chrome Effect',
+                icon: 'sparkles',
+                desc: 'Chrome Effect nail art transforms your manicure into a sleek, mirror-like metallic finish that shifts beautifully under every light. Our nail artists buff ultra-fine chrome pigments over a cured gel base for a smooth, futuristic glaze in rose gold, silver, pearl, or holographic tones. At PD International Makeup Academy, every chrome set is sealed with a high-gloss scratch-resistant top coat. Clients love this trendy finish for engagements, receptions, and party looks.'
+              },
+              {
+                name: 'Glitter Effect',
+                icon: 'star',
+                desc: 'Glitter Effect nails add dazzling sparkle—from subtle ombré shimmer tips to full-glamour bridal sparkle—customized to match your outfit. Using cosmetic-grade micro-glitters embedded seamlessly within UV-cured gel layers, our nail technicians ensure a completely smooth surface that never snags on fabrics. The nail studio team at PD International Makeup Academy creates clean, balanced designs with precision detail. It is a top favorite for brides and festive celebrations.'
+              },
+              {
+                name: 'Nail Filing & Shaping',
+                icon: 'wand-2',
+                desc: 'Professional Nail Filing & Shaping refines your natural nails into symmetrical, flattering silhouettes—such as almond, square, squoval, or coffin—while gently tidying cuticles. Using sanitized, gentle buffers and nourishing cuticle oils, our specialists prevent splitting and promote healthier nail growth. At PD International Makeup Academy, we finish with a smooth buff or clear strengthening coat for a clean, groomed look. Clients enjoy this quick ritual to keep their hands looking elegant.'
+              },
+              {
+                name: 'Gel Polish',
+                icon: 'palette',
+                desc: 'Gel Polish delivers rich, chip-free color and high-mirror shine that lasts up to two to three weeks without dulling or peeling. Cured instantly under safe UV/LED lamps, it eliminates smudging and keeps your natural nails protected while looking freshly manicured. Our nail artists at PD International Makeup Academy offer an extensive palette of bridal reds, nudes, pastels, and modern shades. Clients love its long-lasting durability and salon-fresh gloss.'
+              },
+              {
+                name: 'Gel Nail Extension',
+                icon: 'gem',
+                desc: 'Gel Nail Extensions add lightweight, flexible, and natural-looking length to short or brittle nails without heavy odor or bulk. Sculpted carefully over nail tips and cured under LED light, gel extensions feel comfortable while providing a sleek canvas for French tips or custom nail art. The certified nail specialists at PD International Makeup Academy ensure gentle prep and clean cuticle sealing for lasting wear. Brides adore gel extensions for their graceful, natural feel.'
+              },
+              {
+                name: 'Acrylic Nail Extension',
+                icon: 'crown',
+                desc: 'Acrylic Nail Extensions provide superior strength, structure, and dramatic length for clients who want bold, durable statement nails that resist breakage. Custom-sculpted by our experienced nail technicians, acrylics hold intricate 3D art, stones, and stiletto or coffin shapes effortlessly. At PD International Makeup Academy, we maintain strict ventilation, hygiene, and precision filing for a smooth, balanced apex. Clients choose acrylics for maximum durability across long wedding festivities.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        category: 'Pre-Bridal, Mehndi, Waxing & Body Care',
+        icon: 'flower-2',
+        groups: [
+          {
+            label: 'Pre-Bridal & Mehndi',
+            items: [
+              {
+                name: 'Complete Pre-Bridal Package',
+                icon: 'heart',
+                desc: 'Our Complete Pre-Bridal Package is a comprehensive head-to-toe beauty regimen designed to prepare brides weeks ahead of their wedding day. Combining luxury facials, full-body polishing, hair spa, waxing, manicure, pedicure, and brow shaping, every session is scheduled to build a natural, radiant glow. The senior team at PD International Makeup Academy personalizes each step to match your skin and hair needs. Brides trust this all-in-one package for stress-free, luminous wedding preparation.'
+              },
+              {
+                name: 'Full Body Polishing',
+                icon: 'sparkles',
+                desc: 'Full Body Polishing gently exfoliates dead skin cells, smooths rough areas, and fades body tanning to leave your skin velvety soft and evenly radiant. Using mineral-rich scrubs, hydrating body oils, and soothing brightening packs, our therapists restore natural suppleness from shoulders to toes. At PD International Makeup Academy, this treatment is performed in a private, hygienic suite for complete comfort. It is a pre-bridal essential for glowing skin in sleeveless or backless outfits.'
+              },
+              {
+                name: 'Basic Mehndi',
+                icon: 'flower-2',
+                desc: 'Basic Mehndi features neat, graceful floral vines, mandalas, and traditional motifs applied cleanly for festivals, Karwa Chauth, Teej, and family gatherings. Our artists prepare fresh, 100% natural, chemical-free henna cones that develop into a rich, deep stain without skin irritation. At PD International Makeup Academy, every stroke is applied with steady precision and artistic balance. Clients love our crisp lines and long-lasting natural color.'
+              },
+              {
+                name: 'Arabic Mehndi',
+                icon: 'flower-2',
+                desc: 'Arabic Mehndi showcases bold, flowing trails of paisleys, leaves, and floral shading arranged diagonally across the hands and feet for an elegant, modern look. Because it leaves graceful negative space, it dries quickly while creating striking visual contrast once the stain deepens. Our skilled mehndi artists at PD International Makeup Academy customize the density and flow to suit your outfit. It is a top favorite for bridesmaids, engagements, and festive parties.'
+              },
+              {
+                name: 'Bridal Mehndi',
+                icon: 'crown',
+                desc: 'Bridal Mehndi is an intricate, full-hand and leg storytelling artwork featuring fine jaali work, dulha-dulhan portraits, lotus motifs, and personalized wedding elements. Using pure organic henna blended with essential oils for a dark, rich mahogany stain, our artists dedicate patient focus to every tiny detail. The bridal team at PD International Makeup Academy ensures comfortable seating and seamless execution. Brides treasure the exquisite intricacy and deep color of our bridal henna.'
+              },
+              {
+                name: 'Manicure & Pedicure',
+                icon: 'hand',
+                desc: 'Our Manicure & Pedicure ritual revitalizes tired hands and feet through warm aromatic soaks, gentle exfoliating scrubs, cuticle care, heel smoothing, and relaxing massage. Designed to soften rough skin, improve circulation, and leave nails neatly shaped and polished, it offers instant comfort and cleanliness. At PD International Makeup Academy, every pedicure tub and tool is thoroughly sanitized between sessions. Clients love this relaxing self-care essential for soft, well-groomed hands and feet.'
+              },
+              {
+                name: 'Eyebrow, Upper Lips & Forehead',
+                icon: 'smile',
+                desc: 'Our Eyebrow, Upper Lips & Forehead threading service shapes your brows with clean symmetry to frame your eyes and lift your facial expression naturally. Using fresh, single-use organic cotton thread and soothing post-threading cooling gel, our specialists minimize redness and discomfort. At PD International Makeup Academy, we shape brows according to your natural arch rather than over-thinning. Clients rely on our gentle, accurate hand for crisp, flattering facial grooming.'
+              }
+            ]
+          },
+          {
+            label: 'Waxing Varieties',
+            items: [
+              {
+                name: 'Rica Wax',
+                icon: 'check-circle',
+                desc: 'Rica Wax is an Italian liposoluble wax enriched with nourishing vegetable oils and beeswax that removes even short, stubborn hair gently from the root. Free from harsh colophony resins, it minimizes redness, slows down hair regrowth, and leaves the skin remarkably smooth without tanning. Our hygiene-focused team at PD International Makeup Academy uses single-use wooden spatulas and soothing post-wax oils. It is our most popular waxing choice for sensitive and normal skin alike.'
+              },
+              {
+                name: 'Chocolate Wax',
+                icon: 'check-circle',
+                desc: 'Chocolate Wax combines rich cocoa antioxidants, almond oil, and glycerin to remove unwanted hair while deeply moisturizing dry, dull skin. Its gentle, lower-temperature formula grips hair firmly without pulling excessively on the skin, helping reduce ingrown hairs and post-wax dryness. At PD International Makeup Academy, our therapists ensure clean, swift application for maximum comfort. Clients love its pleasant aroma and soft, tan-free after-feel.'
+              },
+              {
+                name: 'Honey & Fruit Wax',
+                icon: 'check-circle',
+                desc: 'Honey & Fruit Wax uses natural humectants and gentle fruit extracts to lift hair cleanly while keeping your skin hydrated, soft, and balanced. Ideal for regular monthly grooming, this soothing formula helps calm mild dryness and leaves arms and legs feeling silky smooth. Our trained staff at PD International Makeup Academy maintains strict temperature control and hygienic disposables for every session. Clients appreciate this classic, skin-friendly waxing option.'
+              },
+              {
+                name: 'Hard & Soft Wax',
+                icon: 'check-circle',
+                desc: 'Our Hard & Soft Wax service pairs the right wax texture with each area of your body—using gentle strip-less hard wax for delicate zones and creamy soft wax for larger areas. This tailored approach ensures thorough hair removal with minimal discomfort and zero sticky residue. At PD International Makeup Academy, our specialists prep the skin with protective powders and finish with calming lotions. Clients value the customized comfort and clean results.'
+              },
+              {
+                name: 'Hot & Cold Wax',
+                icon: 'check-circle',
+                desc: 'Hot & Cold Wax options allow our specialists to choose the ideal temperature-controlled formula based on your skin sensitivity and seasonal weather. Warm wax gently opens follicles for effortless root removal, while cold wax offers a soothing alternative for heat-sensitive skin. The grooming team at PD International Makeup Academy tests temperature carefully before every application for complete safety. Clients enjoy smooth, clean skin tailored to their comfort level.'
+              },
+              {
+                name: 'Bean & Laser Wax',
+                icon: 'check-circle',
+                desc: 'Bean & Laser Wax uses modern, peelable stripless wax beads that shrink-wrap around coarse hair without adhering to live skin cells—making it virtually painless. Particularly effective for underarms, upper lip, chin, and sensitive areas, it prevents skin lifting and reduces redness dramatically. At PD International Makeup Academy, our therapists melt fresh beans hygienically for each client. It is a top favorite for delicate areas requiring ultra-gentle care.'
+              },
+              {
+                name: 'Full Body Waxing',
+                icon: 'check-circle',
+                desc: 'Full Body Waxing provides complete, head-to-toe smoothness in a private, sanitized treatment room with attentive, respectful care. Using your preferred premium wax—such as Rica or Chocolate—our experienced therapists work efficiently to leave your skin even-toned, soft, and hair-free for weeks. At PD International Makeup Academy, every session concludes with cooling, hydrating post-wax care to soothe pores. Brides and regular clients rely on this service for effortless all-over smoothness.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+
+    function renderCatalog() {
+      const container = document.getElementById('catalogContainer');
+      container.innerHTML = serviceCatalog.map(cat => `
+        <div class="cat-card">
+          <h2 class="cat-title"><i data-lucide="${cat.icon}"></i> ${escapeHTML(cat.category)}</h2>
+          ${cat.groups.map(grp => `
+            <div class="sub-label">${escapeHTML(grp.label)}</div>
+            <div class="items-grid">
+              ${grp.items.map(item => {
+                const waText = encodeURIComponent(`Hello PD International Makeup Academy, I would like to book the "${item.name}" service.`);
+                return `
+                  <div class="srv-tile" role="button" tabindex="0" aria-expanded="false">
+                    <div class="srv-header-line">
+                      <div class="srv-icon"><i data-lucide="${item.icon}"></i></div>
+                      <span class="srv-title">${escapeHTML(item.name)}</span>
+                    </div>
+                    <div class="srv-details">
+                      <p class="srv-desc">${escapeHTML(item.desc)}</p>
+                      <a href="https://wa.me/919068085233?text=${waText}" target="_blank" rel="noopener" class="btn-book-mini" onclick="event.stopPropagation();">
+                        <i data-lucide="message-circle" style="width:14px;height:14px;"></i>
+                        <span>Book This Service</span>
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function collapseAllTiles() {
+      document.querySelectorAll('.srv-tile.expanded').forEach(tile => {
+        tile.classList.remove('expanded');
+        tile.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function toggleServiceTile(tile) {
+      const wasExpanded = tile.classList.contains('expanded');
+      collapseAllTiles();
+      if (!wasExpanded) {
+        tile.classList.add('expanded');
+        tile.setAttribute('aria-expanded', 'true');
+        setTimeout(() => {
+          tile.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 60);
+      }
+    }
+
+    renderCatalog();
+
+    // Tap/click on any service tile expands it inline and collapses previous one
+    document.querySelectorAll('.srv-tile').forEach(tile => {
+      tile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleServiceTile(tile);
+      });
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleServiceTile(tile);
+        }
+      });
+    });
+
+    // Tapping anywhere outside on the screen collapses the open service
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.srv-tile')) {
+        collapseAllTiles();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') collapseAllTiles();
+    });
+
+    window.addEventListener('load', () => {
+      if (window.lucide) window.lucide.createIcons();
+    }, { once: true });
+  </script>
 </body>
 </html>
