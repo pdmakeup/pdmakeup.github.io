@@ -712,7 +712,7 @@
       margin-top: 2px;
     }
 
-    /* Live Monthly Test Results (Top 3 Podium + Ranks 4-10) */
+    /* Live Monthly Results (Top 3 Podium + Ranks 4-10) */
     .result-card {
       background: linear-gradient(145deg, #ffffff 0%, #fcf8fa 100%);
       overflow: hidden;
@@ -1476,18 +1476,18 @@
       </div>
     </section>
 
-    <!-- Live Monthly Test Leaderboard -->
+    <!-- Live Monthly Academy Leaderboard -->
     <section id="results" class="section-block">
       <div class="apple-card result-card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Monthly Academy Test Leaderboard</h2>
+            <h2 class="card-title">Monthly Academy Leaderboard</h2>
             <p class="card-subtitle">Top 10 performers from our latest monthly assessment</p>
           </div>
           <div class="result-meta">
             <span class="meta-pill" id="testNamePill">
               <i data-lucide="award" style="width:14px;height:14px;"></i>
-              <span>Loading Test...</span>
+              <span>Loading...</span>
             </span>
             <span class="meta-pill" id="testDatePill">
               <i data-lucide="calendar" style="width:14px;height:14px;"></i>
@@ -1497,7 +1497,7 @@
         </div>
 
         <div id="leaderboardContainer">
-          <div class="empty-result-box">Loading latest monthly test rankings...</div>
+          <div class="empty-result-box">Loading latest monthly rankings...</div>
         </div>
       </div>
     </section>
@@ -1808,7 +1808,7 @@
       if (window.lucide) window.lucide.createIcons();
     }, { once: true });
 
-    // Live Google Sheet Leaderboard (Shows Student Names Only — No Registration Numbers)
+    // Live Google Sheet Leaderboard (Ranks 1, 2, 3 assigned directly from first 3 student rows; 4-10 from sheet)
     const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
 
     const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -1823,13 +1823,6 @@
       return value === null || value === undefined ? '' : String(value).trim();
     };
 
-    const getRankNumber = (value) => {
-      const match = String(value ?? '').match(/\d+/);
-      if (!match) return NaN;
-      const rank = Number(match[0]);
-      return Number.isInteger(rank) && rank >= 1 && rank <= 10 ? rank : NaN;
-    };
-
     const renderLeaderboard = (rankMap) => {
       const container = document.getElementById('leaderboardContainer');
       const students = Object.keys(rankMap)
@@ -1838,7 +1831,7 @@
         .sort((a, b) => a.rank - b.rank);
 
       if (!students.length) {
-        container.innerHTML = '<div class="empty-result-box">Upcoming monthly test results will be announced soon.</div>';
+        container.innerHTML = '<div class="empty-result-box">Upcoming monthly results will be announced soon.</div>';
         return;
       }
 
@@ -1878,15 +1871,16 @@
 
         const columns = response.table.cols || [];
         const rows = response.table.rows || [];
-        let testName = 'Monthly Test';
+        let testName = 'Monthly Assessment';
         let testDate = '';
         const rankMap = {};
+        const studentList = [];
 
         rows.forEach(row => {
           const cells = row.c || [];
-          const colB = readCell(cells, 1); // Rank
+          const colB = readCell(cells, 1);
           const colC = readCell(cells, 2); // Registration No. or Date
-          const colD = readCell(cells, 3); // Student Name or Test Name
+          const colD = readCell(cells, 3); // Student Name or Test Title
 
           if (colB.toLowerCase() === 'date') {
             if (colC) testDate = colC;
@@ -1894,14 +1888,22 @@
             return;
           }
 
-          const rank = getRankNumber(colB);
-          // Column D holds the student's Name (Column C is Registration No.)
-          const studentName = colD;
-          if (Number.isFinite(rank) && studentName && studentName.toLowerCase() !== 'name') {
-            rankMap[rank] = studentName;
+          // Skip header/title rows and collect actual student names in exact order
+          if (!colD) return;
+          const lowerD = colD.toLowerCase();
+          if (lowerD === 'name' || lowerD === 'result' || lowerD.includes('academy') || lowerD.includes('monthly')) {
+            return;
           }
+
+          studentList.push(colD);
         });
 
+        // Directly assign 1, 2, 3 to the first three names, and 4..10 to the rest
+        studentList.slice(0, 10).forEach((name, idx) => {
+          rankMap[idx + 1] = name;
+        });
+
+        // Also check header labels in case Google merged rows 1-4 into column headers
         const headerText = columns.map(c => c && c.label ? String(c.label) : '').join(' ');
         const dateMatch = headerText.match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
         if (dateMatch && !testDate) testDate = dateMatch[0];
@@ -1909,36 +1911,20 @@
         const nameHeader = columns[3] && columns[3].label ? String(columns[3].label) : '';
         if (nameHeader) {
           const marker = nameHeader.search(/\bName\b/i);
-          const cleanHeader = nameHeader.replace(/\bRESULT\b/gi, '').trim();
           if (marker !== -1) {
             const title = nameHeader.slice(0, marker).replace(/\bRESULT\b/gi, '').trim();
             if (title) testName = title;
-            if (!rankMap[1]) {
-              const tail = nameHeader.slice(marker + 4).trim();
-              const existing = Object.keys(rankMap).map(Number);
-              const missing = Math.min(3, (existing.length ? Math.min(...existing) : 4) - 1);
-              if (tail && missing > 0) {
-                const words = tail.split(/\s+/);
-                let position = 0;
-                for (let rank = 1; rank <= missing && position < words.length; rank++) {
-                  const leftRanks = missing - rank + 1;
-                  const leftWords = words.length - position;
-                  const take = leftWords > leftRanks ? 2 : 1;
-                  rankMap[rank] = words.slice(position, position + take).join(' ');
-                  position += take;
-                }
-              }
-            }
-          } else if (cleanHeader) {
-            testName = cleanHeader;
+          } else {
+            const cleanHeader = nameHeader.replace(/\bRESULT\b/gi, '').trim();
+            if (cleanHeader) testName = cleanHeader;
           }
         }
 
-        testNameEl.textContent = testName || 'Monthly Test';
+        testNameEl.textContent = testName || 'Monthly Assessment';
         testDateEl.textContent = testDate || 'Latest Assessment';
         renderLeaderboard(rankMap);
       } catch (error) {
-        testNameEl.textContent = 'Monthly Test';
+        testNameEl.textContent = 'Monthly Assessment';
         testDateEl.textContent = 'Schedule';
         container.innerHTML = '<div class="empty-result-box">Results could not be loaded right now. Please try again shortly.</div>';
       }
@@ -1946,10 +1932,10 @@
 
     function loadMonthlyResults() {
       const script = document.createElement('script');
-      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Result&headers=4&tqx=responseHandler:handleSheetData`;
+      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Result&headers=1&tqx=responseHandler:handleSheetData`;
       script.async = true;
       script.onerror = () => {
-        document.querySelector('#testNamePill span').textContent = 'Monthly Test';
+        document.querySelector('#testNamePill span').textContent = 'Monthly Assessment';
         document.querySelector('#testDatePill span').textContent = 'Schedule';
         document.getElementById('leaderboardContainer').innerHTML =
           '<div class="empty-result-box">Results could not be loaded right now. Please try again shortly.</div>';
