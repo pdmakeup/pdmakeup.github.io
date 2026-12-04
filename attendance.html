@@ -6,16 +6,13 @@
   <title>Student Attendance — PD International Makeup Academy</title>
   <meta name="description" content="Official Monthly Student Attendance Portal of PD International Makeup Academy." />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="Pdlogo2.png" />
-  <link rel="apple-touch-icon" href="Pdlogo2.png" />
+  <link rel="icon" type="image/jpeg" href="Pdlogo2.jpg" />
+  <link rel="apple-touch-icon" href="Pdlogo2.jpg" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <style>
@@ -60,57 +57,39 @@
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
-      padding: 22px 16px 60px;
+      padding-bottom: 60px;
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
 
-    /* Top Bar */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
+    /* Shared Top Strip & Sticky Navbar */
+    .top-strip { background: #ffffff; border-bottom: 1px solid var(--border-light); font-size: 12.5px; color: var(--text-secondary); padding: 9px 0; }
+    .top-strip-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .top-info-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .top-info-item { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .top-info-item:hover { color: var(--brand-maroon); }
+    .top-socials { display: flex; align-items: center; gap: 9px; }
+    .social-circle { width: 29px; height: 29px; border-radius: 50%; background: var(--bg-page); display: inline-flex; align-items: center; justify-content: center; color: var(--text-primary); transition: all 0.25s ease; }
+    .social-circle:hover { background: var(--brand-maroon); color: #ffffff; transform: translateY(-2px); }
 
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-decoration: none;
-      background: #ffffff;
-      padding: 9px 18px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
-      transition: all 0.2s ease;
-    }
-
-    .back-link:hover {
-      color: var(--brand-maroon);
-      transform: translateY(-1px);
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #ffffff;
-      color: var(--brand-maroon);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-light);
-    }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); margin-bottom: 24px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { height: 46px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title, .brand-sub { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; color: var(--brand-maroon); line-height: 1.2; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-link { font-size: 14px; font-weight: 500; color: var(--text-primary); transition: color 0.2s; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 10px 0; }
+    .nav-link:hover { color: var(--brand-maroon); }
+    .dropdown { position: relative; }
+    .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px); background: #ffffff; border-radius: 24px; padding: 10px; min-width: 235px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); border: 1px solid var(--border-light); opacity: 0; visibility: hidden; transition: all 0.22s ease; }
+    .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; font-size: 13.5px; font-weight: 500; color: var(--text-primary); transition: background 0.2s, color 0.2s; }
+    .dropdown-item:hover { background: var(--brand-maroon-soft); color: var(--brand-maroon); }
+    .btn-primary { background: var(--brand-maroon); color: #ffffff; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; border: none; cursor: pointer; white-space: nowrap; }
+    .btn-primary:hover { background: var(--brand-maroon-dark); transform: translateY(-2px); }
+    .mobile-menu-btn { display: none; background: var(--bg-page); border: none; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
     /* Header Card */
     .header-card {
@@ -122,41 +101,11 @@
       margin-bottom: 20px;
     }
 
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-row img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .header-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    .header-sub {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .brand-row img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+    .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.2; }
+    .header-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 3px; }
 
     .month-pill {
       display: inline-flex;
@@ -171,7 +120,6 @@
       box-shadow: 0 8px 20px rgba(122, 20, 56, 0.22);
     }
 
-    /* Search & Legend Bar */
     .controls-row {
       display: flex;
       align-items: center;
@@ -182,20 +130,8 @@
       border-top: 1px solid var(--border-light);
     }
 
-    .search-box {
-      position: relative;
-      flex: 1 1 280px;
-      max-width: 380px;
-    }
-
-    .search-box i {
-      position: absolute;
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-secondary);
-      pointer-events: none;
-    }
+    .search-box { position: relative; flex: 1 1 280px; max-width: 380px; }
+    .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); pointer-events: none; }
 
     .search-input {
       width: 100%;
@@ -210,232 +146,51 @@
       transition: all 0.2s;
     }
 
-    .search-input:focus {
-      background: #ffffff;
-      border-color: var(--brand-maroon);
-      box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1);
-    }
+    .search-input:focus { background: #ffffff; border-color: var(--brand-maroon); box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1); }
 
-    .legend-group {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-    }
-
+    .legend-group { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 12px; font-weight: 600; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: var(--radius-pill); }
     .legend-p { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
     .legend-a { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
     .legend-h { background: var(--holiday-bg); color: var(--holiday-text); border: 1px solid var(--holiday-border); }
     .legend-n { background: #f2f2f5; color: var(--text-secondary); border: 1px solid var(--border-light); }
 
     /* Unified Master Attendance Table Card */
-    .table-card {
-      background: var(--bg-card);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-apple);
-      border: 1px solid var(--border-light);
-      overflow: hidden;
-    }
+    .table-card { background: var(--bg-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-apple); border: 1px solid var(--border-light); overflow: hidden; }
+    .table-hint { padding: 12px 24px; background: var(--bg-subtle); border-bottom: 1px solid var(--border-light); font-size: 12.5px; font-weight: 500; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-    .table-hint {
-      padding: 12px 24px;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-light);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    table.att-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+    .att-table thead th { background: #fafafa; color: var(--text-secondary); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; padding: 14px 10px; border-bottom: 1px solid var(--border-light); white-space: nowrap; text-align: center; }
+    .att-table thead th.sticky-col { position: sticky; left: 0; z-index: 5; background: #fafafa; text-align: left; padding-left: 22px; min-width: 215px; box-shadow: 4px 0 12px rgba(0, 0, 0, 0.03); }
+    .att-table thead th.holiday-th { background: var(--holiday-bg); color: var(--holiday-text); }
 
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .att-table tbody tr.student-row:hover td { background: #fcf8fa; }
+    .att-table tbody tr.student-row.active-row td { background: var(--brand-maroon-soft); }
+    .att-table tbody td { padding: 12px 8px; border-bottom: 1px solid var(--border-light); text-align: center; vertical-align: middle; background: #ffffff; white-space: nowrap; }
+    .att-table tbody td.sticky-col { position: sticky; left: 0; z-index: 4; text-align: left; padding: 12px 16px 12px 22px; min-width: 215px; box-shadow: 4px 0 12px rgba(0, 0, 0, 0.03); }
 
-    table.att-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 13.5px;
-    }
+    .student-trigger { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: transparent; border: none; text-align: left; font-family: inherit; cursor: pointer; padding: 4px 6px; border-radius: 12px; transition: background 0.15s ease; }
+    .student-trigger:hover { background: rgba(122, 20, 56, 0.06); }
+    .st-name { display: block; font-size: 14.5px; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
+    .student-trigger:hover .st-name, .active-row .st-name { color: var(--brand-maroon); }
+    .st-reg { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.04em; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    .att-table thead th {
-      background: #fafafa;
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 14px 10px;
-      border-bottom: 1px solid var(--border-light);
-      white-space: nowrap;
-      text-align: center;
-    }
+    .chevron-pill { width: 24px; height: 24px; border-radius: 50%; background: var(--bg-page); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.2s ease, background 0.2s ease; }
+    .active-row .chevron-pill { background: var(--brand-maroon); color: #ffffff; transform: rotate(180deg); }
 
-    .att-table thead th.sticky-col {
-      position: sticky;
-      left: 0;
-      z-index: 5;
-      background: #fafafa;
-      text-align: left;
-      padding-left: 22px;
-      min-width: 215px;
-      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.03);
-    }
-
-    .att-table thead th.holiday-th {
-      background: var(--holiday-bg);
-      color: var(--holiday-text);
-    }
-
-    .att-table tbody tr.student-row {
-      transition: background 0.15s ease;
-    }
-
-    .att-table tbody tr.student-row:hover td {
-      background: #fcf8fa;
-    }
-
-    .att-table tbody tr.student-row.active-row td {
-      background: var(--brand-maroon-soft);
-    }
-
-    .att-table tbody td {
-      padding: 12px 8px;
-      border-bottom: 1px solid var(--border-light);
-      text-align: center;
-      vertical-align: middle;
-      background: #ffffff;
-      white-space: nowrap;
-    }
-
-    /* Sticky Left Student Name + Registration Number Box */
-    .att-table tbody td.sticky-col {
-      position: sticky;
-      left: 0;
-      z-index: 4;
-      text-align: left;
-      padding: 12px 16px 12px 22px;
-      min-width: 215px;
-      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.03);
-    }
-
-    .student-trigger {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-      background: transparent;
-      border: none;
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 12px;
-      transition: background 0.15s ease;
-    }
-
-    .student-trigger:hover {
-      background: rgba(122, 20, 56, 0.06);
-    }
-
-    .st-name {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.25;
-    }
-
-    .student-trigger:hover .st-name,
-    .active-row .st-name {
-      color: var(--brand-maroon);
-    }
-
-    .st-reg {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .chevron-pill {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--bg-page);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .active-row .chevron-pill {
-      background: var(--brand-maroon);
-      color: #ffffff;
-      transform: rotate(180deg);
-    }
-
-    /* Percentage Pill in Table */
-    .pct-pill {
-      display: inline-block;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .pct-pill { display: inline-block; padding: 4px 11px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .pct-high { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
     .pct-mid { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
     .pct-low { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
 
-    /* Table Cell Marks */
-    .mark-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 28px;
-      padding: 0 6px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
+    .mark-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 9px; font-size: 12px; font-weight: 800; }
     .mark-p { background: var(--green-bg); color: var(--green-text); }
     .mark-a { background: var(--red-bg); color: var(--red-text); }
-    .mark-h {
-      background: var(--holiday-bg);
-      color: var(--holiday-text);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 0 7px;
-    }
+    .mark-h { background: var(--holiday-bg); color: var(--holiday-text); font-size: 10px; font-weight: 700; padding: 0 7px; }
     .mark-n { background: #f4f4f6; color: #a1a1aa; }
 
-    /* Tap-to-Open Floating Dropdown Card for Individual Student */
+    /* Tap-to-Open Floating Dropdown Card */
     .student-popover {
       position: fixed;
       z-index: 2000;
@@ -449,105 +204,42 @@
       animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .student-popover.open {
-      display: block;
-    }
+    .student-popover.open { display: block; }
 
     @keyframes popIn {
       from { opacity: 0; transform: translateY(8px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .pop-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-light);
-      margin-bottom: 14px;
-    }
+    .pop-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-light); margin-bottom: 14px; }
+    .pop-identity { display: flex; align-items: center; gap: 11px; }
+    .pop-avatar { width: 42px; height: 42px; border-radius: 14px; background: var(--brand-maroon-soft); color: var(--brand-maroon); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pop-name { font-size: 16.5px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+    .pop-reg { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    .pop-identity {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .pop-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: var(--brand-maroon-soft);
-      color: var(--brand-maroon);
-      font-weight: 700;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .pop-name {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    .pop-reg {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pop-days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .pop-day {
-      border-radius: 10px;
-      padding: 6px 2px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      border: 1px solid transparent;
-    }
-
-    .pop-day-num {
-      font-size: 10px;
-      font-weight: 700;
-      opacity: 0.8;
-    }
-
-    .pop-day-val {
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
+    .pop-days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .pop-day { border-radius: 10px; padding: 6px 2px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px solid transparent; }
+    .pop-day-num { font-size: 10px; font-weight: 700; opacity: 0.8; }
+    .pop-day-val { font-size: 11px; font-weight: 800; line-height: 1.1; }
     .pop-day.p { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
     .pop-day.a { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
     .pop-day.h { background: var(--holiday-bg); color: var(--holiday-text); border-color: var(--holiday-border); }
     .pop-day.h .pop-day-val { font-size: 8px; font-weight: 700; }
     .pop-day.n { background: #f5f5f7; color: #9e9ea4; }
 
-    .state-box {
-      background: #ffffff;
-      border-radius: var(--radius-xl);
-      padding: 48px 24px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 15px;
-      font-weight: 500;
-      border: 1px dashed rgba(122, 20, 56, 0.25);
+    .state-box { background: #ffffff; border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; color: var(--text-secondary); font-size: 15px; font-weight: 500; border: 1px dashed rgba(122, 20, 56, 0.25); }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 14px; }
+      .top-strip { font-size: 11px; }
+      .nav-inner { height: 66px; }
+      .brand img { height: 40px; }
+      .brand-title, .brand-sub { font-size: 12.5px; }
+      .btn-primary { padding: 9px 15px; font-size: 13px; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 14px; right: 14px; background: #ffffff; flex-direction: column; align-items: flex-start; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); border: 1px solid var(--border-light); gap: 6px; }
+      .nav-links.active { display: flex; }
+      .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; padding: 4px 0 4px 12px; }
+      .mobile-menu-btn { display: inline-flex; }
     }
 
     @media (max-width: 640px) {
@@ -555,11 +247,7 @@
       .header-title { font-size: 20px; }
       .table-card { border-radius: 24px; }
       .att-table thead th.sticky-col,
-      .att-table tbody td.sticky-col {
-        min-width: 175px;
-        padding-left: 14px;
-        padding-right: 10px;
-      }
+      .att-table tbody td.sticky-col { min-width: 175px; padding-left: 14px; padding-right: 10px; }
       .st-name { font-size: 13.5px; }
       .st-reg { font-size: 11px; }
     }
@@ -567,24 +255,116 @@
 </head>
 <body>
 
-  <div class="container">
-    <!-- Top Navigation -->
-    <div class="top-bar">
-      <a href="index.html" class="back-link">
-        <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
-        <span>Back to Academy Home</span>
-      </a>
-      <div class="live-badge">
-        <i data-lucide="calendar-check" style="width:15px;height:15px;"></i>
-        <span>Official Attendance Portal</span>
+  <!-- Top Info Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-info-left">
+        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="top-info-item">
+          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
+          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)</span>
+        </a>
+        <a href="tel:+919068085233" class="top-info-item">
+          <i data-lucide="phone" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
+          <span>+91 90680 85233</span>
+        </a>
+      </div>
+      <div class="top-socials">
+        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="X">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
       </div>
     </div>
+  </div>
 
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
+        <div class="brand-text">
+          <span class="brand-title">PD INTERNATIONAL</span>
+          <span class="brand-sub">MAKEUP ACADEMY</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="dropdown">
+          <a href="index.html" class="nav-link">Home</a>
+          <div class="dropdown-menu" style="min-width:170px;">
+            <a href="admin.html" class="dropdown-item">
+              <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
+              <span>Admin</span>
+            </a>
+          </div>
+        </li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="courses.html" class="nav-link">Courses</a></li>
+        <li><a href="index.html#artists" class="nav-link">Best Artists</a></li>
+        <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+
+        <li class="dropdown">
+          <span class="nav-link" style="color:var(--brand-maroon);font-weight:600;">
+            Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
+          </span>
+          <div class="dropdown-menu">
+            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
+              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Academy Registration</span>
+            </a>
+            <a href="attendance.html" class="dropdown-item">
+              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Attendance</span>
+            </a>
+            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="dropdown-item">
+              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Check Fees</span>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
+              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Monthly Test</span>
+            </a>
+            <a href="index.html#results" class="dropdown-item">
+              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Monthly Star Performers</span>
+            </a>
+            <a href="verification.html" class="dropdown-item">
+              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Student Verification</span>
+            </a>
+          </div>
+        </li>
+
+        <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
+          <span>Register Now</span>
+          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
     <!-- Header & Search Card -->
     <section class="header-card">
       <div class="header-top">
         <div class="brand-row">
-          <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.png';" alt="PD Logo" />
+          <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD Logo" />
           <div>
             <h1 class="header-title">Monthly Student Attendance</h1>
             <p class="header-sub">PD International Makeup Academy • Live Attendance Record</p>
@@ -623,10 +403,14 @@
     </section>
   </div>
 
-  <!-- Floating Student Calendar Dropdown Card (Opens on Tap, Closes on Outside Tap) -->
+  <!-- Floating Student Calendar Dropdown Card -->
   <div class="student-popover" id="studentPopover" role="dialog" aria-modal="false"></div>
 
   <script>
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
     const ATTENDANCE_SHEET_ID = '148cRtDcZcdFZQpqgyUfAulOMLN7YufS16djgWQn_viU';
     let allStudents = [];
     let filteredStudents = [];
@@ -650,7 +434,6 @@
       return val === null || val === undefined ? '' : String(val).trim();
     };
 
-    // Show ONLY last 4 digits: "XXXX XXXX 7378"
     function maskRegNumber(raw) {
       const digits = String(raw || '').replace(/\D/g, '');
       if (digits.length >= 4) {
@@ -660,7 +443,6 @@
       return trimmed ? `XXXX XXXX ${trimmed.slice(-4)}` : 'XXXX XXXX ----';
     }
 
-    // Exact days in given Month & Year (handles 28/29/30/31 automatically)
     function getDaysInMonth(monthName, yearStr) {
       const months = {
         january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
@@ -690,13 +472,11 @@
     function openStudentPopover(idx, triggerBtn) {
       const pop = document.getElementById('studentPopover');
 
-      // If tapping the same open student again -> toggle close
       if (activeStudentIndex === idx && pop.classList.contains('open')) {
         closeStudentPopover();
         return;
       }
 
-      // Close previous highlight and highlight newly tapped row
       document.querySelectorAll('tr.student-row.active-row').forEach(row => row.classList.remove('active-row'));
       const rowEl = triggerBtn.closest('tr.student-row');
       if (rowEl) rowEl.classList.add('active-row');
@@ -762,7 +542,6 @@
 
       pop.classList.add('open');
 
-      // Position neatly below (or above if near bottom of screen) the tapped student name
       const rect = triggerBtn.getBoundingClientRect();
       const popRect = pop.getBoundingClientRect();
       const margin = 12;
@@ -782,7 +561,6 @@
       pop.style.top = `${top}px`;
     }
 
-    // Render Single Unified Sheet Table
     function renderAttendanceTable(list) {
       const container = document.getElementById('attendanceContainer');
       closeStudentPopover();
@@ -792,14 +570,12 @@
         return;
       }
 
-      // Build table header (Student Name/Reg + Attendance % + Dates 1..N)
       let dateHeadersHTML = '';
       for (let day = 1; day <= totalDaysInMonth; day++) {
         const isHoliday = activeDateColumns[day] === undefined;
         dateHeadersHTML += `<th class="${isHoliday ? 'holiday-th' : ''}">${day}</th>`;
       }
 
-      // Build rows for each student
       const rowsHTML = list.map((st, idx) => {
         const pctClass = getPercentageClass(st.percentage);
         let cellsHTML = '';
@@ -865,7 +641,6 @@
 
       if (window.lucide) window.lucide.createIcons();
 
-      // Attach tap handlers to each student name button
       container.querySelectorAll('.student-trigger').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -874,11 +649,9 @@
         });
       });
 
-      // Close popover if user scrolls horizontally inside the table
       document.getElementById('tableScrollArea').addEventListener('scroll', closeStudentPopover, { passive: true });
     }
 
-    // Close popover when tapping/clicking anywhere outside on the page
     document.addEventListener('click', (e) => {
       const pop = document.getElementById('studentPopover');
       if (!pop.classList.contains('open')) return;
@@ -986,7 +759,6 @@
       document.body.appendChild(script);
     }
 
-    // Live Search Filter (Name or Last 4 Digits)
     document.getElementById('searchInput').addEventListener('input', function() {
       const q = this.value.trim().toLowerCase();
       if (!q) {
