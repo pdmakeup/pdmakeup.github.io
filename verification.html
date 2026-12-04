@@ -6,16 +6,13 @@
   <title>Student & Certificate Verification — PD International Makeup Academy</title>
   <meta name="description" content="Official Student and Certificate Verification Portal of PD International Makeup Academy." />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="Pdlogo2.png" />
-  <link rel="apple-touch-icon" href="Pdlogo2.png" />
+  <link rel="icon" type="image/jpeg" href="Pdlogo2.jpg" />
+  <link rel="apple-touch-icon" href="Pdlogo2.jpg" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <style>
@@ -23,9 +20,9 @@
       --bg-page: #f5f5f7;
       --bg-card: #ffffff;
       --brand-maroon: #7a1438;
+      --brand-maroon-dark: #450a1f;
       --brand-maroon-soft: #f6e8ed;
 
-      /* Status Colors */
       --green-text: #157347;
       --green-bg: #e7f6ee;
       --green-border: #bfe6d1;
@@ -46,6 +43,7 @@
       --text-secondary: #6e6e73;
       --border-light: rgba(0, 0, 0, 0.08);
       --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.05);
+      --radius-pill: 9999px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,49 +54,51 @@
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 28px 16px 48px;
+      padding-bottom: 54px;
     }
 
+    a { text-decoration: none; color: inherit; }
+    .nav-container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+
+    /* Shared Top Strip & Sticky Navbar */
+    .top-strip { background: #ffffff; border-bottom: 1px solid var(--border-light); font-size: 12.5px; color: var(--text-secondary); padding: 9px 0; }
+    .top-strip-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .top-info-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .top-info-item { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .top-info-item:hover { color: var(--brand-maroon); }
+    .top-socials { display: flex; align-items: center; gap: 9px; }
+    .social-circle { width: 29px; height: 29px; border-radius: 50%; background: var(--bg-page); display: inline-flex; align-items: center; justify-content: center; color: var(--text-primary); transition: all 0.25s ease; }
+    .social-circle:hover { background: var(--brand-maroon); color: #ffffff; transform: translateY(-2px); }
+
+    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); margin-bottom: 28px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { height: 46px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title, .brand-sub { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; color: var(--brand-maroon); line-height: 1.2; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-link { font-size: 14px; font-weight: 500; color: var(--text-primary); transition: color 0.2s; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 10px 0; }
+    .nav-link:hover { color: var(--brand-maroon); }
+    .dropdown { position: relative; }
+    .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px); background: #ffffff; border-radius: 24px; padding: 10px; min-width: 235px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); border: 1px solid var(--border-light); opacity: 0; visibility: hidden; transition: all 0.22s ease; }
+    .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; font-size: 13.5px; font-weight: 500; color: var(--text-primary); transition: background 0.2s, color 0.2s; }
+    .dropdown-item:hover { background: var(--brand-maroon-soft); color: var(--brand-maroon); }
+    .btn-primary { background: var(--brand-maroon); color: #ffffff; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; border: none; cursor: pointer; white-space: nowrap; }
+    .btn-primary:hover { background: var(--brand-maroon-dark); transform: translateY(-2px); }
+    .mobile-menu-btn { display: none; background: var(--bg-page); border: none; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+
+    /* Verification Wrapper */
     .wrapper {
       width: 100%;
       max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
       display: flex;
       flex-direction: column;
       gap: 22px;
     }
 
-    /* Top Back Navigation */
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-decoration: none;
-      background: #ffffff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
-      transition: all 0.2s ease;
-    }
-
-    .back-link:hover {
-      color: var(--brand-maroon);
-      border-color: rgba(122, 20, 56, 0.25);
-    }
-
-    /* Main Card */
     .card {
       background: var(--bg-card);
       border-radius: 28px;
@@ -135,18 +135,11 @@
     }
 
     .portal-brand h2 {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: -0.01em;
-      color: var(--text-primary);
+      color: var(--brand-maroon);
       line-height: 1.2;
-    }
-
-    .portal-brand span {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
@@ -164,32 +157,13 @@
       white-space: nowrap;
     }
 
-    .status-pill.blue {
-      background: var(--blue-bg);
-      color: var(--blue-text);
-      border-color: var(--blue-border);
-    }
+    .status-pill.blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .status-pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .status-pill.red { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
 
-    .status-pill.amber {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
+    .card-body { padding: 36px 28px 30px; }
 
-    .status-pill.red {
-      background: var(--red-bg);
-      color: var(--red-text);
-      border-color: var(--red-border);
-    }
-
-    .card-body {
-      padding: 36px 28px 30px;
-    }
-
-    .hero-center {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+    .hero-center { text-align: center; margin-bottom: 28px; }
 
     .award-emblem {
       width: 48px;
@@ -201,30 +175,11 @@
       justify-content: center;
     }
 
-    .hero-center h1 {
-      font-size: 25px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
+    .hero-center h1 { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 6px; }
+    .hero-center p { font-size: 14px; color: var(--text-secondary); }
 
-    .hero-center p {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .form-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
+    .form-group { display: flex; flex-direction: column; gap: 10px; }
+    .form-label { font-size: 14px; font-weight: 600; color: var(--text-primary); }
 
     .reg-input {
       width: 100%;
@@ -239,10 +194,7 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .reg-input:focus {
-      border-color: #1d1d1f;
-      box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
-    }
+    .reg-input:focus { border-color: #1d1d1f; box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08); }
 
     .verify-btn {
       width: 100%;
@@ -263,23 +215,10 @@
       transition: background 0.2s, transform 0.15s;
     }
 
-    .verify-btn:hover {
-      background: #2c2c30;
-      transform: translateY(-1px);
-    }
+    .verify-btn:hover { background: #2c2c30; transform: translateY(-1px); }
+    .verify-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
-    .verify-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .helper-note {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 14px;
-    }
+    .helper-note { text-align: center; font-size: 12.5px; color: var(--text-secondary); margin-top: 14px; }
 
     .card-footer-secure {
       background: #fafafa;
@@ -292,37 +231,19 @@
       gap: 5px;
     }
 
-    .secure-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .secure-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
+    .secure-title { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+    .secure-sub { font-size: 12px; color: var(--text-secondary); }
 
     /* Result Card */
-    .result-card {
-      display: none;
-      animation: fadeUp 0.28s ease;
-    }
-
-    .result-card.show {
-      display: block;
-    }
+    .result-card { display: none; animation: fadeUp 0.28s ease; }
+    .result-card.show { display: block; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .verified-banner {
-      text-align: center;
-      padding: 30px 24px 24px;
-      border-bottom: 1px solid var(--border-light);
-    }
+    .verified-banner { text-align: center; padding: 30px 24px 24px; border-bottom: 1px solid var(--border-light); }
 
     .shield-circle {
       width: 54px;
@@ -340,25 +261,12 @@
     .shield-circle.amber { background: var(--amber-bg); color: var(--amber-text); }
     .shield-circle.red { background: var(--red-bg); color: var(--red-text); }
 
-    .verified-banner h2 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--green-text);
-      margin-bottom: 6px;
-    }
-
+    .verified-banner h2 { font-size: 22px; font-weight: 700; color: var(--green-text); margin-bottom: 6px; }
     .verified-banner h2.blue { color: var(--blue-text); }
     .verified-banner h2.amber { color: var(--amber-text); }
     .verified-banner h2.red { color: var(--red-text); }
+    .verified-banner p { font-size: 13.5px; color: var(--text-secondary); max-width: 520px; margin: 0 auto; }
 
-    .verified-banner p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    /* Prominent Center Grade Highlight Box */
     .grade-showcase {
       margin-top: 20px;
       display: inline-flex;
@@ -372,119 +280,41 @@
       box-shadow: 0 6px 18px rgba(21, 115, 71, 0.08);
     }
 
-    .grade-showcase.blue {
-      background: linear-gradient(145deg, #f4f8ff 0%, #e6effe 100%);
-      border-color: var(--blue-border);
-      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.07);
-    }
+    .grade-showcase.blue { background: linear-gradient(145deg, #f4f8ff 0%, #e6effe 100%); border-color: var(--blue-border); box-shadow: 0 6px 18px rgba(29, 78, 216, 0.07); }
+    .grade-showcase.amber { background: linear-gradient(145deg, #fffdf4 0%, #fef3c7 100%); border-color: var(--amber-border); box-shadow: none; }
+    .grade-showcase.red { background: linear-gradient(145deg, #fff6f5 0%, #fee2e2 100%); border-color: var(--red-border); box-shadow: none; }
 
-    .grade-showcase.amber {
-      background: linear-gradient(145deg, #fffdf4 0%, #fef3c7 100%);
-      border-color: var(--amber-border);
-      box-shadow: none;
-    }
-
-    .grade-showcase.red {
-      background: linear-gradient(145deg, #fff6f5 0%, #fee2e2 100%);
-      border-color: var(--red-border);
-      box-shadow: none;
-    }
-
-    .grade-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 2px;
-    }
-
-    .grade-value {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--green-text);
-      line-height: 1.15;
-    }
-
-    .grade-value.text-mode {
-      font-size: 17px;
-      font-weight: 700;
-      padding: 4px 0;
-    }
-
+    .grade-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 2px; }
+    .grade-value { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: var(--green-text); line-height: 1.15; }
+    .grade-value.text-mode { font-size: 17px; font-weight: 700; padding: 4px 0; }
     .grade-showcase.blue .grade-value { color: var(--blue-text); }
     .grade-showcase.amber .grade-value { color: var(--amber-text); }
     .grade-showcase.red .grade-value { color: var(--red-text); }
 
-    /* Details List */
-    .details-list {
-      padding: 8px 28px 12px;
-    }
+    .details-list { padding: 8px 28px 12px; }
+    .detail-row { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--border-light); gap: 16px; }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-key { font-size: 14px; color: var(--text-secondary); font-weight: 500; flex-shrink: 0; }
+    .detail-val { font-size: 14.5px; font-weight: 700; color: var(--text-primary); text-align: right; }
 
-    .detail-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--border-light);
-      gap: 16px;
-    }
+    .row-badge { display: inline-block; padding: 4px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .row-badge.blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .row-badge.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .row-badge.red { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
 
-    .detail-row:last-child {
-      border-bottom: none;
-    }
+    .result-footer-note { border-top: 1px solid var(--border-light); padding: 16px 24px; text-align: center; font-size: 12.5px; color: var(--text-secondary); background: #fafafa; }
 
-    .detail-key {
-      font-size: 14px;
-      color: var(--text-secondary);
-      font-weight: 500;
-      flex-shrink: 0;
-    }
-
-    .detail-val {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      text-align: right;
-    }
-
-    .row-badge {
-      display: inline-block;
-      padding: 4px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      background: var(--green-bg);
-      color: var(--green-text);
-      border: 1px solid var(--green-border);
-    }
-
-    .row-badge.blue {
-      background: var(--blue-bg);
-      color: var(--blue-text);
-      border-color: var(--blue-border);
-    }
-
-    .row-badge.amber {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-
-    .row-badge.red {
-      background: var(--red-bg);
-      color: var(--red-text);
-      border-color: var(--red-border);
-    }
-
-    .result-footer-note {
-      border-top: 1px solid var(--border-light);
-      padding: 16px 24px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      background: #fafafa;
+    @media (max-width: 768px) {
+      .nav-container { padding: 0 14px; }
+      .top-strip { font-size: 11px; }
+      .nav-inner { height: 66px; }
+      .brand img { height: 40px; }
+      .brand-title, .brand-sub { font-size: 12.5px; }
+      .btn-primary { padding: 9px 15px; font-size: 13px; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 14px; right: 14px; background: #ffffff; flex-direction: column; align-items: flex-start; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); border: 1px solid var(--border-light); gap: 6px; }
+      .nav-links.active { display: flex; }
+      .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; padding: 4px 0 4px 12px; }
+      .mobile-menu-btn { display: inline-flex; }
     }
 
     @media (max-width: 600px) {
@@ -499,15 +329,111 @@
 </head>
 <body>
 
-  <div class="wrapper">
-    <!-- Back to Home -->
-    <div class="top-nav">
-      <a href="index.html" class="back-link">
-        <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
-        <span>Back to Academy Home</span>
-      </a>
+  <!-- Top Info Bar -->
+  <div class="top-strip">
+    <div class="nav-container top-strip-inner">
+      <div class="top-info-left">
+        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="top-info-item">
+          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
+          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)</span>
+        </a>
+        <a href="tel:+919068085233" class="top-info-item">
+          <i data-lucide="phone" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
+          <span>+91 90680 85233</span>
+        </a>
+      </div>
+      <div class="top-socials">
+        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="X">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
     </div>
+  </div>
 
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="nav-container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
+        <div class="brand-text">
+          <span class="brand-title">PD INTERNATIONAL</span>
+          <span class="brand-sub">MAKEUP ACADEMY</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="dropdown">
+          <a href="index.html" class="nav-link">Home</a>
+          <div class="dropdown-menu" style="min-width:170px;">
+            <a href="admin.html" class="dropdown-item">
+              <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
+              <span>Admin</span>
+            </a>
+          </div>
+        </li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="courses.html" class="nav-link">Courses</a></li>
+        <li><a href="index.html#artists" class="nav-link">Best Artists</a></li>
+        <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+
+        <li class="dropdown">
+          <span class="nav-link" style="color:var(--brand-maroon);font-weight:600;">
+            Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
+          </span>
+          <div class="dropdown-menu">
+            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
+              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Academy Registration</span>
+            </a>
+            <a href="attendance.html" class="dropdown-item">
+              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Attendance</span>
+            </a>
+            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="dropdown-item">
+              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Check Fees</span>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
+              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Monthly Test</span>
+            </a>
+            <a href="index.html#results" class="dropdown-item">
+              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Monthly Star Performers</span>
+            </a>
+            <a href="verification.html" class="dropdown-item">
+              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <span>Student Verification</span>
+            </a>
+          </div>
+        </li>
+
+        <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
+          <span>Register Now</span>
+          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrapper">
     <!-- Verification Search Card -->
     <div class="card">
       <div class="card-top-bar">
@@ -517,7 +443,7 @@
           </div>
           <div>
             <h2>PD INTERNATIONAL</h2>
-            <span>MAKEUP ACADEMY</span>
+            <h2>MAKEUP ACADEMY</h2>
           </div>
         </div>
         <span class="status-pill">Official Portal</span>
@@ -538,7 +464,7 @@
             type="text"
             id="regInput"
             class="reg-input"
-            placeholder="e.g. 2501 0101 1010"
+            placeholder="e.g. 2601 0718 3040"
             autocomplete="off"
             required
           />
@@ -555,7 +481,7 @@
         <i data-lucide="shield-check" style="width:18px;height:18px;color:var(--text-secondary);"></i>
         <div class="secure-title">Secure Student & Certificate Verification</div>
         <div class="secure-sub">Official verification system of PD International Makeup Academy</div>
-        <div class="secure-sub">© 2025 PD International Makeup Academy</div>
+        <div class="secure-sub">© 2026 PD International Makeup Academy</div>
       </div>
     </div>
 
@@ -574,6 +500,10 @@
   </div>
 
   <script>
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
     const CERT_SHEET_ID = '1iDaZU2sJ470o-VTVOTo9U7gSXN9xzwIM30p92JexVuk';
     let studentRecordsMap = null;
     let isLoadingData = false;
@@ -595,7 +525,6 @@
       return val === null || val === undefined ? '' : String(val).trim();
     };
 
-    // Format 12-digit registration number cleanly as "2601 0718 3040"
     const formatRegNumber = (raw) => {
       const digits = raw.replace(/\s+/g, '');
       if (/^\d{12}$/.test(digits)) {
@@ -604,10 +533,8 @@
       return raw.trim();
     };
 
-    // Strip leading numbering like "1. " or "2. " from Parlour Name
     const cleanParlourName = (val) => val.replace(/^\d+\.\s*/, '').trim();
 
-    // JSONP Callback from Google Sheet
     window.handleCertificateSheet = function(response) {
       isLoadingData = false;
       const btn = document.getElementById('verifyBtn');
@@ -623,15 +550,13 @@
         const map = {};
         response.table.rows.forEach(row => {
           const cells = row.c || [];
-          const regRaw = readCell(cells, 0);      // Col A: Registration Number
-          const fullName = readCell(cells, 1);    // Col B: Your Full Name
-          const guardian = readCell(cells, 2);    // Col C: Guardian/Spouse Name
-          const course = readCell(cells, 3);      // Col D: Course
-          const parlour = readCell(cells, 4);     // Col E: Choose Your Parlour
-          // Col F (Pending Fees) intentionally ignored
-          const grade = readCell(cells, 6);       // Col G: Grade
-          // Col H, I, J, K, M intentionally ignored
-          const certStatus = readCell(cells, 11); // Col L: Certificate Status
+          const regRaw = readCell(cells, 0);
+          const fullName = readCell(cells, 1);
+          const guardian = readCell(cells, 2);
+          const course = readCell(cells, 3);
+          const parlour = readCell(cells, 4);
+          const grade = readCell(cells, 6);
+          const certStatus = readCell(cells, 11);
 
           const cleanKey = regRaw.replace(/\s+/g, '').toLowerCase();
           if (!cleanKey || cleanKey === 'registrationnumber' || !fullName) return;
@@ -684,7 +609,6 @@
       document.body.appendChild(script);
     }
 
-    // Determine category strictly from Column L: Certificate, BAN, Left Course, or Running (In Training / Blank)
     function getStatusConfig(record) {
       const s = (record.rawStatus || '').toLowerCase();
 
@@ -736,7 +660,6 @@
         };
       }
 
-      // Default: "In Training" or blank cell -> Active / Running Student
       return {
         theme: 'blue',
         topPillText: 'Active Student',
@@ -850,8 +773,6 @@
       e.preventDefault();
       const rawInput = document.getElementById('regInput').value.trim();
       if (!rawInput) return;
-
-      // Always fetch fresh data from Google Sheet so live updates appear immediately
       fetchSheetRecords(rawInput);
     });
   </script>
