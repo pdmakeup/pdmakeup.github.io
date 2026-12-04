@@ -13,7 +13,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
@@ -24,12 +24,24 @@
       --bg-card: #ffffff;
       --brand-maroon: #7a1438;
       --brand-maroon-soft: #f6e8ed;
-      --green-text: #1e7e4f;
+
+      /* Status Colors */
+      --green-text: #157347;
       --green-bg: #e7f6ee;
       --green-border: #bfe6d1;
+
+      --blue-text: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
       --red-text: #b42318;
       --red-bg: #fef3f2;
       --red-border: #fecdca;
+
       --text-primary: #1d1d1f;
       --text-secondary: #6e6e73;
       --border-light: rgba(0, 0, 0, 0.08);
@@ -86,7 +98,7 @@
       border-color: rgba(122, 20, 56, 0.25);
     }
 
-    /* Main Verification Card */
+    /* Main Card */
     .card {
       background: var(--bg-card);
       border-radius: 28px;
@@ -152,7 +164,19 @@
       white-space: nowrap;
     }
 
-    .status-pill.invalid {
+    .status-pill.blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .status-pill.amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .status-pill.red {
       background: var(--red-bg);
       color: var(--red-text);
       border-color: var(--red-border);
@@ -244,6 +268,12 @@
       transform: translateY(-1px);
     }
 
+    .verify-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .helper-note {
       text-align: center;
       font-size: 12.5px;
@@ -290,13 +320,13 @@
 
     .verified-banner {
       text-align: center;
-      padding: 32px 24px 26px;
+      padding: 30px 24px 24px;
       border-bottom: 1px solid var(--border-light);
     }
 
     .shield-circle {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       margin: 0 auto 12px;
       border-radius: 50%;
       background: var(--green-bg);
@@ -306,10 +336,9 @@
       justify-content: center;
     }
 
-    .shield-circle.invalid {
-      background: var(--red-bg);
-      color: var(--red-text);
-    }
+    .shield-circle.blue { background: var(--blue-bg); color: var(--blue-text); }
+    .shield-circle.amber { background: var(--amber-bg); color: var(--amber-text); }
+    .shield-circle.red { background: var(--red-bg); color: var(--red-text); }
 
     .verified-banner h2 {
       font-size: 22px;
@@ -318,15 +347,77 @@
       margin-bottom: 6px;
     }
 
-    .verified-banner h2.invalid {
-      color: var(--red-text);
-    }
+    .verified-banner h2.blue { color: var(--blue-text); }
+    .verified-banner h2.amber { color: var(--amber-text); }
+    .verified-banner h2.red { color: var(--red-text); }
 
     .verified-banner p {
       font-size: 13.5px;
       color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto;
     }
 
+    /* Prominent Center Grade Highlight Box */
+    .grade-showcase {
+      margin-top: 20px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 34px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f0fbf5 0%, #e1f5ea 100%);
+      border: 1.5px solid var(--green-border);
+      box-shadow: 0 6px 18px rgba(21, 115, 71, 0.08);
+    }
+
+    .grade-showcase.blue {
+      background: linear-gradient(145deg, #f4f8ff 0%, #e6effe 100%);
+      border-color: var(--blue-border);
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.07);
+    }
+
+    .grade-showcase.amber {
+      background: linear-gradient(145deg, #fffdf4 0%, #fef3c7 100%);
+      border-color: var(--amber-border);
+      box-shadow: none;
+    }
+
+    .grade-showcase.red {
+      background: linear-gradient(145deg, #fff6f5 0%, #fee2e2 100%);
+      border-color: var(--red-border);
+      box-shadow: none;
+    }
+
+    .grade-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .grade-value {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--green-text);
+      line-height: 1.15;
+    }
+
+    .grade-value.text-mode {
+      font-size: 17px;
+      font-weight: 700;
+      padding: 4px 0;
+    }
+
+    .grade-showcase.blue .grade-value { color: var(--blue-text); }
+    .grade-showcase.amber .grade-value { color: var(--amber-text); }
+    .grade-showcase.red .grade-value { color: var(--red-text); }
+
+    /* Details List */
     .details-list {
       padding: 8px 28px 12px;
     }
@@ -335,7 +426,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 0;
+      padding: 15px 0;
       border-bottom: 1px solid var(--border-light);
       gap: 16px;
     }
@@ -348,6 +439,7 @@
       font-size: 14px;
       color: var(--text-secondary);
       font-weight: 500;
+      flex-shrink: 0;
     }
 
     .detail-val {
@@ -357,7 +449,7 @@
       text-align: right;
     }
 
-    .valid-badge {
+    .row-badge {
       display: inline-block;
       padding: 4px 13px;
       border-radius: 999px;
@@ -366,6 +458,24 @@
       background: var(--green-bg);
       color: var(--green-text);
       border: 1px solid var(--green-border);
+    }
+
+    .row-badge.blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .row-badge.amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .row-badge.red {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
     }
 
     .result-footer-note {
@@ -423,7 +533,7 @@
         </div>
 
         <form id="verifyForm" class="form-group">
-          <label for="regInput" class="form-label">Enter Your Registration Number</label>
+          <label for="regInput" class="form-label">Enter Registration Number</label>
           <input
             type="text"
             id="regInput"
@@ -432,7 +542,7 @@
             autocomplete="off"
             required
           />
-          <button type="submit" class="verify-btn">
+          <button type="submit" id="verifyBtn" class="verify-btn">
             <span>Verify Record</span>
             <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
           </button>
@@ -464,94 +574,285 @@
   </div>
 
   <script>
+    const CERT_SHEET_ID = '1iDaZU2sJ470o-VTVOTo9U7gSXN9xzwIM30p92JexVuk';
+    let studentRecordsMap = null;
+    let isLoadingData = false;
+    let pendingQuery = null;
+
     window.addEventListener('load', () => {
       if (window.lucide) window.lucide.createIcons();
     }, { once: true });
-
-    // Sample verified database (We will connect your live Google Sheet here next)
-    const studentDatabase = {
-      '260107183040': {
-        name: 'Priti Devi',
-        regFormatted: '2601 0718 3040',
-        course: 'Professional Makeup',
-        academy: 'PD International Makeup Academy',
-        status: 'Valid'
-      }
-    };
 
     const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
 
-    document.getElementById('verifyForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const rawInput = document.getElementById('regInput').value.trim();
-      const cleanReg = rawInput.replace(/\s+/g, '');
+    const readCell = (cells, index) => {
+      const cell = cells[index];
+      if (!cell) return '';
+      const val = (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '')
+        ? cell.f : cell.v;
+      return val === null || val === undefined ? '' : String(val).trim();
+    };
+
+    // Format 12-digit registration number cleanly as "2601 0718 3040"
+    const formatRegNumber = (raw) => {
+      const digits = raw.replace(/\s+/g, '');
+      if (/^\d{12}$/.test(digits)) {
+        return digits.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3');
+      }
+      return raw.trim();
+    };
+
+    // Strip leading numbering like "1. " or "2. " from Parlour Name
+    const cleanParlourName = (val) => val.replace(/^\d+\.\s*/, '').trim();
+
+    // JSONP Callback from Google Sheet
+    window.handleCertificateSheet = function(response) {
+      isLoadingData = false;
+      const btn = document.getElementById('verifyBtn');
+      btn.disabled = false;
+      btn.innerHTML = `<span>Verify Record</span><i data-lucide="arrow-right" style="width:17px;height:17px;"></i>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      try {
+        if (!response || !response.table || !response.table.rows) {
+          throw new Error('Unable to read sheet');
+        }
+
+        const map = {};
+        response.table.rows.forEach(row => {
+          const cells = row.c || [];
+          const regRaw = readCell(cells, 0);      // Col A: Registration Number
+          const fullName = readCell(cells, 1);    // Col B: Your Full Name
+          const guardian = readCell(cells, 2);    // Col C: Guardian/Spouse Name
+          const course = readCell(cells, 3);      // Col D: Course
+          const parlour = readCell(cells, 4);     // Col E: Choose Your Parlour
+          // Col F (Pending Fees) intentionally ignored
+          const grade = readCell(cells, 6);       // Col G: Grade
+          // Col H, I, J, K, M intentionally ignored
+          const certStatus = readCell(cells, 11); // Col L: Certificate Status
+
+          const cleanKey = regRaw.replace(/\s+/g, '').toLowerCase();
+          if (!cleanKey || cleanKey === 'registrationnumber' || !fullName) return;
+
+          map[cleanKey] = {
+            regFormatted: formatRegNumber(regRaw),
+            name: fullName,
+            guardian: guardian || '—',
+            course: course || '—',
+            parlour: cleanParlourName(parlour) || 'PD International Makeup Academy',
+            grade: grade,
+            rawStatus: certStatus
+          };
+        });
+
+        studentRecordsMap = map;
+        if (pendingQuery !== null) {
+          const q = pendingQuery;
+          pendingQuery = null;
+          renderVerificationResult(q);
+        }
+      } catch (err) {
+        showErrorState('Could not connect to the academy database right now. Please try again in a moment.');
+      }
+    };
+
+    function fetchSheetRecords(callbackQuery) {
+      pendingQuery = callbackQuery;
+      if (isLoadingData) return;
+      isLoadingData = true;
+
+      const btn = document.getElementById('verifyBtn');
+      btn.disabled = true;
+      btn.innerHTML = `<span>Checking Database...</span>`;
+
+      const oldScript = document.getElementById('certSheetScript');
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement('script');
+      script.id = 'certSheetScript';
+      script.src = `https://docs.google.com/spreadsheets/d/${CERT_SHEET_ID}/gviz/tq?sheet=Sheet1&headers=1&tqx=responseHandler:handleCertificateSheet`;
+      script.async = true;
+      script.onerror = () => {
+        isLoadingData = false;
+        btn.disabled = false;
+        btn.innerHTML = `<span>Verify Record</span><i data-lucide="arrow-right" style="width:17px;height:17px;"></i>`;
+        if (window.lucide) window.lucide.createIcons();
+        showErrorState('Network error while checking database. Please check your internet connection.');
+      };
+      document.body.appendChild(script);
+    }
+
+    // Determine category strictly from Column L: Certificate, BAN, Left Course, or Running (In Training / Blank)
+    function getStatusConfig(record) {
+      const s = (record.rawStatus || '').toLowerCase();
+
+      if (s.includes('ban')) {
+        return {
+          theme: 'red',
+          topPillText: 'Banned',
+          topIcon: 'x-circle',
+          shieldIcon: 'shield-alert',
+          heading: 'Registration Suspended / Banned',
+          subtext: 'This registration has been permanently revoked due to academy policy violations.',
+          gradeLabel: 'Certificate Status',
+          gradeDisplay: 'Banned • Invalid',
+          isGradeBig: false,
+          rowBadgeText: 'Banned',
+          footerNote: 'This record is flagged as invalid in the official academy database.'
+        };
+      }
+
+      if (s.includes('left')) {
+        return {
+          theme: 'amber',
+          topPillText: 'Left Course',
+          topIcon: 'alert-circle',
+          shieldIcon: 'alert-triangle',
+          heading: 'Course Discontinued',
+          subtext: 'This student discontinued training before completing the full course.',
+          gradeLabel: 'Course Status',
+          gradeDisplay: 'Incomplete (No Certificate Issued)',
+          isGradeBig: false,
+          rowBadgeText: 'Left Course',
+          footerNote: 'Record verified as discontinued in the official academy database.'
+        };
+      }
+
+      if (s.includes('certificate')) {
+        return {
+          theme: 'green',
+          topPillText: 'Verified',
+          topIcon: 'check-circle-2',
+          shieldIcon: 'shield-check',
+          heading: 'Certificate Verified',
+          subtext: 'This certificate is officially registered and issued by PD International Makeup Academy.',
+          gradeLabel: 'Final Grade Awarded',
+          gradeDisplay: record.grade ? record.grade : 'Qualified',
+          isGradeBig: Boolean(record.grade),
+          rowBadgeText: 'Valid • Certified',
+          footerNote: 'This record is verified in the official academy database.'
+        };
+      }
+
+      // Default: "In Training" or blank cell -> Active / Running Student
+      return {
+        theme: 'blue',
+        topPillText: 'Active Student',
+        topIcon: 'clock',
+        shieldIcon: 'user-check',
+        heading: 'Active Student Verified',
+        subtext: 'This student is currently enrolled and pursuing training at PD International Makeup Academy.',
+        gradeLabel: 'Training Status',
+        gradeDisplay: 'Currently Studying',
+        isGradeBig: false,
+        rowBadgeText: 'In Training',
+        footerNote: 'Active enrollment verified in the official academy database.'
+      };
+    }
+
+    function showErrorState(message) {
       const resultCard = document.getElementById('resultCard');
       const resultTopPill = document.getElementById('resultTopPill');
       const resultContent = document.getElementById('resultContent');
 
-      const record = studentDatabase[cleanReg];
+      resultTopPill.className = 'status-pill red';
+      resultTopPill.innerHTML = `<i data-lucide="x-circle" style="width:13px;height:13px;"></i><span>Not Found</span>`;
 
-      if (record) {
-        resultTopPill.className = 'status-pill';
-        resultTopPill.innerHTML = `<i data-lucide="check-circle-2" style="width:13px;height:13px;"></i><span>Verified</span>`;
-
-        resultContent.innerHTML = `
-          <div class="verified-banner">
-            <div class="shield-circle">
-              <i data-lucide="shield-check" style="width:28px;height:28px;"></i>
-            </div>
-            <h2>Record Verified</h2>
-            <p>This student record is officially registered with PD International Makeup Academy.</p>
+      resultContent.innerHTML = `
+        <div class="verified-banner">
+          <div class="shield-circle red">
+            <i data-lucide="shield-alert" style="width:28px;height:28px;"></i>
           </div>
-          <div class="details-list">
-            <div class="detail-row">
-              <span class="detail-key">Student Name</span>
-              <span class="detail-val">${escapeHTML(record.name)}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-key">Registration No.</span>
-              <span class="detail-val">${escapeHTML(record.regFormatted)}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-key">Course</span>
-              <span class="detail-val">${escapeHTML(record.course)}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-key">Academy</span>
-              <span class="detail-val">${escapeHTML(record.academy)}</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-key">Record Status</span>
-              <span class="valid-badge">${escapeHTML(record.status)}</span>
-            </div>
-          </div>
-          <div class="result-footer-note">
-            This record is available in the official academy database.
-          </div>
-        `;
-      } else {
-        resultTopPill.className = 'status-pill invalid';
-        resultTopPill.innerHTML = `<i data-lucide="x-circle" style="width:13px;height:13px;"></i><span>Not Found</span>`;
-
-        resultContent.innerHTML = `
-          <div class="verified-banner">
-            <div class="shield-circle invalid">
-              <i data-lucide="shield-alert" style="width:28px;height:28px;"></i>
-            </div>
-            <h2 class="invalid">Record Not Found</h2>
-            <p>No student or certificate record matched registration number <strong>${escapeHTML(rawInput)}</strong>.</p>
-          </div>
-          <div class="result-footer-note">
-            Please double-check the registration number or contact PD International Makeup Academy at +91 90680 85233.
-          </div>
-        `;
-      }
+          <h2 class="red">Record Not Found</h2>
+          <p>${message}</p>
+        </div>
+        <div class="result-footer-note">
+          For assistance, contact PD International Makeup Academy at +91 90680 85233.
+        </div>
+      `;
 
       resultCard.classList.add('show');
       if (window.lucide) window.lucide.createIcons();
       resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderVerificationResult(rawInput) {
+      const cleanKey = rawInput.replace(/\s+/g, '').toLowerCase();
+      const record = studentRecordsMap ? studentRecordsMap[cleanKey] : null;
+
+      if (!record) {
+        showErrorState(`No student or certificate record matched registration number <strong>${escapeHTML(rawInput)}</strong>.`);
+        return;
+      }
+
+      const cfg = getStatusConfig(record);
+      const resultCard = document.getElementById('resultCard');
+      const resultTopPill = document.getElementById('resultTopPill');
+      const resultContent = document.getElementById('resultContent');
+
+      resultTopPill.className = `status-pill ${cfg.theme === 'green' ? '' : cfg.theme}`;
+      resultTopPill.innerHTML = `<i data-lucide="${cfg.topIcon}" style="width:13px;height:13px;"></i><span>${escapeHTML(cfg.topPillText)}</span>`;
+
+      resultContent.innerHTML = `
+        <div class="verified-banner">
+          <div class="shield-circle ${cfg.theme === 'green' ? '' : cfg.theme}">
+            <i data-lucide="${cfg.shieldIcon}" style="width:28px;height:28px;"></i>
+          </div>
+          <h2 class="${cfg.theme === 'green' ? '' : cfg.theme}">${escapeHTML(cfg.heading)}</h2>
+          <p>${escapeHTML(cfg.subtext)}</p>
+
+          <div class="grade-showcase ${cfg.theme === 'green' ? '' : cfg.theme}">
+            <span class="grade-label">${escapeHTML(cfg.gradeLabel)}</span>
+            <span class="grade-value ${cfg.isGradeBig ? '' : 'text-mode'}">${escapeHTML(cfg.gradeDisplay)}</span>
+          </div>
+        </div>
+
+        <div class="details-list">
+          <div class="detail-row">
+            <span class="detail-key">Student Name</span>
+            <span class="detail-val">${escapeHTML(record.name)}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Guardian / Spouse Name</span>
+            <span class="detail-val">${escapeHTML(record.guardian)}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Registration No.</span>
+            <span class="detail-val">${escapeHTML(record.regFormatted)}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Course</span>
+            <span class="detail-val">${escapeHTML(record.course)}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Parlour / Academy</span>
+            <span class="detail-val">${escapeHTML(record.parlour)}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Status</span>
+            <span class="row-badge ${cfg.theme === 'green' ? '' : cfg.theme}">${escapeHTML(cfg.rowBadgeText)}</span>
+          </div>
+        </div>
+
+        <div class="result-footer-note">
+          ${escapeHTML(cfg.footerNote)}
+        </div>
+      `;
+
+      resultCard.classList.add('show');
+      if (window.lucide) window.lucide.createIcons();
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('verifyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const rawInput = document.getElementById('regInput').value.trim();
+      if (!rawInput) return;
+
+      // Always fetch fresh data from Google Sheet so live updates appear immediately
+      fetchSheetRecords(rawInput);
     });
   </script>
 </body>
