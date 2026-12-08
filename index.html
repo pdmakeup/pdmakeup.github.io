@@ -3,61 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PD International Makeup Academy</title>
-  <meta name="description" content="PD International Makeup Academy — Premier Beauty Parlour Services and Professional Makeup Education in Biharigarh, Saharanpur." />
-
-  <!-- Favicon -->
+  <title>PD International Makeup Academy | Beauty Parlour & Makeup Academy in Saharanpur</title>
+  <meta name="description" content="PD International Makeup Academy: bridal and party makeup, hair, skin and nail services plus professional makeup courses in Biharigarh, Saharanpur." />
   <link rel="icon" type="image/jpeg" href="Pdlogo2.jpg" />
   <link rel="apple-touch-icon" href="Pdlogo2.jpg" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <style>
     :root {
-      --bg-page: #f6f3f5;
-      --bg-card: #ffffff;
-      --bg-subtle: #fbf9fa;
-      --brand-maroon: #7a1438;
-      --brand-maroon-dark: #450a1f;
-      --brand-maroon-soft: #f6e8ed;
-      --brand-gold: #e3b857;
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --border-light: rgba(0, 0, 0, 0.06);
-      --shadow-apple: 0 12px 36px rgba(0, 0, 0, 0.045);
-      --shadow-hover: 0 20px 44px rgba(122, 20, 56, 0.09);
-      --radius-xl: 38px;
-      --radius-lg: 30px;
-      --radius-md: 22px;
-      --radius-pill: 9999px;
+      --m: #7a1438;
+      --md: #450a1f;
+      --ms: #f6e8ed;
+      --g: #e3b857;
+      --bg: #f6f3f5;
+      --card: rgba(255, 255, 255, 0.95);
+      --sub-bg: #fbf9fa;
+      --t: #1d1d1f;
+      --t2: #6e6e73;
+      --b: rgba(0, 0, 0, 0.06);
+      --sh: 0 12px 36px rgba(0, 0, 0, 0.045);
+      --sh-h: 0 20px 44px rgba(122, 20, 56, 0.09);
+      --r-xl: 34px;
+      --r-lg: 26px;
+      --r-md: 20px;
+      --pill: 9999px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html {
       scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--t);
       -webkit-font-smoothing: antialiased;
     }
-
-    body {
-      line-height: 1.5;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    a { text-decoration: none; color: inherit; }
+    body { line-height: 1.5; overflow-x: hidden; position: relative; }
+    a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    /* Fixed 7% Center Watermark Logo (Fits Completely on Mobile & Desktop) */
+    /* Fixed 7% Center Watermark Logo */
     .page-watermark {
       position: fixed;
       inset: 0;
@@ -69,7 +57,6 @@
       user-select: none;
       padding: 24px;
     }
-
     .page-watermark img {
       width: min(440px, 74vw);
       max-height: 74vh;
@@ -78,1363 +65,292 @@
       opacity: 0.07;
     }
 
-    .top-strip,
-    .navbar,
-    main.container,
-    .footer {
-      position: relative;
-      z-index: 1;
-    }
+    .bar, #cb, .nav, main.w, .foot { position: relative; z-index: 1; }
+    .w { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-
-    /* Top Info Strip */
-    .top-strip {
+    /* Top Bar & Closed Alert */
+    .bar {
       background: rgba(255, 255, 255, 0.94);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--b);
       font-size: 12.5px;
-      color: var(--text-secondary);
-      padding: 9px 0;
+      color: var(--t2);
+      padding: 8px 0;
     }
-
-    .top-strip-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .top-info-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .top-info-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 0.2s;
-    }
-
-    .top-info-item:hover { color: var(--brand-maroon); }
-
-    .top-socials {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .social-circle {
-      width: 29px;
-      height: 29px;
-      border-radius: 50%;
-      background: var(--bg-page);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-primary);
-      transition: all 0.25s ease;
-    }
-
-    .social-circle:hover {
-      background: var(--brand-maroon);
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    /* Glass Sticky Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 76px;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand img {
-      height: 46px;
-      width: auto;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title,
-    .brand-sub {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-      color: var(--brand-maroon);
-      line-height: 1.2;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      list-style: none;
-    }
-
-    .nav-link {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-primary);
-      transition: color 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      padding: 10px 0;
-      white-space: nowrap;
-    }
-
-    .nav-link:hover { color: var(--brand-maroon); }
-
-    .dropdown { position: relative; }
-
-    .dropdown-menu {
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%) translateY(8px);
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 10px;
-      min-width: 235px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
-      border: 1px solid var(--border-light);
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.22s ease;
-    }
-
-    .dropdown:hover .dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .dropdown-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 16px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-primary);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .dropdown-item:hover {
-      background: var(--brand-maroon-soft);
-      color: var(--brand-maroon);
-    }
-
-    /* Live Navbar Search Box & Dropdown Results */
-    .nav-search-wrap {
-      position: relative;
-    }
-
-    .nav-search-pill {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--bg-page);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: var(--radius-pill);
-      padding: 7px 13px;
-      width: 175px;
-      transition: all 0.25s ease;
-    }
-
-    .nav-search-pill:focus-within {
-      width: 225px;
-      background: #ffffff;
-      border-color: var(--brand-maroon);
-      box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1);
-    }
-
-    .nav-search-input {
-      border: none;
-      background: transparent;
-      outline: none;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text-primary);
-      width: 100%;
-    }
-
-    .search-results-box {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      width: min(360px, calc(100vw - 28px));
-      max-height: 410px;
-      overflow-y: auto;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
-      border: 1px solid rgba(122, 20, 56, 0.14);
-      display: none;
-      z-index: 1500;
-    }
-
-    .search-results-box.open { display: block; }
-
-    .sr-group-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #1d1d1f;
-      background: var(--bg-page);
-      padding: 6px 12px;
-      border-radius: 10px;
-      margin: 6px 0 6px;
-    }
-
-    .sr-group-title:first-child { margin-top: 0; }
-
-    .sr-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 13px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-primary);
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .sr-item:hover {
-      background: var(--brand-maroon-soft);
-      color: var(--brand-maroon);
-    }
-
-    .sr-not-found {
-      text-align: center;
-      padding: 14px 10px;
-    }
-
-    .sr-not-found p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .sr-contact-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .sr-contact-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
-      font-weight: 600;
-      background: var(--brand-maroon);
-      color: #ffffff;
-    }
-
-    .sr-contact-btn.wa {
-      background: #157347;
-    }
-
-    .btn-primary {
-      background: var(--brand-maroon);
-      color: #ffffff;
-      padding: 10px 19px;
-      border-radius: var(--radius-pill);
-      font-size: 13.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.25s ease;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-primary:hover {
-      background: var(--brand-maroon-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(122, 20, 56, 0.28);
-    }
-
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #ffffff;
-      padding: 11px 22px;
-      border-radius: var(--radius-pill);
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      transition: all 0.25s ease;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-glass:hover {
-      background: #ffffff;
-      color: var(--text-primary);
-      transform: translateY(-2px);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-page);
-      border: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Full-Bleed Hero Banner */
-    .hero-section { padding: 22px 0 14px; }
-
-    .hero-banner {
-      position: relative;
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      min-height: 480px;
-      display: flex;
-      align-items: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-      background: #141416;
-      isolation: isolate;
-    }
-
-    .hero-slides {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center right;
-      opacity: 0;
-      transition: opacity 1.1s ease-in-out;
-      will-change: opacity;
-    }
-
-    .hero-slide.active { opacity: 1; }
-
-    .hero-gradient {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(
-        90deg,
-        rgba(10, 10, 12, 0.92) 0%,
-        rgba(10, 10, 12, 0.78) 38%,
-        rgba(10, 10, 12, 0.34) 68%,
-        rgba(10, 10, 12, 0.04) 100%
-      );
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 3;
-      padding: 50px 48px;
-      max-width: 650px;
-      color: #ffffff;
-    }
-
-    .hero-tagline {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 20px;
-      color: var(--brand-gold);
-      margin-bottom: 10px;
-    }
-
-    .hero-title {
-      font-size: clamp(28px, 4.4vw, 52px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .hero-desc {
-      font-size: 16px;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 490px;
-      margin-bottom: 18px;
-    }
-
-    .hero-pillars {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
-    }
-
-    .hero-pillars span.dot { color: var(--brand-gold); }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Quick Access Pill Strip */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
-      margin: 22px 0 32px;
-    }
-
-    .quick-card {
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 24px;
-      padding: 15px 14px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      box-shadow: var(--shadow-apple);
-      border: 1px solid var(--border-light);
-      transition: all 0.25s ease;
-      min-width: 0;
-    }
-
-    .quick-card:hover {
-      background: #ffffff;
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-      border-color: rgba(122, 20, 56, 0.2);
-    }
-
-    .quick-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      background: var(--brand-maroon-soft);
-      color: var(--brand-maroon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .quick-label {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--text-primary);
-    }
-
-    /* Section Containers */
-    .section-block { margin-bottom: 32px; }
-
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .apple-card {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: var(--radius-xl);
-      padding: 30px;
-      box-shadow: var(--shadow-apple);
-      border: 1px solid var(--border-light);
-      position: relative;
-      min-width: 0;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .card-subtitle {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 18px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-page);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
+    .bar .w { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+    .bar-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .bar a, .bar span { display: inline-flex; align-items: center; gap: 6px; }
+    .bar a:hover { color: var(--m); }
+    .top-socials { display: flex; align-items: center; gap: 8px; }
+    .sc {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--bg);
+      display: inline-flex; align-items: center; justify-content: center; color: var(--t);
       transition: all 0.2s;
     }
+    .sc:hover { background: var(--m); color: #fff; transform: translateY(-2px); }
+    #cb { background: var(--m); color: #fff; text-align: center; padding: 10px 16px; font-weight: 600; font-size: 14px; }
 
-    .pill-badge:hover {
-      background: var(--brand-maroon);
-      color: #ffffff;
+    /* Sticky Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--b);
+    }
+    .nav .w { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13.5px; color: var(--m); text-transform: uppercase; line-height: 1.2; min-width: 0; }
+    .brand img { height: 44px; width: auto; object-fit: contain; flex-shrink: 0; }
+
+    .menu { display: flex; align-items: center; gap: 18px; list-style: none; font-size: 13.5px; font-weight: 500; }
+    .menu > li > a, .menu > li > button {
+      background: none; border: 0; font: inherit; cursor: pointer; color: inherit;
+      padding: 10px 0; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .menu > li > a:hover, .menu > li > button:hover { color: var(--m); }
+
+    .dd { position: relative; }
+    .dd-box {
+      display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      background: #fff; border: 1px solid var(--b); border-radius: 22px; padding: 8px;
+      min-width: 235px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); z-index: 1100;
+    }
+    .dd:hover .dd-box, .dd.open .dd-box { display: block; }
+    .dd-box a {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      border-radius: 14px; font-size: 13.5px; font-weight: 500; color: var(--t);
+      transition: background 0.18s, color 0.18s;
+    }
+    .dd-box a:hover { background: var(--ms); color: var(--m); }
+
+    /* Live Search Box */
+    .sr-wrap { position: relative; }
+    .sr-pill {
+      display: flex; align-items: center; gap: 7px; background: var(--bg);
+      border: 1px solid rgba(0, 0, 0, 0.08); border-radius: var(--pill);
+      padding: 7px 12px; width: 165px; transition: all 0.25s;
+    }
+    .sr-pill:focus-within { width: 215px; background: #fff; border-color: var(--m); box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1); }
+    .sr-pill input { border: 0; background: transparent; outline: 0; font: inherit; font-size: 13px; color: var(--t); width: 100%; }
+    .sr-drop {
+      position: absolute; top: calc(100% + 10px); right: 0; width: min(350px, calc(100vw - 28px));
+      max-height: 390px; overflow-y: auto; background: #fff; border-radius: 22px; padding: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); border: 1px solid rgba(122, 20, 56, 0.14);
+      display: none; z-index: 1500;
+    }
+    .sr-drop.on { display: block; }
+    .sr-hd { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t); background: var(--bg); padding: 6px 12px; border-radius: 10px; margin: 6px 0; }
+    .sr-hd:first-child { margin-top: 0; }
+    .sr-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 500; }
+    .sr-row:hover { background: var(--ms); color: var(--m); }
+
+    .nr { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: var(--m); color: #fff; padding: 10px 18px; border-radius: var(--pill);
+      font-weight: 600; font-size: 13.5px; border: 0; cursor: pointer; font-family: inherit;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn:hover { background: var(--md); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(122, 20, 56, 0.25); }
+    .btn.o { background: #fff; color: var(--m); }
+    .btn.o:hover { background: var(--ms); }
+    .btn.wa { background: #25d366; }
+    .btn.wa:hover { background: #1ea851; }
+
+    #mb {
+      display: none; background: var(--ms); color: var(--m); border: 0;
+      width: 38px; height: 38px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Services & Courses Mini Squircle Tiles */
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 11px;
+    /* Hero Banner */
+    .hero {
+      position: relative; margin: 18px 0; border-radius: var(--r-xl); overflow: hidden;
+      min-height: 470px; display: flex; align-items: center; background: #141416;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center right; opacity: 0; transition: opacity 1.1s ease-in-out;
+    }
+    .hero img.on { opacity: 1; }
+    .hero:after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(10, 10, 12, 0.92), rgba(10, 10, 12, 0.72) 45%, rgba(10, 10, 12, 0.06));
+    }
+    .hc { position: relative; z-index: 2; padding: 48px; max-width: 650px; color: #fff; }
+    .hc small { font-family: 'Playfair Display', serif; color: var(--g); font-style: italic; font-size: 20px; }
+    .hc h1 { font-size: clamp(28px, 4.5vw, 50px); line-height: 1.08; margin: 8px 0 14px; letter-spacing: -0.03em; }
+    .hc p { color: rgba(255, 255, 255, 0.87); margin-bottom: 22px; max-width: 490px; font-size: 15.5px; }
+    .acts { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* 6-Item Quick Strip */
+    .q { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 28px; }
+    .q a {
+      display: flex; align-items: center; gap: 10px; background: var(--card);
+      border: 1px solid var(--b); border-radius: 22px; padding: 14px 12px;
+      font-weight: 600; font-size: 12.5px; line-height: 1.25; box-shadow: var(--sh); transition: all 0.2s;
+    }
+    .q a:hover { transform: translateY(-3px); border-color: rgba(122, 20, 56, 0.25); box-shadow: var(--sh-h); }
+    .q-ic {
+      width: 36px; height: 36px; border-radius: 12px; background: var(--ms); color: var(--m);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
+    /* Sections & Cards */
+    .sec { margin-bottom: 28px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .card {
+      background: var(--card); border-radius: var(--r-xl); padding: 28px;
+      border: 1px solid var(--b); box-shadow: var(--sh); min-width: 0;
+    }
+    .chd { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    h2 { font-size: 22px; letter-spacing: -0.02em; }
+    .sub { color: var(--t2); font-size: 13.5px; margin-top: 2px; }
+    .pill-lk {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px;
+      border-radius: var(--pill); background: var(--bg); font-size: 13px; font-weight: 600; transition: all 0.2s;
+    }
+    .pill-lk:hover { background: var(--m); color: #fff; }
+
+    /* Squircle Icon Tiles for Services & Courses */
+    .mini-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
     .mini-tile {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 15px 8px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      transition: all 0.22s ease;
+      background: var(--sub-bg); border: 1px solid var(--b); border-radius: var(--r-md);
+      padding: 14px 8px; text-align: center; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;
     }
-
-    .mini-tile:hover {
-      background: #ffffff;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(122, 20, 56, 0.08);
-      border-color: rgba(122, 20, 56, 0.18);
+    .mini-tile:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(122, 20, 56, 0.08); border-color: rgba(122, 20, 56, 0.2); }
+    .mini-ic {
+      width: 38px; height: 38px; border-radius: 13px; background: var(--ms); color: var(--m);
+      display: flex; align-items: center; justify-content: center;
     }
+    .mini-tile span { font-size: 12px; font-weight: 600; line-height: 1.25; }
 
-    .mini-tile-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: var(--brand-maroon-soft);
-      color: var(--brand-maroon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* True Endless Circular Carousel */
+    .cw { position: relative; }
+    .tr {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; scrollbar-width: none; cursor: grab;
     }
-
-    .mini-tile span {
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--text-primary);
+    .tr::-webkit-scrollbar { display: none; }
+    .pc {
+      flex: 0 0 calc((100% - 42px) / 4); scroll-snap-align: start; background: var(--sub-bg);
+      border: 1px solid var(--b); border-radius: 24px; padding: 13px; text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; user-select: none; min-width: 0;
     }
+    .pc:hover { background: #fff; transform: translateY(-4px); box-shadow: var(--sh-h); }
+    .pc.c { cursor: pointer; }
+    .pc.s { border: 1.5px solid var(--m); background: #fff; box-shadow: 0 12px 28px rgba(122, 20, 56, 0.14); }
+    .pc img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 18px; margin-bottom: 10px; background: #efe6ea; pointer-events: none; }
+    .pc small { display: block; color: var(--t2); font-size: 12.5px; margin-top: 2px; }
+    .bd { display: inline-block; font-size: 11px; font-weight: 600; color: var(--m); background: var(--ms); padding: 3px 11px; border-radius: var(--pill); margin-bottom: 5px; }
 
-    /* Full-Width About Card */
-    .about-full-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 32px;
-      align-items: center;
+    .ar {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--b);
+      background: rgba(255, 255, 255, 0.94); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
     }
+    .ar:hover { background: var(--m); color: #fff; }
+    .ar.l { left: -14px; }
+    .ar.r { right: -14px; }
 
-    .about-img {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      background: #eee;
-    }
-
-    .about-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .about-highlights {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 18px 0 22px;
-    }
-
-    .about-stat {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 20px;
-      padding: 13px;
-    }
-
-    .about-stat strong {
-      display: block;
-      font-size: 17px;
-      color: var(--brand-maroon);
-    }
-
-    .about-stat span {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    /* True Circular Carousel Track */
-    .carousel-wrapper {
-      position: relative;
-      width: 100%;
-    }
-
-    .edge-arrow-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 15;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--text-primary);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .edge-arrow-btn:hover {
-      background: var(--brand-maroon);
-      color: #ffffff;
-      transform: translateY(-50%) scale(1.06);
-    }
-
-    .edge-arrow-left { left: -16px; }
-    .edge-arrow-right { right: -16px; }
-
-    .snap-track {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      cursor: grab;
-    }
-
-    .snap-track:active { cursor: grabbing; }
-    .snap-track::-webkit-scrollbar { display: none; }
-
-    .person-card {
-      flex: 0 0 calc((100% - 48px) / 4);
-      scroll-snap-align: start;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-lg);
-      padding: 15px;
-      border: 1px solid var(--border-light);
-      text-align: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      user-select: none;
-      min-width: 0;
-    }
-
-    .person-card:hover {
-      background: #ffffff;
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .person-card.clickable-equip { cursor: pointer; }
-
-    .person-card.selected-equip {
-      background: #ffffff;
-      border: 1.5px solid var(--brand-maroon);
-      box-shadow: 0 12px 28px rgba(122, 20, 56, 0.14);
-    }
-
-    .person-photo {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 22px;
-      overflow: hidden;
-      margin-bottom: 13px;
-      background: #efe6ea;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .person-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      pointer-events: none;
-    }
-
-    .empty-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--brand-maroon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
-    }
-
-    .person-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--brand-maroon);
-      background: var(--brand-maroon-soft);
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 6px;
-    }
-
-    .person-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .person-role {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* Full-Width Equipment Detail Drawer Below the 4 Cards */
-    .equip-detail-drawer {
-      display: none;
-      margin-top: 18px;
-      padding: 22px 26px;
-      border-radius: 24px;
-      background: linear-gradient(145deg, #ffffff 0%, #fcf7f9 100%);
-      border: 1.5px solid rgba(122, 20, 56, 0.22);
-      box-shadow: 0 14px 34px rgba(122, 20, 56, 0.08);
-      animation: drawerSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .equip-detail-drawer.open { display: block; }
-
-    @keyframes drawerSlide {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .equip-drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .equip-drawer-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--brand-maroon);
-    }
-
-    .equip-drawer-text {
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: var(--text-secondary);
-    }
-
-    /* Live Monthly Leaderboard */
-    .result-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(252,248,250,0.96) 100%);
-      overflow: hidden;
-    }
-
-    .result-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .meta-pill {
-      background: var(--brand-maroon-soft);
-      color: var(--brand-maroon);
-      padding: 7px 15px;
-      border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .leaderboard-podium {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin: 8px 0 18px;
-    }
-
-    .podium-card {
-      min-width: 0;
-      min-height: 162px;
-      padding: 18px 14px;
-      border: 1px solid var(--border-light);
-      border-radius: 22px;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.035);
-    }
-
-    .podium-card.first { background: linear-gradient(160deg, #fff9e8, #ffffff); border-color: rgba(215, 170, 65, 0.34); }
-    .podium-card.second { background: linear-gradient(160deg, #f5f7f9, #ffffff); border-color: rgba(145, 157, 170, 0.3); }
-    .podium-card.third { background: linear-gradient(160deg, #fbf1e8, #ffffff); border-color: rgba(184, 128, 75, 0.25); }
-
-    .podium-number {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      margin-bottom: 10px;
-      font-size: 17px;
-      font-weight: 800;
-      color: #402b0a;
-      background: linear-gradient(135deg, #f6d365, #fda085);
-    }
-
-    .second .podium-number { color: #26313b; background: linear-gradient(135deg, #e0e4e8, #bcc4cc); }
-    .third .podium-number { color: #573719; background: linear-gradient(135deg, #e6b980, #eacda3); }
-
-    .podium-place {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
-
-    .podium-name {
-      font-size: 15px;
-      line-height: 1.3;
-      font-weight: 700;
-      color: var(--text-primary);
-      overflow-wrap: anywhere;
-    }
-
-    .podium-reg {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-      margin-top: 3px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .leaderboard-rest {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .rank-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 20px;
-      padding: 12px 15px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.025);
-      min-width: 0;
-      gap: 10px;
-    }
-
-    .rank-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .rank-badge {
-      width: 35px;
-      height: 35px;
-      border-radius: 50%;
-      font-weight: 700;
-      font-size: 13.5px;
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-page);
-      color: var(--text-primary);
-      flex-shrink: 0;
-    }
-
-    .student-info-col {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .student-name {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-    }
-
-    .student-reg {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .rank-tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--bg-page);
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      flex-shrink: 0;
-    }
-
-    .empty-result-box {
-      text-align: center;
-      padding: 36px 20px;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-lg);
-      border: 1px dashed rgba(122, 20, 56, 0.25);
-      color: var(--text-secondary);
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    /* Gallery Auto-Loop Track (No Arrows + Tap to Zoom) */
-    .gallery-track {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-behavior: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      cursor: grab;
-    }
-
-    .gallery-track:active { cursor: grabbing; }
-    .gallery-track::-webkit-scrollbar { display: none; }
-
-    .gallery-item {
-      flex: 0 0 calc((100% - 24px) / 3);
-      border-radius: 22px;
-      overflow: hidden;
-      aspect-ratio: 3 / 3.7;
-      background: #eee;
-      cursor: zoom-in;
-      user-select: none;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-      pointer-events: none;
-    }
-
-    .gallery-item:hover img { transform: scale(1.05); }
-
-    /* Fullscreen Photo Lightbox Modal */
-    .lightbox-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 3000;
-      background: rgba(10, 10, 12, 0.86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox-modal.open { display: flex; }
-
-    .lightbox-inner {
-      position: relative;
-      max-width: min(860px, 94vw);
-      max-height: 88vh;
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
-      background: #141416;
-    }
-
-    .lightbox-inner img {
-      max-width: 100%;
-      max-height: 84vh;
-      object-fit: contain;
-      display: block;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.92);
-      color: #1d1d1f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    }
+    .dr { display: none; margin-top: 16px; padding: 20px 24px; border-radius: 22px; border: 1.5px solid rgba(122, 20, 56, 0.22); background: #fcf7f9; }
+    .dr.on { display: block; }
+    .dr h3 { color: var(--m); margin-bottom: 5px; font-size: 17px; }
+    .dr p { color: var(--t2); font-size: 14.5px; line-height: 1.65; }
 
     /* Student Reviews */
-    .review-slide {
-      flex: 0 0 100%;
-      scroll-snap-align: start;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-lg);
-      padding: 26px 34px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      border: 1px solid var(--border-light);
-      min-height: 180px;
-      user-select: none;
+    .rv {
+      flex: 0 0 100%; scroll-snap-align: start; background: var(--sub-bg);
+      border: 1px solid var(--b); border-radius: 24px; padding: 24px 32px;
+      display: flex; gap: 16px; align-items: center; min-height: 175px; user-select: none;
     }
-
-    .testimonial-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      flex-shrink: 0;
-      border: 3px solid #ffffff;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-      pointer-events: none;
+    .rv img, .rv-av {
+      width: 66px; height: 66px; border-radius: 50%; object-fit: cover; object-position: top;
+      flex-shrink: 0; background: var(--ms); color: var(--m);
+      display: flex; align-items: center; justify-content: center;
+      border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
     }
+    .rv strong { color: var(--m); display: inline-block; margin-top: 6px; }
+    .st { color: #f5a623; letter-spacing: 2px; font-size: 15px; }
 
-    .stars {
-      color: #f5a623;
-      font-size: 15px;
-      margin-top: 6px;
-      letter-spacing: 2px;
-    }
+    /* Leaderboard */
+    .mt { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mt span { background: var(--ms); color: var(--m); padding: 7px 14px; border-radius: var(--pill); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .pods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 14px; }
+    .pd { border: 1px solid var(--b); border-radius: 20px; padding: 16px 10px; text-align: center; background: #fff; display: flex; flex-direction: column; align-items: center; }
+    .p1 { background: linear-gradient(160deg, #fff9e8, #fff); border-color: rgba(215, 170, 65, 0.34); }
+    .p2 { background: linear-gradient(160deg, #f5f7f9, #fff); border-color: rgba(145, 157, 170, 0.3); }
+    .p3 { background: linear-gradient(160deg, #fbf1e8, #fff); border-color: rgba(184, 128, 75, 0.25); }
+    .pn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--g); margin-bottom: 6px; font-weight: 800; }
+    .p2 .pn { background: #d5dce3; }
+    .p3 .pn { background: #e6b980; }
+    .pd span { font-size: 11px; color: var(--t2); font-weight: 700; text-transform: uppercase; }
+    .pd small, .rr small { color: var(--t2); font-size: 11.5px; display: block; font-variant-numeric: tabular-nums; }
+    .rest { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rr { display: flex; align-items: center; gap: 12px; border: 1px solid var(--b); border-radius: 18px; padding: 10px 14px; background: #fff; }
+    .rr b { width: 34px; height: 34px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+    .em { text-align: center; padding: 32px 16px; border: 1px dashed rgba(122, 20, 56, 0.3); border-radius: 22px; color: var(--t2); }
 
-    /* Bottom Join CTA Banner */
-    .cta-banner {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: var(--radius-xl);
-      padding: 28px 34px;
-      box-shadow: var(--shadow-apple);
-      border: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
+    /* Gallery Auto-Scroll Loop */
+    .gt { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; cursor: grab; }
+    .gt::-webkit-scrollbar { display: none; }
+    .gt img { flex: 0 0 calc((100% - 24px) / 3); aspect-ratio: 3 / 3.7; object-fit: cover; border-radius: 20px; cursor: zoom-in; background: #eee; user-select: none; }
 
-    .whatsapp-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 20px;
-      border-radius: var(--radius-pill);
-      background: #eefbf3;
-      color: #157347;
-      font-weight: 600;
-      font-size: 14px;
-      transition: transform 0.2s;
-    }
+    /* Booking Form */
+    .fg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+    .fg label { font-size: 13px; font-weight: 600; display: block; }
+    .fg input, .fg select { width: 100%; margin-top: 4px; padding: 12px; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 14px; font: inherit; background: #fff; }
+    #bm { color: var(--m); font-weight: 600; margin-top: 10px; font-size: 14px; }
 
-    .whatsapp-pill:hover { transform: translateY(-2px); }
-
-    .wa-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #25d366;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Floating Bottom-Right WhatsApp Button */
-    .floating-wa {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 1200;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #25d366;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
-      transition: transform 0.2s ease;
-    }
-
-    .floating-wa:hover { transform: scale(1.08); }
+    /* About */
+    .ab { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: center; }
+    .ab img { border-radius: 24px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+    .ab p { color: var(--t2); margin: 10px 0 16px; }
 
     /* Footer */
-    .footer {
-      background: var(--brand-maroon-dark);
-      color: rgba(255, 255, 255, 0.85);
-      border-radius: 40px 40px 0 0;
-      padding: 50px 0 26px;
-    }
+    .foot { background: var(--md); color: rgba(255, 255, 255, 0.85); border-radius: 36px 36px 0 0; padding: 44px 0 22px; margin-top: 10px; }
+    .fgr { display: grid; grid-template-columns: 1.1fr 0.8fr 1.1fr 1.3fr; gap: 26px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 14px; }
+    .foot h4 { color: #fff; margin-bottom: 12px; }
+    .foot li { list-style: none; margin-bottom: 9px; }
+    .foot a:hover { text-decoration: underline; }
+    .foot iframe { width: 100%; height: 165px; border: 0; border-radius: 18px; }
+    .so { display: flex; gap: 8px; margin-top: 12px; }
+    .so a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
+    .so a:hover { background: var(--g); color: var(--md); }
+    .fb { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 18px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.75fr 0.9fr 1.2fr 0.8fr;
-      gap: 28px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
+    .fw { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4); }
+    #lb2 { position: fixed; inset: 0; z-index: 2000; background: rgba(10, 10, 12, 0.88); display: none; align-items: center; justify-content: center; padding: 18px; }
+    #lb2.on { display: flex; }
+    #lb2 img { max-height: 88vh; border-radius: 20px; }
 
-    .footer h4 {
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .footer ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13.5px;
-    }
-
-    .footer a:hover {
-      color: #ffffff;
-      text-decoration: underline;
-    }
-
-    .footer-contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 13.5px;
-      margin-bottom: 12px;
-    }
-
-    .footer-socials {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .footer-social-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-
-    .footer-social-btn:hover {
-      background: var(--brand-gold);
-      color: var(--brand-maroon-dark);
-      transform: translateY(-2px);
-    }
-
-    .footer-bottom {
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* Mobile & Tablet Responsive Rules */
-    @media (max-width: 1120px) {
-      .nav-search-pill { width: 140px; }
-      .nav-search-pill:focus-within { width: 175px; }
-      .nav-links { gap: 14px; }
-    }
-
-    @media (max-width: 1024px) {
-      .two-col-grid,
-      .about-full-grid { grid-template-columns: 1fr; }
-      .quick-grid { grid-template-columns: repeat(3, 1fr); }
-      .person-card { flex: 0 0 calc((100% - 16px) / 2); }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 860px) {
-      .container { padding: 0 14px; }
-      .top-strip { font-size: 11px; }
-      .top-info-left { gap: 7px 13px; }
-      .top-info-item:first-child span { max-width: 245px; }
-      .nav-inner { height: 66px; }
-      .brand img { height: 40px; }
-      .apple-card { padding: 22px 16px; border-radius: 24px; }
-      .card-title { font-size: 20px; }
-      .brand-title, .brand-sub { font-size: 12px; }
-      .nav-search-pill { width: 125px; padding: 6px 10px; }
-      .nav-search-pill:focus-within { width: 155px; }
-      .btn-primary { padding: 8px 13px; font-size: 12.5px; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 66px;
-        left: 14px;
-        right: 14px;
-        background: #ffffff;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 18px;
-        border-radius: 26px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
-        border: 1px solid var(--border-light);
-        gap: 6px;
+    @media (max-width: 960px) {
+      .g2, .ab, .fgr { grid-template-columns: 1fr; }
+      .fg { grid-template-columns: 1fr 1fr; }
+      .q { grid-template-columns: repeat(2, 1fr); }
+      .mini-grid { grid-template-columns: repeat(3, 1fr); }
+      .pc { flex-basis: calc((100% - 14px) / 2); }
+      .gt img { flex-basis: calc((100% - 12px) / 2); }
+      #mb { display: flex; }
+      .nr .btn span { display: none; }
+      .sr-pill { width: 120px; }
+      .sr-pill:focus-within { width: 155px; }
+      .menu {
+        display: none; position: absolute; top: 72px; left: 12px; right: 12px;
+        background: #fff; flex-direction: column; align-items: flex-start; gap: 4px;
+        padding: 16px; border-radius: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
       }
-      .nav-links.active { display: flex; }
-      .dropdown-menu {
-        position: static;
-        transform: none;
-        opacity: 1;
-        visibility: visible;
-        box-shadow: none;
-        padding: 4px 0 4px 12px;
-      }
-      .mobile-menu-btn { display: inline-flex; }
-      .hero-section { padding-top: 14px; }
-      .hero-banner { min-height: 390px; border-radius: 30px; }
-      .hero-content { padding: 32px 22px; }
-      .hero-title { font-size: clamp(27px, 8vw, 39px); }
-      .hero-desc { font-size: 14px; }
-      .hero-gradient {
-        background: linear-gradient(180deg, rgba(10,10,12,0.88) 0%, rgba(10,10,12,0.68) 65%, rgba(10,10,12,0.35) 100%);
-      }
-      .quick-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .mini-grid { grid-template-columns: repeat(3, 1fr); gap: 9px; }
-      .person-card { flex: 0 0 calc((100% - 12px) / 2); }
-      .snap-track { gap: 12px; }
-      .edge-arrow-btn { width: 35px; height: 35px; }
-      .edge-arrow-left { left: -8px; }
-      .edge-arrow-right { right: -8px; }
-      .about-highlights { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .leaderboard-podium { gap: 8px; }
-      .podium-card { min-height: 145px; padding: 14px 7px; border-radius: 17px; }
-      .podium-name { font-size: 13px; }
-      .podium-reg { font-size: 10px; }
-      .podium-number { width: 36px; height: 36px; font-size: 15px; }
-      .leaderboard-rest { grid-template-columns: 1fr; }
-      .result-meta { width: 100%; }
-      .meta-pill { max-width: 100%; }
-      .gallery-item { flex: 0 0 calc((100% - 10px) / 2); }
-      .review-slide { flex-direction: column; text-align: center; padding: 24px 26px; }
-      .footer { border-radius: 28px 28px 0 0; }
-      .footer-grid { grid-template-columns: 1fr; }
+      .menu.on { display: flex; }
+      .dd-box { position: static; transform: none; box-shadow: none; border: 0; padding: 0 0 0 12px; }
+      .hc { padding: 30px 20px; }
+      .hero { min-height: 410px; border-radius: 26px; }
+      .hero:after { background: linear-gradient(180deg, rgba(10, 10, 12, 0.88), rgba(10, 10, 12, 0.66) 65%, rgba(10, 10, 12, 0.35)); }
+      .card { padding: 22px 16px; border-radius: 24px; }
+      .rv { flex-direction: column; text-align: center; padding: 22px 26px; }
+      .rest { grid-template-columns: 1fr; }
+      .brand { font-size: 11px; }
     }
-
-    @media (max-width: 420px) {
-      .brand-title, .brand-sub { font-size: 10.5px; }
-      .nav-search-pill { width: 105px; }
-      .nav-inner > div .btn-primary span { display: none; }
-      .leaderboard-podium { grid-template-columns: 1fr; }
-      .podium-card { min-height: 112px; }
-      .about-highlights { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 480px) { .pods { grid-template-columns: 1fr; } .fg { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1444,1167 +360,605 @@
     <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="" />
   </div>
 
-  <!-- Top Info Bar -->
-  <div class="top-strip">
-    <div class="container top-strip-inner">
-      <div class="top-info-left">
-        <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener" class="top-info-item">
-          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
-          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)</span>
+  <!-- Top Info Strip -->
+  <div class="bar">
+    <div class="w">
+      <div class="bar-left">
+        <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener">
+          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--m);"></i>
+          New Market, Biharigarh, Chhutmalpur, Saharanpur, UP 247662
         </a>
-        <a href="tel:+919068085233" class="top-info-item">
-          <i data-lucide="phone" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
-          <span>+91 90680 85233</span>
-        </a>
+        <span>
+          <i data-lucide="clock" style="width:14px;height:14px;color:var(--m);"></i>
+          <b id="st2" style="font-weight:600">Open daily, 9:00 AM to 8:00 PM</b>
+        </span>
       </div>
-
       <div class="top-socials">
-        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="X">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
+        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="Instagram"><i data-lucide="instagram" style="width:14px;height:14px;"></i></a>
+        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="YouTube"><i data-lucide="youtube" style="width:14px;height:14px;"></i></a>
+        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="sc" aria-label="Facebook"><i data-lucide="facebook" style="width:14px;height:14px;"></i></a>
       </div>
     </div>
   </div>
+  <div id="cb" hidden></div>
 
-  <!-- Sticky Navigation -->
-  <header class="navbar">
-    <div class="container nav-inner">
+  <!-- Sticky Navbar -->
+  <header class="nav">
+    <div class="w">
       <a href="#home" class="brand">
-        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
-        <div class="brand-text">
-          <span class="brand-title">PD INTERNATIONAL</span>
-          <span class="brand-sub">MAKEUP ACADEMY</span>
-        </div>
+        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg'" alt="PD International Makeup Academy" />
+        <span>PD International<br>Makeup Academy</span>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li class="dropdown">
-          <a href="#home" class="nav-link">Home</a>
-          <div class="dropdown-menu" style="min-width:170px;">
-            <a href="admin.html" class="dropdown-item">
-              <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
-              <span>Admin</span>
-            </a>
-          </div>
-        </li>
+      <ul class="menu" id="menu">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="courses.html">Academy</a></li>
+        <li><a href="#artists">Best Artists</a></li>
+        <li><a href="#gallery">Gallery</a></li>
 
-        <li><a href="#about" class="nav-link">About Us</a></li>
-        <li><a href="#services" class="nav-link">Services</a></li>
-        <li><a href="#courses" class="nav-link">Courses</a></li>
-        <li><a href="#artists" class="nav-link">Best Artists</a></li>
-        <li><a href="#gallery" class="nav-link">Gallery</a></li>
-
-        <li class="dropdown">
-          <span class="nav-link">
-            Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
-          </span>
-          <div class="dropdown-menu">
-            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+        <li class="dd">
+          <button id="ddb">Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="dd-box">
+            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener">
+              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--m);"></i>
               <span>Academy Registration</span>
             </a>
-            <a href="attendance.html" class="dropdown-item">
-              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="attendance.html">
+              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--m);"></i>
               <span>Attendance</span>
             </a>
-            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="dropdown-item">
-              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="checkfees.html">
+              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--m);"></i>
               <span>Check Fees</span>
             </a>
-            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener">
+              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--m);"></i>
               <span>Monthly Test</span>
             </a>
-            <a href="#results" class="dropdown-item">
-              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="#results">
+              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--m);"></i>
               <span>Monthly Star Performers</span>
             </a>
-            <a href="verification.html" class="dropdown-item">
-              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="verification.html">
+              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--m);"></i>
               <span>Student Verification</span>
             </a>
           </div>
         </li>
 
-        <li><a href="#contact" class="nav-link">Contact Us</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="nr">
         <!-- Live Service & Academy Search Box -->
-        <div class="nav-search-wrap" id="navSearchWrap">
-          <div class="nav-search-pill">
-            <i data-lucide="search" style="width:14px;height:14px;color:var(--text-secondary);flex-shrink:0;"></i>
-            <input type="text" id="globalSearchInput" class="nav-search-input" placeholder="Search service / course..." autocomplete="off" />
+        <div class="sr-wrap" id="srWrap">
+          <div class="sr-pill">
+            <i data-lucide="search" style="width:14px;height:14px;color:var(--t2);flex-shrink:0;"></i>
+            <input type="text" id="srIn" placeholder="Search service / course..." autocomplete="off" />
           </div>
-          <div class="search-results-box" id="searchResultsBox"></div>
+          <div class="sr-drop" id="srDrop"></div>
         </div>
 
-        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
-          <span>Register Now</span>
-          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+        <a href="tel:+919068085233" class="btn">
+          <i data-lucide="phone" style="width:15px;height:15px;"></i>
+          <span>Call Now</span>
         </a>
-
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-controls="navLinks" aria-expanded="false">
+        <button id="mb" aria-label="Menu" aria-expanded="false">
           <i data-lucide="menu" style="width:20px;height:20px;"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="w">
 
-    <!-- Full-Bleed Hero Banner -->
-    <section id="home" class="hero-section">
-      <div class="hero-banner">
-        <div class="hero-slides" id="heroSlides">
-          <img src="Hero1.jpeg" class="hero-slide active" alt="PD International Makeup Academy" fetchpriority="high" decoding="async" />
-          <img src="Hero2.jpeg" class="hero-slide" alt="Bridal Makeup Artistry" />
-          <img src="Hero3.jpg" class="hero-slide" alt="Professional Academy Training" />
-          <img src="Hero4.jpeg" class="hero-slide" alt="Luxury Beauty Services" />
-          <img src="Hero5.jpg" class="hero-slide" alt="Makeup Studio Showcase" />
+    <!-- Hero Banner -->
+    <section id="home" class="hero">
+      <img src="Hero1.jpeg" class="on" alt="PD International Makeup Academy" fetchpriority="high" />
+      <img src="Hero2.jpeg" alt="Bridal makeup artistry" loading="lazy" />
+      <img src="Hero3.jpg" alt="Professional academy training" loading="lazy" />
+      <img src="Hero4.jpeg" alt="Luxury beauty services" loading="lazy" />
+      <img src="Hero5.jpg" alt="Makeup studio showcase" loading="lazy" />
+      <div class="hc">
+        <small>Learn &bull; Practice &bull; Grow</small>
+        <h1>PD INTERNATIONAL MAKEUP ACADEMY</h1>
+        <p>Parlour services and professional academy education in one luxury space. Precision artistry and certified beauty training.</p>
+        <div class="acts">
+          <a href="#book" class="btn">Book Parlour Service</a>
+          <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn o">
+            <i data-lucide="graduation-cap" style="width:16px;height:16px;"></i> Join Academy
+          </a>
         </div>
-
-        <div class="hero-gradient"></div>
-
-        <div class="hero-content">
-          <p class="hero-tagline">Learn • Practice • Grow</p>
-          <h1 class="hero-title">PD INTERNATIONAL MAKEUP ACADEMY</h1>
-          <p class="hero-desc">
-            Parlour Services & Professional Academy Education in One Luxury Space. Experience precision artistry and certified beauty training.
-          </p>
-          <div class="hero-pillars">
-            <span>Parlour</span>
-            <span class="dot">•</span>
-            <span>Academy</span>
-            <span class="dot">•</span>
-            <span>Beauty Care</span>
-          </div>
-          <div class="hero-actions">
-            <a href="courses.html" class="btn-primary">Explore Courses</a>
-            <a href="https://wa.me/919068085233?text=Hello%20PD%20International%2C%20I%20would%20like%20to%20book%20a%20service." target="_blank" rel="noopener" class="btn-glass">Book Service</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Action Strip -->
-      <div class="quick-grid">
-        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="quick-card">
-          <div class="quick-icon"><i data-lucide="graduation-cap" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Academy Registration</span>
-        </a>
-        <a href="attendance.html" class="quick-card">
-          <div class="quick-icon"><i data-lucide="calendar-check" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Attendance</span>
-        </a>
-        <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="quick-card">
-          <div class="quick-icon"><i data-lucide="credit-card" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Check Fees</span>
-        </a>
-        <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="quick-card">
-          <div class="quick-icon"><i data-lucide="clipboard-check" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Monthly Test</span>
-        </a>
-        <a href="#results" class="quick-card">
-          <div class="quick-icon"><i data-lucide="trophy" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Star Performers</span>
-        </a>
-        <a href="verification.html" class="quick-card">
-          <div class="quick-icon"><i data-lucide="shield-check" style="width:19px;height:19px;"></i></div>
-          <span class="quick-label">Student Verification</span>
-        </a>
       </div>
     </section>
 
-    <!-- Parlour Services & Academy Courses -->
-    <section class="section-block two-col-grid">
-      <div id="services" class="apple-card">
-        <div class="card-header">
+    <!-- 6-Card Student & Quick Strip -->
+    <nav class="q" aria-label="Quick links">
+      <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener"><span class="q-ic"><i data-lucide="graduation-cap" style="width:18px;height:18px;"></i></span>Academy Registration</a>
+      <a href="attendance.html"><span class="q-ic"><i data-lucide="calendar-check" style="width:18px;height:18px;"></i></span>Attendance</a>
+      <a href="checkfees.html"><span class="q-ic"><i data-lucide="credit-card" style="width:18px;height:18px;"></i></span>Check Fees</a>
+      <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener"><span class="q-ic"><i data-lucide="clipboard-check" style="width:18px;height:18px;"></i></span>Monthly Test</a>
+      <a href="#results"><span class="q-ic"><i data-lucide="trophy" style="width:18px;height:18px;"></i></span>Star Performers</a>
+      <a href="verification.html"><span class="q-ic"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></span>Student Verification</a>
+    </nav>
+
+    <!-- Services & Academy Courses (With Squircle Icons) -->
+    <section class="sec g2">
+      <div class="card" id="services">
+        <div class="chd">
           <div>
-            <h2 class="card-title">Our Beauty Parlour Services</h2>
-            <p class="card-subtitle">Luxury salon care tailored for every occasion</p>
+            <h2>Beauty Parlour Services</h2>
+            <p class="sub">Luxury salon care for every occasion</p>
           </div>
-          <a href="services.html" class="pill-badge">
-            More Services <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
-          </a>
+          <a href="services.html" class="pill-lk">All Services <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
         </div>
         <div class="mini-grid">
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="crown" style="width:20px;height:20px;"></i></div>
-            <span>Bridal Makeup</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="sparkles" style="width:20px;height:20px;"></i></div>
-            <span>Party Makeup</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="scissors" style="width:20px;height:20px;"></i></div>
-            <span>Hair Styling</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="droplets" style="width:20px;height:20px;"></i></div>
-            <span>Hair Botox & Keratin</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="gem" style="width:20px;height:20px;"></i></div>
-            <span>Nail Extensions</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="sun" style="width:20px;height:20px;"></i></div>
-            <span>Hydra Facial</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="flower-2" style="width:20px;height:20px;"></i></div>
-            <span>Bridal Mehndi</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="heart-handshake" style="width:20px;height:20px;"></i></div>
-            <span>Pre-Bridal Package</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="shield-check" style="width:20px;height:20px;"></i></div>
-            <span>Skin Therapy</span>
-          </div>
-          <a href="services.html" class="mini-tile" style="background:var(--brand-maroon-soft);">
-            <div class="mini-tile-icon" style="background:#ffffff;"><i data-lucide="grid" style="width:20px;height:20px;"></i></div>
-            <span style="color:var(--brand-maroon);">More Services</span>
-          </a>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="crown" style="width:19px;height:19px;"></i></div><span>Bridal Makeup</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="sparkles" style="width:19px;height:19px;"></i></div><span>Party Makeup</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="scissors" style="width:19px;height:19px;"></i></div><span>Hair Styling</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="droplets" style="width:19px;height:19px;"></i></div><span>Hair Botox &amp; Keratin</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="gem" style="width:19px;height:19px;"></i></div><span>Nail Extensions</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="sun" style="width:19px;height:19px;"></i></div><span>Hydra Facial</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="flower-2" style="width:19px;height:19px;"></i></div><span>Bridal Mehndi</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="heart-handshake" style="width:19px;height:19px;"></i></div><span>Pre-Bridal Package</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="shield-check" style="width:19px;height:19px;"></i></div><span>Skin Therapy</span></div>
+          <a href="services.html" class="mini-tile" style="background:var(--ms);"><div class="mini-ic" style="background:#fff;"><i data-lucide="grid" style="width:19px;height:19px;"></i></div><span style="color:var(--m);">More Services</span></a>
         </div>
       </div>
 
-      <div id="courses" class="apple-card">
-        <div class="card-header">
+      <div class="card" id="academy">
+        <div class="chd">
           <div>
-            <h2 class="card-title">Our Makeup Academy Courses</h2>
-            <p class="card-subtitle">Certified hands-on training for aspiring artists</p>
+            <h2>Makeup Academy Courses</h2>
+            <p class="sub">Certified hands-on training for aspiring artists</p>
           </div>
-          <a href="courses.html" class="pill-badge">
-            All Courses <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
-          </a>
+          <a href="courses.html" class="pill-lk">All Courses <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
         </div>
         <div class="mini-grid">
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="award" style="width:20px;height:20px;"></i></div>
-            <span>Bridal Makeup Course</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="palette" style="width:20px;height:20px;"></i></div>
-            <span>HD & Airbrush Makeup</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="gem" style="width:20px;height:20px;"></i></div>
-            <span>Nail Art Mastery</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="flask-conical" style="width:20px;height:20px;"></i></div>
-            <span>Hair Chemical Science</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="leaf" style="width:20px;height:20px;"></i></div>
-            <span>Skin & Aesthetics</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="flower-2" style="width:20px;height:20px;"></i></div>
-            <span>Mehndi Artistry</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="shirt" style="width:20px;height:20px;"></i></div>
-            <span>Saree & Dupatta Draping</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="sparkles" style="width:20px;height:20px;"></i></div>
-            <span>Hydra & Facial Tech</span>
-          </div>
-          <div class="mini-tile">
-            <div class="mini-tile-icon"><i data-lucide="scissors" style="width:20px;height:20px;"></i></div>
-            <span>Pro Hair Cutting</span>
-          </div>
-          <a href="courses.html" class="mini-tile" style="background:var(--brand-maroon-soft);">
-            <div class="mini-tile-icon" style="background:#ffffff;"><i data-lucide="book-open" style="width:20px;height:20px;"></i></div>
-            <span style="color:var(--brand-maroon);">All Courses</span>
-          </a>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="award" style="width:19px;height:19px;"></i></div><span>Bridal Makeup</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="palette" style="width:19px;height:19px;"></i></div><span>HD &amp; Airbrush</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="gem" style="width:19px;height:19px;"></i></div><span>Nail Art Mastery</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="flask-conical" style="width:19px;height:19px;"></i></div><span>Hair Chemical</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="leaf" style="width:19px;height:19px;"></i></div><span>Skin &amp; Aesthetics</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="flower-2" style="width:19px;height:19px;"></i></div><span>Mehndi Artistry</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="shirt" style="width:19px;height:19px;"></i></div><span>Saree Draping</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="sparkles" style="width:19px;height:19px;"></i></div><span>Hydra Facial Tech</span></div>
+          <div class="mini-tile"><div class="mini-ic"><i data-lucide="scissors" style="width:19px;height:19px;"></i></div><span>Pro Hair Cutting</span></div>
+          <a href="courses.html" class="mini-tile" style="background:var(--ms);"><div class="mini-ic" style="background:#fff;"><i data-lucide="book-open" style="width:19px;height:19px;"></i></div><span style="color:var(--m);">All Courses</span></a>
         </div>
       </div>
     </section>
 
-    <!-- All-Time Best Artists (True Circular Loop + 20s Auto-Scroll) -->
-    <section id="artists" class="section-block">
-      <div class="apple-card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">All-Time Best Artists</h2>
-            <p class="card-subtitle">Celebrating our lead educator and top-performing academy artists</p>
-          </div>
-        </div>
-        <div class="carousel-wrapper">
-          <button class="edge-arrow-btn edge-arrow-left" onclick="stepCircular('artistsTrack', -1)" aria-label="Previous Artist">
-            <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
-          </button>
-          <div class="snap-track" id="artistsTrack"></div>
-          <button class="edge-arrow-btn edge-arrow-right" onclick="stepCircular('artistsTrack', 1)" aria-label="Next Artist">
-            <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
-          </button>
-        </div>
+    <!-- All-Time Best Artists (True Circular Loop + 19s Auto-Scroll) -->
+    <section id="artists" class="sec card">
+      <h2>All-Time Best Artists</h2>
+      <p class="sub" style="margin-bottom:18px;">Our lead educator and top-performing academy artists</p>
+      <div class="cw">
+        <button class="ar l" aria-label="Previous"><i data-lucide="chevron-left" style="width:19px;height:19px;"></i></button>
+        <div class="tr" id="t1"></div>
+        <button class="ar r" aria-label="Next"><i data-lucide="chevron-right" style="width:19px;height:19px;"></i></button>
       </div>
     </section>
 
-    <!-- Our Studio & Luxury Equipment (Custom Sequence + 20s Auto-Scroll + Tap-to-Expand Drawer) -->
-    <section id="studio" class="section-block">
-      <div class="apple-card" id="studioCardBox">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Our Studio & Luxury Equipment</h2>
-            <p class="card-subtitle">Modern beauty technology, comfortable styling stations, and hygienic care suites</p>
-          </div>
-        </div>
-
-        <div class="carousel-wrapper">
-          <button class="edge-arrow-btn edge-arrow-left" onclick="stepCircular('studioTrack', -1)" aria-label="Previous Equipment">
-            <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
-          </button>
-          <div class="snap-track" id="studioTrack"></div>
-          <button class="edge-arrow-btn edge-arrow-right" onclick="stepCircular('studioTrack', 1)" aria-label="Next Equipment">
-            <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
-          </button>
-        </div>
-
-        <!-- Full-Width Drawer Below the 4 Cards (Opens on Tap, Closes on Outside Tap) -->
-        <div class="equip-detail-drawer" id="equipDrawer"></div>
+    <!-- Our Studio & Luxury Equipment (True Circular Loop + 20.5s Auto-Scroll + Expand Drawer) -->
+    <section id="studio" class="sec card">
+      <h2>Our Studio &amp; Luxury Equipment</h2>
+      <p class="sub" style="margin-bottom:18px;">Modern beauty technology and hygienic care suites. Tap a card to read more.</p>
+      <div class="cw">
+        <button class="ar l" aria-label="Previous"><i data-lucide="chevron-left" style="width:19px;height:19px;"></i></button>
+        <div class="tr" id="t2"></div>
+        <button class="ar r" aria-label="Next"><i data-lucide="chevron-right" style="width:19px;height:19px;"></i></button>
       </div>
+      <div class="dr" id="dr"></div>
     </section>
 
-    <!-- Live Monthly Academy Leaderboard (With Masked Registration Numbers from Column C) -->
-    <section id="results" class="section-block">
-      <div class="apple-card result-card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Monthly Academy Leaderboard</h2>
-            <p class="card-subtitle">Top 10 performers from our latest monthly evaluation</p>
-          </div>
-          <div class="result-meta">
-            <span class="meta-pill" id="testNamePill">
-              <i data-lucide="award" style="width:14px;height:14px;"></i>
-              <span>Loading...</span>
-            </span>
-            <span class="meta-pill" id="testDatePill">
-              <i data-lucide="calendar" style="width:14px;height:14px;"></i>
-              <span>--</span>
-            </span>
-          </div>
+    <!-- Monthly Academy Leaderboard -->
+    <section id="results" class="sec card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <h2>Monthly Academy Leaderboard</h2>
+          <p class="sub" style="margin-bottom:0">Top 10 performers from our latest monthly evaluation</p>
         </div>
-
-        <div id="leaderboardContainer">
-          <div class="empty-result-box">Loading latest monthly rankings...</div>
+        <div class="mt">
+          <span><i data-lucide="award" style="width:14px;height:14px;"></i> <b id="tn" style="font-weight:600">Loading...</b></span>
+          <span><i data-lucide="calendar" style="width:14px;height:14px;"></i> <b id="td" style="font-weight:600">--</b></span>
         </div>
       </div>
+      <div id="lb"><div class="em">Loading latest monthly rankings...</div></div>
     </section>
 
-    <!-- Gallery & Student Reviews -->
-    <section id="gallery" class="section-block two-col-grid">
-      <div class="apple-card">
-        <div class="card-header">
+    <!-- Our Gallery (Auto-Scroll + Instagram Link) & Student Reviews -->
+    <section id="gallery" class="sec g2">
+      <div class="card">
+        <div class="chd">
           <div>
-            <h2 class="card-title">Our Gallery</h2>
-            <p class="card-subtitle">Moments from our studio and classrooms</p>
+            <h2>Our Gallery</h2>
+            <p class="sub">Moments from our studio. Tap a photo to zoom.</p>
           </div>
-          <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="pill-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="pill-lk">
+            <i data-lucide="instagram" style="width:15px;height:15px;"></i>
             <span>Instagram</span>
             <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
           </a>
         </div>
-        <!-- Auto-Scroll Circular Gallery (No Arrows + Tap to Zoom) -->
-        <div class="gallery-track" id="galleryTrack"></div>
+        <div class="gt" id="gt"></div>
       </div>
 
-      <div class="apple-card" style="display:flex;flex-direction:column;justify-content:space-between;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">What Our Students Say</h2>
-            <p class="card-subtitle">Verified experiences from our academy learners</p>
-          </div>
-        </div>
-
-        <div class="carousel-wrapper">
-          <button class="edge-arrow-btn edge-arrow-left" onclick="stepCircular('reviewTrack', -1)" aria-label="Previous Review">
-            <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
-          </button>
-          <div class="snap-track" id="reviewTrack"></div>
-          <button class="edge-arrow-btn edge-arrow-right" onclick="stepCircular('reviewTrack', 1)" aria-label="Next Review">
-            <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Full-Width About Us Section -->
-    <section id="about" class="section-block">
-      <div class="apple-card about-full-grid">
-        <div class="about-img">
-          <img src="aboutphoto.jpg" onerror="this.onerror=null;this.src='Hero1.jpeg';" alt="About PD International Makeup Academy" />
-        </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <span class="person-badge" style="margin-bottom:10px;">About Us</span>
-          <h2 class="card-title" style="font-size:26px;margin-bottom:12px;">About PD International Makeup Academy</h2>
-          <p style="font-size:15px;color:var(--text-secondary);margin-bottom:10px;">
-            Located in Biharigarh, Saharanpur, PD International Makeup Academy blends a luxury client beauty studio with certified professional education. Founded by <strong>Preeti Dhiman</strong> (Founder & Lead Makeup Artist) and expanded into a modern market-leading brand with <strong>Shubham Kabeer</strong> (Co-Founder & Managing Director), we bring together creative artistry and structured digital academy management.
-          </p>
-          <div class="about-highlights">
-            <div class="about-stat">
-              <strong>Certified</strong>
-              <span>Academy Courses</span>
-            </div>
-            <div class="about-stat">
-              <strong>Modern</strong>
-              <span>Salon Infrastructure</span>
-            </div>
-            <div class="about-stat">
-              <strong>100%</strong>
-              <span>Practical Training</span>
-            </div>
-          </div>
-          <a href="about.html" class="btn-primary">
-            More <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-          </a>
+          <h2>What Our Students Say</h2>
+          <p class="sub" style="margin-bottom:18px;">Experiences from our academy learners</p>
+        </div>
+        <div class="cw">
+          <button class="ar l" aria-label="Previous"><i data-lucide="chevron-left" style="width:19px;height:19px;"></i></button>
+          <div class="tr" id="t3"></div>
+          <button class="ar r" aria-label="Next"><i data-lucide="chevron-right" style="width:19px;height:19px;"></i></button>
         </div>
       </div>
     </section>
 
-    <!-- Bottom Join CTA Banner -->
-    <section class="cta-banner">
+    <!-- WhatsApp Parlour Service Booking Form -->
+    <section id="book" class="sec card">
+      <h2>Book a Parlour Service</h2>
+      <p class="sub">Fill in your details. WhatsApp will open with your message ready to send.</p>
+      <form id="bf">
+        <div class="fg">
+          <label>Your name<input id="bn" required maxlength="60" autocomplete="name" /></label>
+          <label>Service
+            <select id="bs" required>
+              <option value="">Choose a service</option>
+              <option>Bridal Makeup</option>
+              <option>Engagement / Reception Makeup</option>
+              <option>Party Makeup</option>
+              <option>Hair Styling / Cutting</option>
+              <option>Hair Treatment</option>
+              <option>Facial / Skin Therapy</option>
+              <option>Nail Art / Extensions</option>
+              <option>Mehndi</option>
+              <option>Pre-Bridal Package</option>
+              <option>Waxing / Threading</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Preferred date<input type="date" id="bd" required /></label>
+          <label>Preferred time<input type="time" id="bt" min="09:00" max="20:00" required /></label>
+        </div>
+        <button class="btn wa" type="submit">
+          <i data-lucide="message-circle" style="width:17px;height:17px;"></i> Send on WhatsApp
+        </button>
+        <p id="bm" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Google Review Card -->
+    <section class="sec card" style="text-align:center">
+      <h2>Loved your visit?</h2>
+      <p class="sub">Your Google review helps other brides and students find us.</p>
+      <p class="st" style="font-size:22px;margin:10px 0 14px">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <a href="https://g.page/r/CcJt7VuqRjeyEAE/review" target="_blank" rel="noopener" class="btn">Review us on Google</a>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="sec card ab">
+      <img src="aboutphoto.jpg" onerror="this.onerror=null;this.src='Hero1.jpeg'" alt="About PD International Makeup Academy" loading="lazy" />
       <div>
-        <h2 class="card-title" style="margin-bottom:4px;">Join Our Academy Today!</h2>
-        <p style="font-size:14.5px;color:var(--text-secondary);">Your dream career in the beauty industry starts here.</p>
-      </div>
-      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
-          Register Now <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-        </a>
-        <a href="https://wa.me/919068085233" target="_blank" rel="noopener" class="whatsapp-pill">
-          <span class="wa-icon"><i data-lucide="message-circle" style="width:18px;height:18px;"></i></span>
-          <div>
-            <div style="font-size:11px;opacity:0.8;">Chat on WhatsApp</div>
-            <div>+91 90680 85233</div>
-          </div>
-        </a>
+        <span class="bd" style="margin-bottom:8px;">About Us</span>
+        <h2>About PD International Makeup Academy</h2>
+        <p>Located in Biharigarh, Saharanpur, we blend a luxury client beauty studio with certified professional education. Founded by <b>Preeti Dhiman</b> (Founder &amp; Lead Makeup Artist) and expanded with <b>Shubham Kabeer</b> (Co-Founder &amp; Managing Director).</p>
+        <a href="about.html" class="btn">Read More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
       </div>
     </section>
 
   </main>
 
-  <!-- Photo Zoom Lightbox Modal -->
-  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Close Preview">
-        <i data-lucide="x" style="width:20px;height:20px;"></i>
-      </button>
-      <img id="lightboxImg" src="" alt="Gallery Preview" />
-    </div>
-  </div>
+  <!-- Lightbox Modal -->
+  <div id="lb2"><img id="lbi" alt="Gallery preview" /></div>
 
-  <!-- Floating Bottom-Right WhatsApp Button -->
-  <a href="https://wa.me/919068085233?text=Hello%20PD%20International%20Makeup%20Academy%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" class="floating-wa" aria-label="WhatsApp Enquiry">
+  <!-- Floating Bottom-Right WhatsApp -->
+  <a class="fw" href="https://wa.me/919068085233?text=Hello%20PD%20International%20Makeup%20Academy%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" aria-label="WhatsApp">
     <i data-lucide="message-circle" style="width:25px;height:25px;"></i>
   </a>
 
   <!-- Footer -->
-  <footer id="contact" class="footer">
-    <div class="container">
-      <div class="footer-grid">
+  <footer id="contact" class="foot">
+    <div class="w">
+      <div class="fgr">
         <div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-            <img src="Pdlogo2.jpg" alt="PD Logo" style="width:46px;height:46px;border-radius:50%;object-fit:cover;" />
-            <div style="font-weight:700;font-size:16px;letter-spacing:0.01em;color:#ffffff;line-height:1.25;">
-              PD INTERNATIONAL MAKEUP ACADEMY
-            </div>
+          <h4>PD International Makeup Academy</h4>
+          <p style="color:var(--g);font-style:italic">Beauty is Confidence...</p>
+          <div class="so">
+            <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+            <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+            <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" aria-label="X">X</a>
+            <a href="https://g.page/r/CcJt7VuqRjeyEAE/review" target="_blank" rel="noopener" aria-label="Google review">G</a>
           </div>
-          <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--brand-gold);">
-            Beauty is Confidence...
-          </p>
         </div>
-
         <div>
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="#home">Home</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="courses.html">Courses</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Student Corner</h4>
-          <ul>
-            <li><a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener">Academy Registration</a></li>
-            <li><a href="attendance.html">Attendance</a></li>
-            <li><a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;">Check Fees</a></li>
-            <li><a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener">Monthly Test</a></li>
-            <li><a href="#results">Monthly Star Performers</a></li>
+            <li><a href="checkfees.html">Check Fees</a></li>
             <li><a href="verification.html">Student Verification</a></li>
           </ul>
         </div>
-
         <div>
-          <h4>Contact Us</h4>
-          <div class="footer-contact-item">
-            <i data-lucide="map-pin" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;color:var(--brand-gold);"></i>
-            <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener">
-              New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)
-            </a>
-          </div>
-          <div class="footer-contact-item">
-            <i data-lucide="phone" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;color:var(--brand-gold);"></i>
-            <a href="tel:+919068085233">+91 90680 85233</a>
-          </div>
-          <div class="footer-contact-item">
-            <i data-lucide="mail" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;color:var(--brand-gold);"></i>
-            <a href="mailto:pdinternationalmakeup@gmail.com">pdinternationalmakeup@gmail.com</a>
-          </div>
+          <h4>Contact &amp; Timing</h4>
+          <ul>
+            <li><a href="tel:+919068085233">+91 90680 85233</a></li>
+            <li><a href="mailto:pdinternationalmakeup@gmail.com">pdinternationalmakeup@gmail.com</a></li>
+            <li>Open daily: 9:00 AM to 8:00 PM</li>
+          </ul>
         </div>
-
         <div>
-          <h4>Follow Us</h4>
-          <div class="footer-socials">
-            <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-            <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </a>
-            <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="footer-social-btn" aria-label="X">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-          </div>
+          <h4>Find Us</h4>
+          <iframe loading="lazy" title="Map" src="https://maps.google.com/maps?q=30.1003506,77.8273521&z=16&output=embed"></iframe>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 PD International Makeup Academy. All Rights Reserved.</span>
-        <span style="font-family:'Playfair Display',serif;font-style:italic;">Beauty • Education • Success</span>
+      <div class="fb">
+        <span>&copy; 2026 PD International Makeup Academy. All Rights Reserved.</span>
+        <a href="admin.html">Admin</a>
       </div>
     </div>
   </footer>
 
   <script>
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const navLinksEl = document.getElementById('navLinks');
+    const $ = id => document.getElementById(id);
 
-    mobileMenuBtn.addEventListener('click', (e) => {
+    // Mobile Menu & Dropdown
+    $('mb').onclick = e => {
       e.stopPropagation();
-      const isOpen = navLinksEl.classList.toggle('active');
-      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
-    });
+      const o = $('menu').classList.toggle('on');
+      $('mb').setAttribute('aria-expanded', o);
+    };
+    $('ddb').onclick = e => {
+      e.stopPropagation();
+      e.currentTarget.parentElement.classList.toggle('open');
+    };
 
-    // Live Search Database (Parlour Services + Academy Courses)
-    const searchCatalog = {
+    // Live Search Catalog
+    const srData = {
       services: [
-        'Basic Bridal Makeup', 'HD Bridal Makeup', 'Air Brush Bridal Makeup', 'Signature Bridal Makeup', 'Royal Signature Makeup',
-        'Basic Engagement Makeup', 'HD Engagement Makeup', 'Air Brush Reception Makeup', 'Signature Reception Makeup', 'Royal Signature Reception',
-        'Basic Party Makeup', 'HD Party Makeup', 'Air Brush Party Makeup',
-        'Temporary Straight', 'Hair Ironing', 'Temporary Curls', 'Temporary Crimping',
-        'Straight Cut', 'U Cut', 'V Cut', 'Front Cut', 'Layer Cut', 'Step Cut', 'Layer With Step', 'Baby Cut',
-        'Hair Treatment — Rebonding & Keratin', 'Deep Conditioning Hair Treatment', 'Hydra Damage Repair & Moisture',
-        'Hair Botox Treatment', 'Protein Hair Treatment', 'Scalp Treatment (Dandruff & Oiliness)', 'Laser Hair Treatment', 'Hair Spa',
-        'Laser & Light Skin Therapy', 'Chemical Peels for Skin Brightening', 'Oxygen Facial', 'Hydra Facial', 'Korean Hydra Facial', 'O3+ Facial',
-        'Herbal Cleanup', 'Natural Fruit Facial', 'Papaya Facial', 'Gold Facial', 'Diamond Facial', 'Pearl Facial', 'Lotus Facial', 'Herbal Bleach', 'D-Tan Treatment',
-        'Chrome Effect Nail Art', 'Glitter Effect Nail Art', 'Nail Filing & Shaping', 'Gel Polish', 'Gel Nail Extension', 'Acrylic Nail Extension',
-        'Complete Pre-Bridal Package', 'Full Body Polishing', 'Basic Mehndi', 'Arabic Mehndi', 'Bridal Mehndi',
-        'Manicure & Pedicure', 'Eyebrow, Upper Lips & Forehead Threading',
-        'Rica Wax', 'Chocolate Wax', 'Honey & Fruit Wax', 'Hard & Soft Wax', 'Hot & Cold Wax', 'Bean & Laser Wax', 'Full Body Waxing'
+        'Bridal Makeup (Basic, HD, Airbrush, Royal)', 'Engagement & Reception Makeup', 'Party Makeup',
+        'Hair Styling (Straight, Curls, Crimping)', 'Hair Cutting (U, V, Layer, Step, Baby)',
+        'Hair Botox & Keratin Treatment', 'Hair Spa & Scalp Treatment', 'Hydra Facial & Korean Hydra Facial',
+        'O3+, Gold, Diamond & Fruit Facial', 'Gel & Acrylic Nail Extensions', 'Chrome & Glitter Nail Art',
+        'Complete Pre-Bridal Package', 'Full Body Polishing', 'Bridal & Arabic Mehndi', 'Rica & Chocolate Waxing'
       ],
       courses: [
-        'Bridal Makeup Mastery Course', 'HD & Airbrush Makeup Training', 'Party & Engagement Makeup Course',
-        'Hair Treatment & Chemical Science (Rebonding, Keratin, Botox)', 'Professional Hair Cutting Course (V Cut, Layer, Step)',
-        'Skin Care & Hydra Facial Aesthetics Course', 'Nail Art & Gel/Acrylic Extension Course',
-        'Mehndi Artistry Course', 'Saree & Dupatta Draping Training'
+        'Bridal Makeup Mastery Course', 'HD & Airbrush Makeup Training', 'Nail Art & Extension Course',
+        'Hair Chemical Science (Keratin, Botox, Rebonding)', 'Professional Hair Cutting Course',
+        'Skin Care & Hydra Facial Aesthetics', 'Mehndi Artistry Course', 'Saree & Dupatta Draping'
       ]
     };
 
-    const searchInput = document.getElementById('globalSearchInput');
-    const searchBox = document.getElementById('searchResultsBox');
-
-    searchInput.addEventListener('input', function() {
+    $('srIn').addEventListener('input', function () {
       const q = this.value.trim().toLowerCase();
-      if (!q) {
-        searchBox.classList.remove('open');
-        searchBox.innerHTML = '';
-        return;
-      }
-
-      const matchedServices = searchCatalog.services.filter(item => item.toLowerCase().includes(q));
-      const matchedCourses = searchCatalog.courses.filter(item => item.toLowerCase().includes(q));
-
-      if (!matchedServices.length && !matchedCourses.length) {
-        searchBox.innerHTML = `
-          <div class="sr-not-found">
-            <p>This service/course is not listed online. Contact <strong>Preeti Ma’am</strong> directly for availability:</p>
-            <div class="sr-contact-actions">
-              <a href="tel:+919068085233" class="sr-contact-btn">Call +91 90680 85233</a>
-              <a href="https://wa.me/919068085233?text=${encodeURIComponent('Hello Preeti Ma’am, I wanted to ask about: ' + this.value.trim())}" target="_blank" rel="noopener" class="sr-contact-btn wa">WhatsApp</a>
-            </div>
+      const box = $('srDrop');
+      if (!q) { box.classList.remove('on'); box.innerHTML = ''; return; }
+      const sM = srData.services.filter(x => x.toLowerCase().includes(q));
+      const cM = srData.courses.filter(x => x.toLowerCase().includes(q));
+      if (!sM.length && !cM.length) {
+        box.innerHTML = `<div style="text-align:center;padding:12px;">
+          <p style="font-size:13px;color:var(--t2);margin-bottom:10px;">Not listed online. Ask <b>Preeti Ma’am</b> directly:</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <a href="tel:+919068085233" class="btn" style="padding:7px 13px;font-size:12px;">Call +91 90680 85233</a>
+            <a href="https://wa.me/919068085233?text=${encodeURIComponent('Hello Preeti Ma’am, I wanted to ask about: ' + this.value.trim())}" target="_blank" rel="noopener" class="btn wa" style="padding:7px 13px;font-size:12px;">WhatsApp</a>
           </div>
-        `;
-        searchBox.classList.add('open');
+        </div>`;
+        box.classList.add('on');
         return;
       }
-
-      let html = '';
-      if (matchedServices.length) {
-        html += `<div class="sr-group-title">Parlour Services</div>`;
-        html += matchedServices.slice(0, 6).map(s => `
-          <a href="services.html" class="sr-item">
-            <span>${s}</span>
-            <span style="font-size:11px;color:var(--brand-maroon);font-weight:700;">Service →</span>
-          </a>
-        `).join('');
-      }
-
-      if (matchedCourses.length) {
-        html += `<div class="sr-group-title">Academy Courses</div>`;
-        html += matchedCourses.slice(0, 5).map(c => `
-          <a href="courses.html" class="sr-item">
-            <span>${c}</span>
-            <span style="font-size:11px;color:var(--brand-maroon);font-weight:700;">Academy →</span>
-          </a>
-        `).join('');
-      }
-
-      searchBox.innerHTML = html;
-      searchBox.classList.add('open');
+      let h = '';
+      if (sM.length) h += `<div class="sr-hd">Parlour Services</div>` + sM.slice(0, 5).map(x => `<a href="services.html" class="sr-row"><span>${x}</span><b style="font-size:11px;color:var(--m);">Service →</b></a>`).join('');
+      if (cM.length) h += `<div class="sr-hd">Academy Courses</div>` + cM.slice(0, 5).map(x => `<a href="courses.html" class="sr-row"><span>${x}</span><b style="font-size:11px;color:var(--m);">Academy →</b></a>`).join('');
+      box.innerHTML = h;
+      box.classList.add('on');
     });
 
-    // Hero 5-Photo Auto Slideshow
-    let currentHero = 0;
-    const heroSlides = document.querySelectorAll('.hero-slide');
+    // Hero Slideshow
+    const hs = document.querySelectorAll('.hero img');
+    let hi = 0;
     setInterval(() => {
-      heroSlides[currentHero].classList.remove('active');
-      currentHero = (currentHero + 1) % heroSlides.length;
-      heroSlides[currentHero].classList.add('active');
+      hs[hi].classList.remove('on');
+      hi = (hi + 1) % hs.length;
+      hs[hi].classList.add('on');
     }, 4500);
 
-    // True Endless Circular Carousel Engine
-    function initCircularTrack(trackId, itemsArray, renderCardFn) {
-      const track = document.getElementById(trackId);
-      const triple = [...itemsArray, ...itemsArray, ...itemsArray];
-      track.innerHTML = triple.map((item, idx) => renderCardFn(item, idx % itemsArray.length)).join('');
+    // True Endless Circular Carousel (1,2,3,4 -> 2,3,4,5 -> 3,4,5,1)
+    function car(id, items, fn, ms) {
+      const t = $(id);
+      const triple = [...items, ...items, ...items];
+      t.innerHTML = triple.map((item, idx) => fn(item, idx % items.length)).join('');
 
       const getStep = () => {
-        const first = track.firstElementChild;
-        if (!first) return 260;
-        const gap = parseFloat(getComputedStyle(track).gap) || 16;
-        return first.offsetWidth + gap;
+        const f = t.firstElementChild;
+        return f ? f.offsetWidth + 14 : 250;
       };
 
       requestAnimationFrame(() => {
-        track.style.scrollBehavior = 'auto';
-        track.scrollLeft = getStep() * itemsArray.length;
-        track.style.scrollBehavior = 'smooth';
+        t.style.scrollBehavior = 'auto';
+        t.scrollLeft = getStep() * items.length;
+        t.style.scrollBehavior = 'smooth';
       });
 
-      let resetTimer;
-      track.addEventListener('scroll', () => {
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
-          const step = getStep();
-          const setWidth = step * itemsArray.length;
-          if (track.scrollLeft < setWidth * 0.4) {
-            track.style.scrollBehavior = 'auto';
-            track.scrollLeft += setWidth;
-            track.style.scrollBehavior = 'smooth';
-          } else if (track.scrollLeft >= setWidth * 1.6) {
-            track.style.scrollBehavior = 'auto';
-            track.scrollLeft -= setWidth;
-            track.style.scrollBehavior = 'smooth';
+      let rt;
+      t.addEventListener('scroll', () => {
+        clearTimeout(rt);
+        rt = setTimeout(() => {
+          const sw = getStep() * items.length;
+          if (t.scrollLeft < sw * 0.4) {
+            t.style.scrollBehavior = 'auto';
+            t.scrollLeft += sw;
+            t.style.scrollBehavior = 'smooth';
+          } else if (t.scrollLeft >= sw * 1.6) {
+            t.style.scrollBehavior = 'auto';
+            t.scrollLeft -= sw;
+            t.style.scrollBehavior = 'smooth';
           }
-        }, 320);
+        }, 300);
       }, { passive: true });
 
-      let isDown = false, startX, scrollLeft, dragged = false;
-      track.addEventListener('mousedown', (e) => {
-        isDown = true;
-        dragged = false;
-        track.style.scrollSnapType = 'none';
-        track.style.scrollBehavior = 'auto';
-        startX = e.pageX - track.offsetLeft;
-        scrollLeft = track.scrollLeft;
-      });
-      const stopDrag = () => {
-        if (!isDown) return;
-        isDown = false;
-        track.style.scrollSnapType = 'x mandatory';
-        track.style.scrollBehavior = 'smooth';
-      };
-      track.addEventListener('mouseleave', stopDrag);
-      track.addEventListener('mouseup', stopDrag);
-      track.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - track.offsetLeft;
-        if (Math.abs(x - startX) > 6) dragged = true;
-        track.scrollLeft = scrollLeft - (x - startX) * 1.4;
-      });
-      track.addEventListener('click', (e) => {
-        if (dragged) {
-          e.stopPropagation();
-          dragged = false;
-        }
-      }, true);
+      const step = d => t.scrollBy({ left: d * getStep(), behavior: 'smooth' });
+      const p = t.parentElement;
+      p.querySelector('.l').onclick = () => step(-1);
+      p.querySelector('.r').onclick = () => step(1);
+
+      let hold = 0;
+      ['mouseenter', 'touchstart'].forEach(e => t.addEventListener(e, () => hold = 1, { passive: true }));
+      ['mouseleave', 'touchend'].forEach(e => t.addEventListener(e, () => setTimeout(() => hold = 0, 2500), { passive: true }));
+      setInterval(() => { if (!hold && !document.hidden) step(1); }, ms);
     }
 
-    function stepCircular(trackId, dir) {
-      const track = document.getElementById(trackId);
-      const first = track.firstElementChild;
-      if (!first) return;
-      const gap = parseFloat(getComputedStyle(track).gap) || 16;
-      const step = first.offsetWidth + gap;
-      track.scrollBy({ left: dir * step, behavior: 'smooth' });
-    }
-
-    // Helper: Auto-scroll for circular tracks (pauses on touch/hover)
-    function startAutoStep(trackId, intervalMs) {
-      let paused = false;
-      const el = document.getElementById(trackId);
-      el.addEventListener('touchstart', () => paused = true, { passive: true });
-      el.addEventListener('touchend', () => setTimeout(() => paused = false, 2500), { passive: true });
-      el.addEventListener('mouseenter', () => paused = true);
-      el.addEventListener('mouseleave', () => paused = false);
-
-      setInterval(() => {
-        if (!paused) stepCircular(trackId, 1);
-      }, intervalMs);
-    }
-
-    // 1. All-Time Best Artists (Circular Loop + 20s Auto-Scroll)
-    const bestArtists = [
-      { name: 'Preeti Dhiman', role: 'Lead Makeup Artist & Educator', badge: 'Founder', photo: 'PreetiDhiman.jpeg' },
-      { name: 'Neelam', role: 'Mehandi and Bridal Makeup', badge: 'Best Artist', photo: 'Neelam.jpeg' },
-      { name: 'Nishu', role: 'HD Party Makeup & Hair Style', badge: 'Best Artist', photo: 'Nishu.jpeg' },
-      { name: 'Anushka', role: 'Nail Art & Bridal Artistry', badge: 'Best Artist', photo: 'Anushka.jpeg' },
-      { name: 'Nancy', role: 'HD Makeup & Hair Styling', badge: 'Best Artist', photo: 'Nancy.jpeg' },
-      { name: 'Kavita', role: 'Bridal Makeup & Party Makeup', badge: 'Best Artist', photo: 'Kavita.jpeg' },
-      { name: 'Sindhu', role: 'Makeup Artist & Body Massage', badge: 'Best Artist', photo: 'Sindhu.jpeg' }
+    // 1. All-Time Best Artists (19s)
+    const artists = [
+      ['Preeti Dhiman', 'Lead Makeup Artist & Educator', 'Founder', 'PreetiDhiman.jpeg'],
+      ['Neelam', 'Mehandi and Bridal Makeup', 'Best Artist', 'Neelam.jpeg'],
+      ['Nishu', 'HD Party Makeup & Hair Style', 'Best Artist', 'Nishu.jpeg'],
+      ['Anushka', 'Nail Art & Bridal Artistry', 'Best Artist', 'Anushka.jpeg'],
+      ['Nancy', 'HD Makeup & Hair Styling', 'Best Artist', 'Nancy.jpeg'],
+      ['Kavita', 'Bridal Makeup & Party Makeup', 'Best Artist', 'Kavita.jpeg'],
+      ['Sindhu', 'Makeup Artist & Body Massage', 'Best Artist', 'Sindhu.jpeg']
     ];
+    car('t1', artists, a => `<div class="pc"><img src="${a[3]}" alt="${a[0]}" loading="lazy"><span class="bd">${a[2]}</span><b>${a[0]}</b><small>${a[1]}</small></div>`, 19000);
 
-    initCircularTrack('artistsTrack', bestArtists, (a) => `
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="${a.photo}" alt="${a.name}" />
-        </div>
-        <span class="person-badge">${a.badge}</span>
-        <h3 class="person-name">${a.name}</h3>
-        <p class="person-role">${a.role}</p>
-      </div>
-    `);
-    startAutoStep('artistsTrack', 19000);
-
-    // 2. Our Studio & Luxury Equipment (Exact Requested Sequence + 20s Auto-Scroll + Expand Drawer)
-    const studioItems = [
-      {
-        name: 'Bridal Makeup Vanity',
-        role: 'HD & Airbrush Bridal Studio Setup',
-        badge: 'Bridal Studio',
-        photo: 'bridalvanity.jpeg',
-        desc: 'Our illuminated Bridal Makeup Vanity features studio-grade daylight ring lighting, sanitized international brush kits, and luxury skin-prep formulations for flawless color accuracy. True daylight illumination ensures your foundation, contour, and eye shimmer look equally natural in sunlight and wedding flash photography. Led by Preeti Dhiman and our senior artists, every bride enjoys a calm, personalized makeover experience.'
-      },
-      {
-        name: 'Hydra Facial Machine',
-        role: 'Advanced Skin Cleansing & Glow Tech',
-        badge: 'Skin Equipment',
-        photo: 'hydrafacialmachine.jpeg',
-        desc: 'Our multi-step Hydra Facial machine combines gentle vortex extraction with deep hyaluronic and antioxidant serum infusion to revitalize dull, congested skin. Unlike harsh manual extractions, it clears blackheads and minimizes pores painlessly with zero redness or downtime. The certified skin specialists at PD International Makeup Academy customize every session for an instant, camera-ready glass-skin glow.'
-      },
-      {
-        name: 'Hair Spa & Steamer Unit',
-        role: 'Deep Conditioning & Scalp Therapy',
-        badge: 'Hair Care Tech',
-        photo: 'Hairspa&steamerunit.jpeg',
-        desc: 'Our professional Hair Spa and Ozone Steamer Unit infuses controlled micro-mist warmth that opens hair cuticles so nourishing keratin, protein, and botanical masks penetrate deeply. Ideal for repairing heat-damaged, frizzy, or dry strands, this therapy restores natural shine, softness, and scalp balance. At PD International Makeup Academy, every hair spa includes a relaxing head and neck massage.'
-      },
-      {
-        name: 'Luxury Salon Chairs',
-        role: 'Ergonomic Hydraulic Styling Comfort',
-        badge: 'Studio Comfort',
-        photo: 'Red Salon Chair.jpg',
-        desc: 'Our ergonomic hydraulic salon chairs are designed to keep clients relaxed through extended bridal makeovers, hair styling, and beauty rituals. Featuring plush cushioning, smooth height adjustment, and full reclining support, they allow our artists to work with steady precision from every angle. At PD International Makeup Academy, every station is sanitized between sessions to maintain a clean, welcoming luxury atmosphere.'
-      },
-      {
-        name: 'UV Nail Art Station',
-        role: 'Gel & Acrylic Extension Curing',
-        badge: 'Nail Studio',
-        photo: 'UVnailartstation.jpeg',
-        desc: 'Our dedicated UV Nail Art Station is equipped with high-efficiency LED/UV curing lamps, precision filing tools, and an extensive collection of bridal and trendy gel shades. Whether you choose mirror chrome effects, glitter ombré, or sculpted gel and acrylic extensions, every manicure cures to a chip-free, high-gloss finish. Our nail technicians maintain strict tool sterilization and neat cuticle care for lasting elegance.'
-      },
-      {
-        name: 'Skin & Facial Suite',
-        role: 'Private Pre-Bridal & Therapy Room',
-        badge: 'Wellness Suite',
-        photo: 'facialbed.jpeg',
-        desc: 'Our private Skin & Facial Therapy Suite offers a serene, hygienic space with comfortable treatment beds for pre-bridal packages, full-body polishing, and luxury facials. Soft ambient lighting and fresh, sanitized linens help clients unwind completely while our aestheticians rejuvenate their skin. Clients love the peaceful privacy and attentive care during every pampering session.'
-      }
+    // 2. Our Studio & Luxury Equipment (20.5s + Tap Drawer)
+    const studio = [
+      ['Bridal Makeup Vanity', 'HD & Airbrush Bridal Studio Setup', 'Bridal Studio', 'bridalvanity.jpeg', 'Our illuminated Bridal Makeup Vanity features studio-grade daylight ring lighting, sanitized international brush kits, and luxury skin-prep formulations for flawless color accuracy in both natural sunlight and wedding flash photography.'],
+      ['Hydra Facial Machine', 'Advanced Skin Cleansing & Glow Tech', 'Skin Equipment', 'hydrafacialmachine.jpeg', 'Our multi-step Hydra Facial machine combines gentle vortex extraction with deep hyaluronic and antioxidant serum infusion to clear blackheads and revitalize dull skin painlessly with zero redness or downtime.'],
+      ['Hair Spa & Steamer Unit', 'Deep Conditioning & Scalp Therapy', 'Hair Care Tech', 'Hairspa&steamerunit.jpeg', 'Our professional Hair Spa and Ozone Steamer Unit infuses controlled micro-mist warmth that opens hair cuticles so keratin, protein, and botanical masks penetrate deeply, complete with a relaxing head and neck massage.'],
+      ['Luxury Salon Chairs', 'Ergonomic Hydraulic Styling Comfort', 'Studio Comfort', 'Red Salon Chair.jpg', 'Our ergonomic hydraulic salon chairs keep clients relaxed through extended bridal makeovers and hair styling, featuring plush cushioning, smooth height adjustment, and full sanitization between sessions.'],
+      ['UV Nail Art Station', 'Gel & Acrylic Extension Curing', 'Nail Studio', 'UVnailartstation.jpeg', 'Our dedicated UV Nail Art Station is equipped with high-efficiency LED/UV curing lamps, precision tools, and bridal gel shades so chrome, glitter, and sculpted extensions cure to a chip-free glossy finish.'],
+      ['Skin & Facial Suite', 'Private Pre-Bridal & Therapy Room', 'Wellness Suite', 'facialbed.jpeg', 'Our private Skin & Facial Therapy Suite offers a serene, hygienic space with comfortable treatment beds for pre-bridal packages, body polishing, and luxury facials with fresh sanitized linens.']
     ];
+    car('t2', studio, (s, i) => `<div class="pc c" data-i="${i}"><img src="${s[3]}" alt="${s[0]}" loading="lazy"><span class="bd">${s[2]}</span><b>${s[0]}</b><small>${s[1]}</small></div>`, 20500);
 
-    let activeEquipIndex = null;
-    const equipDrawer = document.getElementById('equipDrawer');
-
-    initCircularTrack('studioTrack', studioItems, (item, realIdx) => `
-      <div class="person-card clickable-equip" data-equip-idx="${realIdx}">
-        <div class="person-photo">
-          <img src="${item.photo}" alt="${item.name}" />
-        </div>
-        <span class="person-badge">${item.badge}</span>
-        <h3 class="person-name">${item.name}</h3>
-        <p class="person-role">${item.role}</p>
-      </div>
-    `);
-    startAutoStep('studioTrack', 20500);
-
-    function closeEquipDrawer() {
-      equipDrawer.classList.remove('open');
-      equipDrawer.innerHTML = '';
-      activeEquipIndex = null;
-      document.querySelectorAll('.clickable-equip.selected-equip').forEach(el => el.classList.remove('selected-equip'));
-    }
-
-    document.getElementById('studioTrack').addEventListener('click', (e) => {
-      const card = e.target.closest('.clickable-equip');
-      if (!card) return;
+    let act = -1;
+    $('t2').addEventListener('click', e => {
+      const c = e.target.closest('.pc');
+      if (!c) return;
       e.stopPropagation();
-
-      const idx = Number(card.getAttribute('data-equip-idx'));
-      if (activeEquipIndex === idx && equipDrawer.classList.contains('open')) {
-        closeEquipDrawer();
-        return;
-      }
-
-      document.querySelectorAll('.clickable-equip.selected-equip').forEach(el => el.classList.remove('selected-equip'));
-      document.querySelectorAll(`.clickable-equip[data-equip-idx="${idx}"]`).forEach(el => el.classList.add('selected-equip'));
-      activeEquipIndex = idx;
-
-      const item = studioItems[idx];
-      equipDrawer.innerHTML = `
-        <div class="equip-drawer-head">
-          <h3 class="equip-drawer-title">${item.name}</h3>
-          <span class="person-badge" style="margin:0;">${item.badge}</span>
-        </div>
-        <p class="equip-drawer-text">${item.desc}</p>
-      `;
-      equipDrawer.classList.add('open');
+      const i = +c.dataset.i, d = $('dr');
+      document.querySelectorAll('#t2 .s').forEach(x => x.classList.remove('s'));
+      if (act === i) { d.classList.remove('on'); act = -1; return; }
+      act = i;
+      document.querySelectorAll(`#t2 .pc[data-i="${i}"]`).forEach(x => x.classList.add('s'));
+      d.innerHTML = `<h3>${studio[i][0]}</h3><p>${studio[i][4]}</p>`;
+      d.classList.add('on');
     });
 
-    // 3. Our Gallery (All Parlour Photos + Continuous Auto-Scroll Loop + No Arrows + Tap to Zoom)
-    const galleryPhotos = [
-      { src: 'Hero1.jpeg', alt: 'Bridal Studio Showcase' },
-      { src: 'hgerb1hgerb1hger.jpg', alt: 'Bridal Makeup Look' },
-      { src: 'Hero2.jpeg', alt: 'Royal Bridal Artistry' },
-      { src: 'hydrafacialmachine.jpeg', alt: 'Hydra Facial Machine' },
-      { src: 'se180zse180zse18.jpg', alt: 'Academy Makeup Artistry' },
-      { src: 'UVnailartstation.jpeg', alt: 'UV Nail Art Studio' },
-      { src: 'Hero3.jpg', alt: 'Professional Makeup Training' },
-      { src: 'Hairspa&steamerunit.jpeg', alt: 'Hair Spa & Steamer Unit' },
-      { src: 'Hero4.jpeg', alt: 'Luxury Bridal Makeover' },
-      { src: 'bridalvanity.jpeg', alt: 'Bridal Makeup Vanity' },
-      { src: 'Red Salon Chair.jpg', alt: 'Luxury Salon Chairs' },
-      { src: 'facialbed.jpeg', alt: 'Facial & Skin Care Suite' },
-      { src: 'shopphoto1.jpeg', alt: 'PD International Salon Interior' },
-      { src: 'shopphoto2.jpeg', alt: 'PD International Academy Studio' },
-      { src: 'Hero5.jpg', alt: 'Makeup Studio Portfolio' },
-      { src: 'aboutphoto.jpg', alt: 'PD International Makeup Academy' }
+    // 3. Gallery Auto-Scroll + Lightbox
+    const gal = ['Hero1.jpeg', 'hgerb1hgerb1hger.jpg', 'Hero2.jpeg', 'hydrafacialmachine.jpeg', 'se180zse180zse18.jpg', 'UVnailartstation.jpeg', 'Hero3.jpg', 'Hairspa&steamerunit.jpeg', 'Hero4.jpeg', 'bridalvanity.jpeg', 'Red Salon Chair.jpg', 'facialbed.jpeg', 'shopphoto1.jpeg', 'shopphoto2.jpeg', 'Hero5.jpg', 'aboutphoto.jpg'];
+    const gt = $('gt');
+    gt.innerHTML = [...gal, ...gal].map(s => `<img src="${s}" alt="PD International gallery photo" loading="lazy">`).join('');
+    let gHold = 0;
+    gt.addEventListener('mouseenter', () => gHold = 1);
+    gt.addEventListener('mouseleave', () => gHold = 0);
+    gt.addEventListener('touchstart', () => gHold = 1, { passive: true });
+    gt.addEventListener('touchend', () => setTimeout(() => gHold = 0, 2000), { passive: true });
+    (function loopGal() {
+      if (!gHold && !document.hidden) {
+        gt.scrollLeft += 0.65;
+        const hw = gt.scrollWidth / 2;
+        if (hw > 0 && gt.scrollLeft >= hw) gt.scrollLeft -= hw;
+      }
+      requestAnimationFrame(loopGal);
+    })();
+    gt.onclick = e => { if (e.target.tagName === 'IMG') { $('lbi').src = e.target.getAttribute('src'); $('lb2').classList.add('on'); } };
+    $('lb2').onclick = () => $('lb2').classList.remove('on');
+
+    // 4. Student Reviews (4.2s + Fixed Blank Avatar Silhouette)
+    const rev = [
+      ['Neelam', 'Neelam.jpeg', 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.'],
+      ['Nishu', 'Nishu.jpeg', 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.'],
+      ['Anushka', 'Anushka.jpeg', 'From basic foundation matching to luxury HD bridal looks, the training environment here helped me master every detail.'],
+      ['Nancy', 'Nancy.jpeg', 'The modern salon setup, Hydra facial training, and nail art sessions prepared me to handle real clients effortlessly.'],
+      ['Anjani', '', 'Joining PD International was the best decision for my career. The monthly evaluations keep us sharp and confident.'],
+      ['Damanjeet Kaur', '', 'Personal attention from faculty and step-by-step demonstrations made learning advanced hair chemical treatments very easy.'],
+      ['Simran Kaur', '', 'I learned bridal makeup, saree draping, and professional client hygiene under one roof. Truly the best beauty academy.'],
+      ['Reena Rana', '', 'The supportive atmosphere and live model practice sessions transformed my skills from beginner to certified artist.'],
+      ['Prince Saini', '', 'Professional infrastructure, updated beauty machines, and structured modules make PD International stand out from every other institute.'],
+      ['Vandana', '', 'Every session builds real confidence. I am proud to be trained at PD International Makeup Academy.']
     ];
+    car('t3', rev, r => `<div class="rv">${r[1] ? `<img src="${r[1]}" alt="${r[0]}" loading="lazy">` : `<div class="rv-av"><i data-lucide="user" style="width:28px;height:28px;"></i></div>`}<div><p>“${r[2]}”</p><strong>— ${r[0]}</strong><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>`, 4200);
 
-    const galleryTrack = document.getElementById('galleryTrack');
-    const doubledGallery = [...galleryPhotos, ...galleryPhotos];
-    galleryTrack.innerHTML = doubledGallery.map(p => `
-      <div class="gallery-item" data-full-src="${p.src}">
-        <img src="${p.src}" alt="${p.alt}" />
-      </div>
-    `).join('');
-
-    let galleryPaused = false;
-    galleryTrack.addEventListener('mouseenter', () => galleryPaused = true);
-    galleryTrack.addEventListener('mouseleave', () => galleryPaused = false);
-    galleryTrack.addEventListener('touchstart', () => galleryPaused = true, { passive: true });
-    galleryTrack.addEventListener('touchend', () => setTimeout(() => galleryPaused = false, 2000), { passive: true });
-
-    function autoScrollGallery() {
-      if (!galleryPaused) {
-        galleryTrack.scrollLeft += 0.65;
-        const halfWidth = galleryTrack.scrollWidth / 2;
-        if (halfWidth > 0 && galleryTrack.scrollLeft >= halfWidth) {
-          galleryTrack.scrollLeft -= halfWidth;
-        }
-      }
-      requestAnimationFrame(autoScrollGallery);
-    }
-    requestAnimationFrame(autoScrollGallery);
-
-    const lightboxModal = document.getElementById('lightboxModal');
-    const lightboxImg = document.getElementById('lightboxImg');
-
-    galleryTrack.addEventListener('click', (e) => {
-      const item = e.target.closest('.gallery-item');
-      if (!item) return;
-      e.stopPropagation();
-      lightboxImg.src = item.getAttribute('data-full-src');
-      lightboxModal.classList.add('open');
+    // Outside Tap Close
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.dd')) document.querySelector('.dd').classList.remove('open');
+      if (!e.target.closest('.nav')) $('menu').classList.remove('on');
+      if (!e.target.closest('#srWrap')) $('srDrop').classList.remove('on');
+      if (!e.target.closest('#studio')) { $('dr').classList.remove('on'); act = -1; document.querySelectorAll('#t2 .s').forEach(x => x.classList.remove('s')); }
     });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('lb2').classList.remove('on'); $('menu').classList.remove('on'); $('srDrop').classList.remove('on'); } });
 
-    document.getElementById('lightboxClose').addEventListener('click', () => lightboxModal.classList.remove('open'));
-    lightboxModal.addEventListener('click', (e) => {
-      if (e.target === lightboxModal) lightboxModal.classList.remove('open');
-    });
+    // Dates, Closed Days & WhatsApp Booking
+    const pad = n => String(n).padStart(2, '0');
+    const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+    $('bd').min = today();
+    const STATUS_URL = '';
+    let closed = [];
+    if (STATUS_URL) fetch(STATUS_URL + '?action=closed').then(r => r.json()).then(j => {
+      closed = j.dates || [];
+      if (closed.includes(today())) { $('st2').textContent = 'Closed today'; $('cb').hidden = false; $('cb').textContent = j.note || 'We are closed today. We will be back tomorrow at 9:00 AM.'; }
+    }).catch(() => {});
 
-    // 4. Student Reviews (Circular Loop + Original 4.2s Auto-Scroll)
-    const studentReviews = [
-      { name: 'Neelam', photo: 'Neelam.jpeg', text: 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.' },
-      { name: 'Nishu', photo: 'Nishu.jpeg', text: 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.' },
-      { name: 'Anushka', photo: 'Anushka.jpeg', text: 'From basic foundation matching to luxury HD bridal looks, the training environment here helped me master every detail.' },
-      { name: 'Nancy', photo: 'Nancy.jpeg', text: 'The modern salon setup, Hydra facial training, and nail art sessions prepared me to handle real clients effortlessly.' },
-      { name: 'Anjani', photo: '', text: 'Joining PD International was the best decision for my career. The monthly evaluations keep us sharp and confident.' },
-      { name: 'Damanjeet Kaur', photo: '', text: 'Personal attention from faculty and step-by-step demonstrations made learning advanced hair chemical treatments very easy.' },
-      { name: 'Simran Kaur', photo: '', text: 'I learned bridal makeup, saree draping, and professional client hygiene under one roof. Truly the best beauty academy.' },
-      { name: 'Reena Rana', photo: '', text: 'The supportive atmosphere and live model practice sessions transformed my skills from beginner to certified artist.' },
-      { name: 'Prince Saini', photo: '', text: 'Professional infrastructure, updated beauty machines, and structured modules make PD International stand out from every other institute.' },
-      { name: 'Vandana', photo: '', text: 'Every session builds real confidence. I am proud to be trained at PD International Makeup Academy.' }
-    ];
-
-    initCircularTrack('reviewTrack', studentReviews, (r) => `
-      <div class="review-slide">
-        ${r.photo
-          ? `<img src="${r.photo}" alt="${r.name}" class="testimonial-avatar" />`
-          : `<div class="empty-avatar" style="width:72px;height:72px;flex-shrink:0;background:var(--brand-maroon-soft);">
-               <i data-lucide="user" style="width:30px;height:30px;"></i>
-             </div>`
-        }
-        <div>
-          <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:10px;">“${r.text}”</p>
-          <strong style="font-size:14.5px;color:var(--brand-maroon);">— ${r.name}</strong>
-          <div class="stars">★★★★★</div>
-        </div>
-      </div>
-    `);
-    startAutoStep('reviewTrack', 4200);
-
-    // Global Outside Tap Handler
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('#studioCardBox')) {
-        closeEquipDrawer();
-      }
-      if (!e.target.closest('#navSearchWrap')) {
-        searchBox.classList.remove('open');
-      }
-      if (!e.target.closest('#navLinks') && !e.target.closest('#mobileMenuBtn')) {
-        navLinksEl.classList.remove('active');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeEquipDrawer();
-        searchBox.classList.remove('open');
-        lightboxModal.classList.remove('open');
-        navLinksEl.classList.remove('active');
-      }
-    });
-
-    window.addEventListener('load', () => {
-      if (window.lucide) window.lucide.createIcons();
-    }, { once: true });
-
-    // Live Google Sheet Leaderboard (Exact Sheet Mapping: Col B = Rank/Date, Col C = Reg No., Col D = Name)
-    const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
-
-    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
-
-    const readCell = (cells, index) => {
-      const cell = cells[index];
-      if (!cell) return '';
-      const value = cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== ''
-        ? cell.f : cell.v;
-      return value === null || value === undefined ? '' : String(value).trim();
+    $('bf').onsubmit = e => {
+      e.preventDefault();
+      const n = $('bn').value.trim(), s = $('bs').value, d = $('bd').value, t = $('bt').value, m = $('bm');
+      if (closed.includes(d)) { m.textContent = 'Sorry, we are closed on that date. Please choose another date.'; return; }
+      if (t < '09:00' || t > '20:00') { m.textContent = 'Please choose a time between 9:00 AM and 8:00 PM.'; return; }
+      m.textContent = '';
+      const ds = new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+      const h = +t.slice(0, 2), ts = ((h + 11) % 12 + 1) + ':' + t.slice(3) + (h < 12 ? ' AM' : ' PM');
+      const msg = `Hello PD International, I am ${n}. I would like to book ${s} on ${ds} at ${ts}. Please confirm availability.`;
+      window.open('https://wa.me/919068085233?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     };
 
-    function maskRegNumber(raw) {
-      const digits = String(raw || '').replace(/\D/g, '');
-      if (digits.length >= 4) {
-        return `XXXX XXXX ${digits.slice(-4)}`;
-      }
-      const trimmed = String(raw || '').trim();
-      return trimmed ? `XXXX XXXX ${trimmed.slice(-4)}` : '';
-    }
+    // Leaderboard (Google Sheet: Col B = label, Col C = Reg No, Col D = Name)
+    const SID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const rc = (c, i) => { const x = c[i]; if (!x) return ''; const v = x.f != null && String(x.f).trim() !== '' ? x.f : x.v; return v == null ? '' : String(v).trim(); };
+    const mask = r => { const d = String(r || '').replace(/\D/g, ''); const s = d.length >= 4 ? d.slice(-4) : String(r || '').trim().slice(-4); return s ? 'XXXX XXXX ' + s : ''; };
+    const isToday = s => { const d = new Date(String(s).replace(/,/g, '').trim()); return !isNaN(d) && d.toDateString() === new Date().toDateString(); };
+    const lbFail = () => { $('tn').textContent = 'Monthly Assessment'; $('td').textContent = 'Schedule'; $('lb').innerHTML = '<div class="em">Rankings could not be loaded right now. Please try again shortly.</div>'; };
 
-    const isTodayDate = (dateStr) => {
-      if (!dateStr) return false;
-      const cleaned = dateStr.replace(/,/g, '').trim();
-      const parsed = new Date(cleaned);
-      if (isNaN(parsed.getTime())) return false;
-      const now = new Date();
-      return parsed.getFullYear() === now.getFullYear() &&
-             parsed.getMonth() === now.getMonth() &&
-             parsed.getDate() === now.getDate();
-    };
-
-    const renderLeaderboard = (rankList) => {
-      const container = document.getElementById('leaderboardContainer');
-      const students = rankList
-        .filter(item => item.rank >= 1 && item.rank <= 10 && item.name)
-        .sort((a, b) => a.rank - b.rank);
-
-      if (!students.length) {
-        container.innerHTML = '<div class="empty-result-box">Upcoming monthly rankings will be announced soon.</div>';
-        return;
-      }
-
-      const topThree = [1, 2, 3].map(rank => students.find(s => s.rank === rank)).filter(Boolean);
-      const podiumClass = { 1: 'first', 2: 'second', 3: 'third' };
-      const podium = topThree.map(s => `
-        <div class="podium-card ${podiumClass[s.rank]}">
-          <span class="podium-number">${s.rank}</span>
-          <span class="podium-place">Rank ${s.rank}</span>
-          <span class="podium-name">${escapeHTML(s.name)}</span>
-          ${s.maskedReg ? `<span class="podium-reg">${escapeHTML(s.maskedReg)}</span>` : ''}
-        </div>
-      `).join('');
-
-      const remaining = students.filter(s => s.rank > 3).map(s => `
-        <div class="rank-row">
-          <div class="rank-left">
-            <span class="rank-badge">#${s.rank}</span>
-            <div class="student-info-col">
-              <span class="student-name">${escapeHTML(s.name)}</span>
-              ${s.maskedReg ? `<span class="student-reg">${escapeHTML(s.maskedReg)}</span>` : ''}
-            </div>
-          </div>
-          <span class="rank-tag">Rank ${s.rank}</span>
-        </div>
-      `).join('');
-
-      container.innerHTML = `
-        ${podium ? `<div class="leaderboard-podium">${podium}</div>` : ''}
-        ${remaining ? `<div class="leaderboard-rest">${remaining}</div>` : ''}
-      `;
-    };
-
-    window.handleSheetData = function(response) {
-      const container = document.getElementById('leaderboardContainer');
-      const testNameEl = document.querySelector('#testNamePill span');
-      const testDateEl = document.querySelector('#testDatePill span');
-
+    window.handleSheetData = function (res) {
       try {
-        if (!response || !response.table) throw new Error('Invalid sheet response');
-
-        const columns = response.table.cols || [];
-        const rows = response.table.rows || [];
-        let testName = 'Monthly Assessment';
-        let testDate = '';
-        const studentList = [];
-
-        rows.forEach(row => {
-          const cells = row.c || [];
-          const colB = readCell(cells, 1); // Rank / Date label
-          const colC = readCell(cells, 2); // Registration No. / Date value
-          const colD = readCell(cells, 3); // Student Name / Test Title
-
-          if (colB.toLowerCase() === 'date') {
-            if (colC) testDate = colC;
-            if (colD) testName = colD.replace(/\bName\b/gi, '').trim();
-            return;
-          }
-
-          if (!colD) return;
-          const lowerD = colD.toLowerCase();
-          if (lowerD === 'name' || lowerD === 'result' || lowerD.includes('academy') || lowerD.includes('monthly')) {
-            return;
-          }
-
-          studentList.push({
-            name: colD,
-            maskedReg: maskRegNumber(colC)
-          });
+        if (!res || !res.table) throw 0;
+        const cols = res.table.cols || [], rows = res.table.rows || [], list = [];
+        let name = 'Monthly Assessment', date = '';
+        rows.forEach(r => {
+          const c = r.c || [], b = rc(c, 1), cc = rc(c, 2), d = rc(c, 3);
+          if (b.toLowerCase() === 'date') { if (cc) date = cc; if (d) name = d.replace(/\bName\b/gi, '').trim(); return; }
+          if (!d) return;
+          const l = d.toLowerCase();
+          if (l === 'name' || l === 'result' || l.includes('academy') || l.includes('monthly')) return;
+          list.push({ n: d, r: mask(cc) });
         });
-
-        const headerText = columns.map(c => c && c.label ? String(c.label) : '').join(' ');
-        const dateMatch = headerText.match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
-        if (dateMatch && !testDate) testDate = dateMatch[0];
-
-        const nameHeader = columns[3] && columns[3].label ? String(columns[3].label) : '';
-        if (nameHeader) {
-          const marker = nameHeader.search(/\bName\b/i);
-          if (marker !== -1) {
-            const title = nameHeader.slice(0, marker).replace(/\bRESULT\b/gi, '').trim();
-            if (title) testName = title;
-          } else {
-            const cleanHeader = nameHeader.replace(/\bRESULT\b/gi, '').trim();
-            if (cleanHeader) testName = cleanHeader;
-          }
-        }
-
-        testNameEl.textContent = testName || 'Monthly Assessment';
-        testDateEl.textContent = testDate || 'Latest Assessment';
-
-        if (isTodayDate(testDate)) {
-          container.innerHTML = '<div class="empty-result-box">Today’s evaluation is currently in progress. Results will be published automatically tomorrow.</div>';
-          return;
-        }
-
-        const rankedStudents = studentList.slice(0, 10).map((st, idx) => ({
-          rank: idx + 1,
-          name: st.name,
-          maskedReg: st.maskedReg
-        }));
-
-        renderLeaderboard(rankedStudents);
-      } catch (error) {
-        testNameEl.textContent = 'Monthly Assessment';
-        testDateEl.textContent = 'Schedule';
-        container.innerHTML = '<div class="empty-result-box">Rankings could not be loaded right now. Please try again shortly.</div>';
-      }
+        const m = cols.map(c => c && c.label ? c.label : '').join(' ').match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
+        if (m && !date) date = m[0];
+        const h = cols[3] && cols[3].label ? String(cols[3].label) : '';
+        if (h) { const k = h.search(/\bName\b/i), t = (k !== -1 ? h.slice(0, k) : h).replace(/\bRESULT\b/gi, '').trim(); if (t) name = t; }
+        $('tn').textContent = name || 'Monthly Assessment';
+        $('td').textContent = date || 'Latest Assessment';
+        if (isToday(date)) { $('lb').innerHTML = '<div class="em">Today’s evaluation is in progress. Results will be published tomorrow.</div>'; return; }
+        const top = list.slice(0, 10);
+        if (!top.length) { $('lb').innerHTML = '<div class="em">Upcoming monthly rankings will be announced soon.</div>'; return; }
+        const pod = top.slice(0, 3).map((s, i) => `<div class="pd p${i + 1}"><b class="pn">${i + 1}</b><span>Rank ${i + 1}</span><strong>${esc(s.n)}</strong><small>${esc(s.r)}</small></div>`).join('');
+        const rest = top.slice(3).map((s, i) => `<div class="rr"><b>#${i + 4}</b><div><strong>${esc(s.n)}</strong><small>${esc(s.r)}</small></div></div>`).join('');
+        $('lb').innerHTML = `<div class="pods">${pod}</div><div class="rest">${rest}</div>`;
+      } catch (e) { lbFail(); }
     };
 
-    function loadMonthlyResults() {
-      const script = document.createElement('script');
-      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Result&headers=1&tqx=responseHandler:handleSheetData`;
-      script.async = true;
-      script.onerror = () => {
-        document.querySelector('#testNamePill span').textContent = 'Monthly Assessment';
-        document.querySelector('#testDatePill span').textContent = 'Schedule';
-        document.getElementById('leaderboardContainer').innerHTML =
-          '<div class="empty-result-box">Rankings could not be loaded right now. Please try again shortly.</div>';
-      };
-      document.body.appendChild(script);
-    }
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.onerror = lbFail;
+    sc.src = `https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?sheet=Result&headers=1&tqx=responseHandler:handleSheetData`;
+    document.body.appendChild(sc);
 
-    document.querySelectorAll('img').forEach(img => {
-      if (!img.classList.contains('hero-slide') || !img.classList.contains('active')) {
-        img.loading = 'lazy';
-      }
-      img.decoding = 'async';
-    });
-
-    document.querySelectorAll('#navLinks a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinksEl.classList.remove('active');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    loadMonthlyResults();
+    window.addEventListener('load', () => { if (window.lucide) window.lucide.createIcons(); }, { once: true });
   </script>
 </body>
 </html>
