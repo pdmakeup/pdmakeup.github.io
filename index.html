@@ -13,7 +13,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
@@ -48,9 +48,43 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body { line-height: 1.5; overflow-x: hidden; }
+    body {
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
     a { text-decoration: none; color: inherit; }
     img { display: block; max-width: 100%; }
+
+    /* Fixed 7% Center Watermark Logo (Fits Completely on Mobile & Desktop) */
+    .page-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      padding: 24px;
+    }
+
+    .page-watermark img {
+      width: min(440px, 74vw);
+      max-height: 74vh;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.07;
+    }
+
+    .top-strip,
+    .navbar,
+    main.container,
+    .footer {
+      position: relative;
+      z-index: 1;
+    }
 
     .container {
       max-width: 1220px;
@@ -60,7 +94,7 @@
 
     /* Top Info Strip */
     .top-strip {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.94);
       border-bottom: 1px solid var(--border-light);
       font-size: 12.5px;
       color: var(--text-secondary);
@@ -513,7 +547,7 @@
     }
 
     .quick-card {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.94);
       border-radius: 24px;
       padding: 15px 14px;
       display: flex;
@@ -526,6 +560,7 @@
     }
 
     .quick-card:hover {
+      background: #ffffff;
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
       border-color: rgba(122, 20, 56, 0.2);
@@ -560,7 +595,7 @@
     }
 
     .apple-card {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.95);
       border-radius: var(--radius-xl);
       padding: 30px;
       box-shadow: var(--shadow-apple);
@@ -875,7 +910,7 @@
 
     /* Live Monthly Leaderboard */
     .result-card {
-      background: linear-gradient(145deg, #ffffff 0%, #fcf8fa 100%);
+      background: linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(252,248,250,0.96) 100%);
       overflow: hidden;
     }
 
@@ -907,7 +942,7 @@
 
     .podium-card {
       min-width: 0;
-      min-height: 154px;
+      min-height: 162px;
       padding: 18px 14px;
       border: 1px solid var(--border-light);
       border-radius: 22px;
@@ -951,10 +986,19 @@
 
     .podium-name {
       font-size: 15px;
-      line-height: 1.35;
+      line-height: 1.3;
       font-weight: 700;
       color: var(--text-primary);
       overflow-wrap: anywhere;
+    }
+
+    .podium-reg {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
     }
 
     .leaderboard-rest {
@@ -973,12 +1017,14 @@
       padding: 12px 15px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.025);
       min-width: 0;
+      gap: 10px;
     }
 
     .rank-left {
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
     }
 
     .rank-badge {
@@ -996,11 +1042,27 @@
       flex-shrink: 0;
     }
 
+    .student-info-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     .student-name {
       font-size: 15px;
       font-weight: 600;
       color: var(--text-primary);
+      line-height: 1.25;
       overflow-wrap: anywhere;
+    }
+
+    .student-reg {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     .rank-tag {
@@ -1144,7 +1206,7 @@
 
     /* Bottom Join CTA Banner */
     .cta-banner {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.95);
       border-radius: var(--radius-xl);
       padding: 28px 34px;
       box-shadow: var(--shadow-apple);
@@ -1352,8 +1414,9 @@
       .edge-arrow-right { right: -8px; }
       .about-highlights { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .leaderboard-podium { gap: 8px; }
-      .podium-card { min-height: 136px; padding: 14px 7px; border-radius: 17px; }
+      .podium-card { min-height: 145px; padding: 14px 7px; border-radius: 17px; }
       .podium-name { font-size: 13px; }
+      .podium-reg { font-size: 10px; }
       .podium-number { width: 36px; height: 36px; font-size: 15px; }
       .leaderboard-rest { grid-template-columns: 1fr; }
       .result-meta { width: 100%; }
@@ -1369,12 +1432,17 @@
       .nav-search-pill { width: 105px; }
       .nav-inner > div .btn-primary span { display: none; }
       .leaderboard-podium { grid-template-columns: 1fr; }
-      .podium-card { min-height: 105px; }
+      .podium-card { min-height: 112px; }
       .about-highlights { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Fixed 7% Center Watermark Logo -->
+  <div class="page-watermark" aria-hidden="true">
+    <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="" />
+  </div>
 
   <!-- Top Info Bar -->
   <div class="top-strip">
@@ -1667,7 +1735,7 @@
       </div>
     </section>
 
-    <!-- All-Time Best Artists (True Circular Loop) -->
+    <!-- All-Time Best Artists (True Circular Loop + 20s Auto-Scroll) -->
     <section id="artists" class="section-block">
       <div class="apple-card">
         <div class="card-header">
@@ -1688,7 +1756,7 @@
       </div>
     </section>
 
-    <!-- Our Studio & Luxury Equipment (Heading + 6 Items + Circular Loop + Tap-to-Expand Drawer) -->
+    <!-- Our Studio & Luxury Equipment (Custom Sequence + 20s Auto-Scroll + Tap-to-Expand Drawer) -->
     <section id="studio" class="section-block">
       <div class="apple-card" id="studioCardBox">
         <div class="card-header">
@@ -1713,7 +1781,7 @@
       </div>
     </section>
 
-    <!-- Live Monthly Academy Leaderboard -->
+    <!-- Live Monthly Academy Leaderboard (With Masked Registration Numbers from Column C) -->
     <section id="results" class="section-block">
       <div class="apple-card result-card">
         <div class="card-header">
@@ -1931,7 +1999,7 @@
   </footer>
 
   <script>
-    // Mobile Menu Toggle & Outside Tap Close
+    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navLinksEl = document.getElementById('navLinks');
 
@@ -2028,10 +2096,9 @@
       heroSlides[currentHero].classList.add('active');
     }, 4500);
 
-    // True Endless Circular Carousel Engine (1,2,3,4 -> 2,3,4,5 -> 3,4,5,1 -> 4,5,1,2)
+    // True Endless Circular Carousel Engine
     function initCircularTrack(trackId, itemsArray, renderCardFn) {
       const track = document.getElementById(trackId);
-      // Clone items 3 times so scrolling left or right never hits a wall
       const triple = [...itemsArray, ...itemsArray, ...itemsArray];
       track.innerHTML = triple.map((item, idx) => renderCardFn(item, idx % itemsArray.length)).join('');
 
@@ -2042,14 +2109,12 @@
         return first.offsetWidth + gap;
       };
 
-      // Jump silently to the middle copy on load
       requestAnimationFrame(() => {
         track.style.scrollBehavior = 'auto';
         track.scrollLeft = getStep() * itemsArray.length;
         track.style.scrollBehavior = 'smooth';
       });
 
-      // Keep scroll seamlessly inside middle copy whenever user scrolls/swipes
       let resetTimer;
       track.addEventListener('scroll', () => {
         clearTimeout(resetTimer);
@@ -2068,7 +2133,6 @@
         }, 320);
       }, { passive: true });
 
-      // Desktop mouse drag support
       let isDown = false, startX, scrollLeft, dragged = false;
       track.addEventListener('mousedown', (e) => {
         isDown = true;
@@ -2110,7 +2174,21 @@
       track.scrollBy({ left: dir * step, behavior: 'smooth' });
     }
 
-    // 1. All-Time Best Artists (Circular Loop)
+    // Helper: Auto-scroll for circular tracks (pauses on touch/hover)
+    function startAutoStep(trackId, intervalMs) {
+      let paused = false;
+      const el = document.getElementById(trackId);
+      el.addEventListener('touchstart', () => paused = true, { passive: true });
+      el.addEventListener('touchend', () => setTimeout(() => paused = false, 2500), { passive: true });
+      el.addEventListener('mouseenter', () => paused = true);
+      el.addEventListener('mouseleave', () => paused = false);
+
+      setInterval(() => {
+        if (!paused) stepCircular(trackId, 1);
+      }, intervalMs);
+    }
+
+    // 1. All-Time Best Artists (Circular Loop + 20s Auto-Scroll)
     const bestArtists = [
       { name: 'Preeti Dhiman', role: 'Lead Makeup Artist & Educator', badge: 'Founder', photo: 'PreetiDhiman.jpeg' },
       { name: 'Neelam', role: 'Mehandi and Bridal Makeup', badge: 'Best Artist', photo: 'Neelam.jpeg' },
@@ -2131,15 +2209,16 @@
         <p class="person-role">${a.role}</p>
       </div>
     `);
+    startAutoStep('artistsTrack', 20000);
 
-    // 2. Our Studio & Luxury Equipment (6 Items + Circular Loop + Full-Width Drawer on Tap)
+    // 2. Our Studio & Luxury Equipment (Exact Requested Sequence + 20s Auto-Scroll + Expand Drawer)
     const studioItems = [
       {
-        name: 'Luxury Salon Chairs',
-        role: 'Ergonomic Hydraulic Styling Comfort',
-        badge: 'Studio Comfort',
-        photo: 'Red Salon Chair.jpg',
-        desc: 'Our ergonomic hydraulic salon chairs are designed to keep clients relaxed through extended bridal makeovers, hair styling, and beauty rituals. Featuring plush cushioning, smooth height adjustment, and full reclining support, they allow our artists to work with steady precision from every angle. At PD International Makeup Academy, every station is sanitized between sessions to maintain a clean, welcoming luxury atmosphere.'
+        name: 'Bridal Makeup Vanity',
+        role: 'HD & Airbrush Bridal Studio Setup',
+        badge: 'Bridal Studio',
+        photo: 'bridalvanity.jpeg',
+        desc: 'Our illuminated Bridal Makeup Vanity features studio-grade daylight ring lighting, sanitized international brush kits, and luxury skin-prep formulations for flawless color accuracy. True daylight illumination ensures your foundation, contour, and eye shimmer look equally natural in sunlight and wedding flash photography. Led by Preeti Dhiman and our senior artists, every bride enjoys a calm, personalized makeover experience.'
       },
       {
         name: 'Hydra Facial Machine',
@@ -2149,13 +2228,6 @@
         desc: 'Our multi-step Hydra Facial machine combines gentle vortex extraction with deep hyaluronic and antioxidant serum infusion to revitalize dull, congested skin. Unlike harsh manual extractions, it clears blackheads and minimizes pores painlessly with zero redness or downtime. The certified skin specialists at PD International Makeup Academy customize every session for an instant, camera-ready glass-skin glow.'
       },
       {
-        name: 'UV Nail Art Station',
-        role: 'Gel & Acrylic Extension Curing',
-        badge: 'Nail Studio',
-        photo: 'UVnailartstation.jpeg',
-        desc: 'Our dedicated UV Nail Art Station is equipped with high-efficiency LED/UV curing lamps, precision filing tools, and an extensive collection of bridal and trendy gel shades. Whether you choose mirror chrome effects, glitter ombré, or sculpted gel and acrylic extensions, every manicure cures to a chip-free, high-gloss finish. Our nail technicians maintain strict tool sterilization and neat cuticle care for lasting elegance.'
-      },
-      {
         name: 'Hair Spa & Steamer Unit',
         role: 'Deep Conditioning & Scalp Therapy',
         badge: 'Hair Care Tech',
@@ -2163,11 +2235,18 @@
         desc: 'Our professional Hair Spa and Ozone Steamer Unit infuses controlled micro-mist warmth that opens hair cuticles so nourishing keratin, protein, and botanical masks penetrate deeply. Ideal for repairing heat-damaged, frizzy, or dry strands, this therapy restores natural shine, softness, and scalp balance. At PD International Makeup Academy, every hair spa includes a relaxing head and neck massage.'
       },
       {
-        name: 'Bridal Makeup Vanity',
-        role: 'HD & Airbrush Bridal Studio Setup',
-        badge: 'Bridal Studio',
-        photo: 'bridalvanity.jpeg',
-        desc: 'Our illuminated Bridal Makeup Vanity features studio-grade daylight ring lighting, sanitized international brush kits, and luxury skin-prep formulations for flawless color accuracy. True daylight illumination ensures your foundation, contour, and eye shimmer look equally natural in sunlight and wedding flash photography. Led by Preeti Dhiman and our senior artists, every bride enjoys a calm, personalized makeover experience.'
+        name: 'Luxury Salon Chairs',
+        role: 'Ergonomic Hydraulic Styling Comfort',
+        badge: 'Studio Comfort',
+        photo: 'Red Salon Chair.jpg',
+        desc: 'Our ergonomic hydraulic salon chairs are designed to keep clients relaxed through extended bridal makeovers, hair styling, and beauty rituals. Featuring plush cushioning, smooth height adjustment, and full reclining support, they allow our artists to work with steady precision from every angle. At PD International Makeup Academy, every station is sanitized between sessions to maintain a clean, welcoming luxury atmosphere.'
+      },
+      {
+        name: 'UV Nail Art Station',
+        role: 'Gel & Acrylic Extension Curing',
+        badge: 'Nail Studio',
+        photo: 'UVnailartstation.jpeg',
+        desc: 'Our dedicated UV Nail Art Station is equipped with high-efficiency LED/UV curing lamps, precision filing tools, and an extensive collection of bridal and trendy gel shades. Whether you choose mirror chrome effects, glitter ombré, or sculpted gel and acrylic extensions, every manicure cures to a chip-free, high-gloss finish. Our nail technicians maintain strict tool sterilization and neat cuticle care for lasting elegance.'
       },
       {
         name: 'Skin & Facial Suite',
@@ -2191,6 +2270,7 @@
         <p class="person-role">${item.role}</p>
       </div>
     `);
+    startAutoStep('studioTrack', 20000);
 
     function closeEquipDrawer() {
       equipDrawer.classList.remove('open');
@@ -2259,7 +2339,6 @@
     galleryTrack.addEventListener('touchstart', () => galleryPaused = true, { passive: true });
     galleryTrack.addEventListener('touchend', () => setTimeout(() => galleryPaused = false, 2000), { passive: true });
 
-    // Smooth continuous auto-scroll loop for Gallery
     function autoScrollGallery() {
       if (!galleryPaused) {
         galleryTrack.scrollLeft += 0.65;
@@ -2272,7 +2351,6 @@
     }
     requestAnimationFrame(autoScrollGallery);
 
-    // Lightbox Zoom on Gallery Photo Tap
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxImg = document.getElementById('lightboxImg');
 
@@ -2289,7 +2367,7 @@
       if (e.target === lightboxModal) lightboxModal.classList.remove('open');
     });
 
-    // 4. Student Reviews (Circular Loop + Auto-Scroll)
+    // 4. Student Reviews (Circular Loop + Original 4.2s Auto-Scroll)
     const studentReviews = [
       { name: 'Neelam', photo: 'Neelam.jpeg', text: 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.' },
       { name: 'Nishu', photo: 'Nishu.jpeg', text: 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.' },
@@ -2318,19 +2396,9 @@
         </div>
       </div>
     `);
+    startAutoStep('reviewTrack', 4200);
 
-    let reviewPaused = false;
-    const revTrackEl = document.getElementById('reviewTrack');
-    revTrackEl.addEventListener('touchstart', () => reviewPaused = true, { passive: true });
-    revTrackEl.addEventListener('touchend', () => setTimeout(() => reviewPaused = false, 2500), { passive: true });
-    revTrackEl.addEventListener('mouseenter', () => reviewPaused = true);
-    revTrackEl.addEventListener('mouseleave', () => reviewPaused = false);
-
-    setInterval(() => {
-      if (!reviewPaused) stepCircular('reviewTrack', 1);
-    }, 4200);
-
-    // Global Outside Tap Handler (Closes Equipment Drawer, Search Box, Mobile Menu & Lightbox)
+    // Global Outside Tap Handler
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#studioCardBox')) {
         closeEquipDrawer();
@@ -2357,7 +2425,7 @@
       if (window.lucide) window.lucide.createIcons();
     }, { once: true });
 
-    // Live Google Sheet Leaderboard
+    // Live Google Sheet Leaderboard (Exact Sheet Mapping: Col B = Rank/Date, Col C = Reg No., Col D = Name)
     const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
 
     const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -2372,6 +2440,15 @@
       return value === null || value === undefined ? '' : String(value).trim();
     };
 
+    function maskRegNumber(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length >= 4) {
+        return `XXXX XXXX ${digits.slice(-4)}`;
+      }
+      const trimmed = String(raw || '').trim();
+      return trimmed ? `XXXX XXXX ${trimmed.slice(-4)}` : '';
+    }
+
     const isTodayDate = (dateStr) => {
       if (!dateStr) return false;
       const cleaned = dateStr.replace(/,/g, '').trim();
@@ -2383,10 +2460,9 @@
              parsed.getDate() === now.getDate();
     };
 
-    const renderLeaderboard = (rankMap) => {
+    const renderLeaderboard = (rankList) => {
       const container = document.getElementById('leaderboardContainer');
-      const students = Object.keys(rankMap)
-        .map(key => ({ rank: Number(key), name: String(rankMap[key] || '').trim() }))
+      const students = rankList
         .filter(item => item.rank >= 1 && item.rank <= 10 && item.name)
         .sort((a, b) => a.rank - b.rank);
 
@@ -2402,6 +2478,7 @@
           <span class="podium-number">${s.rank}</span>
           <span class="podium-place">Rank ${s.rank}</span>
           <span class="podium-name">${escapeHTML(s.name)}</span>
+          ${s.maskedReg ? `<span class="podium-reg">${escapeHTML(s.maskedReg)}</span>` : ''}
         </div>
       `).join('');
 
@@ -2409,7 +2486,10 @@
         <div class="rank-row">
           <div class="rank-left">
             <span class="rank-badge">#${s.rank}</span>
-            <span class="student-name">${escapeHTML(s.name)}</span>
+            <div class="student-info-col">
+              <span class="student-name">${escapeHTML(s.name)}</span>
+              ${s.maskedReg ? `<span class="student-reg">${escapeHTML(s.maskedReg)}</span>` : ''}
+            </div>
           </div>
           <span class="rank-tag">Rank ${s.rank}</span>
         </div>
@@ -2433,14 +2513,13 @@
         const rows = response.table.rows || [];
         let testName = 'Monthly Assessment';
         let testDate = '';
-        const rankMap = {};
         const studentList = [];
 
         rows.forEach(row => {
           const cells = row.c || [];
-          const colB = readCell(cells, 1);
-          const colC = readCell(cells, 2);
-          const colD = readCell(cells, 3);
+          const colB = readCell(cells, 1); // Rank / Date label
+          const colC = readCell(cells, 2); // Registration No. / Date value
+          const colD = readCell(cells, 3); // Student Name / Test Title
 
           if (colB.toLowerCase() === 'date') {
             if (colC) testDate = colC;
@@ -2454,7 +2533,10 @@
             return;
           }
 
-          studentList.push(colD);
+          studentList.push({
+            name: colD,
+            maskedReg: maskRegNumber(colC)
+          });
         });
 
         const headerText = columns.map(c => c && c.label ? String(c.label) : '').join(' ');
@@ -2481,11 +2563,13 @@
           return;
         }
 
-        studentList.slice(0, 10).forEach((name, idx) => {
-          rankMap[idx + 1] = name;
-        });
+        const rankedStudents = studentList.slice(0, 10).map((st, idx) => ({
+          rank: idx + 1,
+          name: st.name,
+          maskedReg: st.maskedReg
+        }));
 
-        renderLeaderboard(rankMap);
+        renderLeaderboard(rankedStudents);
       } catch (error) {
         testNameEl.textContent = 'Monthly Assessment';
         testDateEl.textContent = 'Schedule';
