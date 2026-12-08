@@ -196,7 +196,7 @@
 
     /* Sections & Cards */
     .sec { margin-bottom: 28px; }
-    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
     .card {
       background: var(--card); border-radius: var(--r-xl); padding: 28px;
       border: 1px solid var(--b); box-shadow: var(--sh); min-width: 0;
@@ -258,43 +258,86 @@
     .dr h3 { color: var(--m); margin-bottom: 5px; font-size: 17px; }
     .dr p { color: var(--t2); font-size: 14.5px; line-height: 1.65; }
 
-    /* Student Reviews */
+    /* Compact Gallery & Student Reviews (Matched Clean Proportions) */
+    .gal-rev-card {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .gt { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; cursor: grab; }
+    .gt::-webkit-scrollbar { display: none; }
+    .gt img {
+      flex: 0 0 calc((100% - 20px) / 3);
+      height: 195px;
+      object-fit: cover;
+      border-radius: 18px;
+      cursor: zoom-in;
+      background: #eee;
+      user-select: none;
+    }
+
     .rv {
       flex: 0 0 100%; scroll-snap-align: start; background: var(--sub-bg);
-      border: 1px solid var(--b); border-radius: 24px; padding: 24px 32px;
-      display: flex; gap: 16px; align-items: center; min-height: 175px; user-select: none;
+      border: 1px solid var(--b); border-radius: 20px; padding: 20px 28px;
+      display: flex; gap: 15px; align-items: center; min-height: 195px; user-select: none;
     }
     .rv img, .rv-av {
-      width: 66px; height: 66px; border-radius: 50%; object-fit: cover; object-position: top;
+      width: 62px; height: 62px; border-radius: 50%; object-fit: cover; object-position: top;
       flex-shrink: 0; background: var(--ms); color: var(--m);
       display: flex; align-items: center; justify-content: center;
       border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
     }
-    .rv strong { color: var(--m); display: inline-block; margin-top: 6px; }
-    .st { color: #f5a623; letter-spacing: 2px; font-size: 15px; }
+    .rv p { font-size: 14px; line-height: 1.48; }
+    .rv strong { color: var(--m); display: inline-block; margin-top: 6px; font-size: 13.5px; }
+    .st { color: #f5a623; letter-spacing: 2px; font-size: 14px; margin-top: 2px; }
 
-    /* Leaderboard */
+    /* Leaderboard (Original Premium Design with Rank Tag on Every Row) */
+    .result-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 248, 250, 0.96) 100%);
+    }
     .mt { display: flex; gap: 8px; flex-wrap: wrap; }
-    .mt span { background: var(--ms); color: var(--m); padding: 7px 14px; border-radius: var(--pill); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-    .pods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 14px; }
-    .pd { border: 1px solid var(--b); border-radius: 20px; padding: 16px 10px; text-align: center; background: #fff; display: flex; flex-direction: column; align-items: center; }
+    .mt span {
+      background: var(--ms); color: var(--m); padding: 7px 14px; border-radius: var(--pill);
+      font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 8px 0 16px; }
+    .pd {
+      border: 1px solid var(--b); border-radius: 22px; padding: 18px 12px; text-align: center;
+      background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.035);
+    }
     .p1 { background: linear-gradient(160deg, #fff9e8, #fff); border-color: rgba(215, 170, 65, 0.34); }
     .p2 { background: linear-gradient(160deg, #f5f7f9, #fff); border-color: rgba(145, 157, 170, 0.3); }
     .p3 { background: linear-gradient(160deg, #fbf1e8, #fff); border-color: rgba(184, 128, 75, 0.25); }
-    .pn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--g); margin-bottom: 6px; font-weight: 800; }
-    .p2 .pn { background: #d5dce3; }
-    .p3 .pn { background: #e6b980; }
-    .pd span { font-size: 11px; color: var(--t2); font-weight: 700; text-transform: uppercase; }
-    .pd small, .rr small { color: var(--t2); font-size: 11.5px; display: block; font-variant-numeric: tabular-nums; }
-    .rest { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .rr { display: flex; align-items: center; gap: 12px; border: 1px solid var(--b); border-radius: 18px; padding: 10px 14px; background: #fff; }
-    .rr b { width: 34px; height: 34px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
-    .em { text-align: center; padding: 32px 16px; border: 1px dashed rgba(122, 20, 56, 0.3); border-radius: 22px; color: var(--t2); }
+    .pn {
+      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      margin-bottom: 8px; font-size: 17px; font-weight: 800; color: #402b0a;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+    }
+    .p2 .pn { color: #26313b; background: linear-gradient(135deg, #e0e4e8, #bcc4cc); }
+    .p3 .pn { color: #573719; background: linear-gradient(135deg, #e6b980, #eacda3); }
+    .pd span { font-size: 11px; color: var(--t2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .pd strong { font-size: 15px; font-weight: 700; color: var(--t); }
+    .pd small, .rr small { color: var(--t2); font-size: 11.5px; display: block; font-variant-numeric: tabular-nums; margin-top: 2px; }
 
-    /* Gallery Auto-Scroll Loop */
-    .gt { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; cursor: grab; }
-    .gt::-webkit-scrollbar { display: none; }
-    .gt img { flex: 0 0 calc((100% - 24px) / 3); aspect-ratio: 3 / 3.7; object-fit: cover; border-radius: 20px; cursor: zoom-in; background: #eee; user-select: none; }
+    .rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .rr {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border: 1px solid var(--b); border-radius: 20px; padding: 12px 15px; background: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.025);
+    }
+    .rr-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .rr b {
+      width: 35px; height: 35px; border-radius: 50%; background: var(--bg);
+      display: grid; place-items: center; font-size: 13.5px; font-weight: 700; flex-shrink: 0;
+    }
+    .rr strong { font-size: 15px; font-weight: 600; color: var(--t); display: block; line-height: 1.25; }
+    .rank-tag {
+      font-size: 12px; font-weight: 600; color: var(--t2); background: var(--bg);
+      padding: 4px 12px; border-radius: var(--pill); flex-shrink: 0;
+    }
+    .em { text-align: center; padding: 32px 16px; border: 1px dashed rgba(122, 20, 56, 0.3); border-radius: 22px; color: var(--t2); }
 
     /* Booking Form */
     .fg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
@@ -309,14 +352,17 @@
 
     /* Footer */
     .foot { background: var(--md); color: rgba(255, 255, 255, 0.85); border-radius: 36px 36px 0 0; padding: 44px 0 22px; margin-top: 10px; }
-    .fgr { display: grid; grid-template-columns: 1.1fr 0.8fr 1.1fr 1.3fr; gap: 26px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 14px; }
+    .fgr { display: grid; grid-template-columns: 1.15fr 0.85fr 1.05fr 1.25fr; gap: 26px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 14px; }
     .foot h4 { color: #fff; margin-bottom: 12px; }
     .foot li { list-style: none; margin-bottom: 9px; }
     .foot a:hover { text-decoration: underline; }
     .foot iframe { width: 100%; height: 165px; border: 0; border-radius: 18px; }
-    .so { display: flex; gap: 8px; margin-top: 12px; }
-    .so a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
-    .so a:hover { background: var(--g); color: var(--md); }
+    .so { display: flex; gap: 9px; margin-top: 14px; flex-wrap: wrap; }
+    .so a {
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.13);
+      display: inline-flex; align-items: center; justify-content: center; color: #fff; transition: all 0.2s;
+    }
+    .so a:hover { background: var(--g); color: var(--md); transform: translateY(-2px); text-decoration: none; }
     .fb { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 18px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
 
     .fw { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4); }
@@ -330,7 +376,7 @@
       .q { grid-template-columns: repeat(2, 1fr); }
       .mini-grid { grid-template-columns: repeat(3, 1fr); }
       .pc { flex-basis: calc((100% - 14px) / 2); }
-      .gt img { flex-basis: calc((100% - 12px) / 2); }
+      .gt img { flex-basis: calc((100% - 10px) / 2); height: 175px; }
       #mb { display: flex; }
       .nr .btn span { display: none; }
       .sr-pill { width: 120px; }
@@ -346,7 +392,7 @@
       .hero { min-height: 410px; border-radius: 26px; }
       .hero:after { background: linear-gradient(180deg, rgba(10, 10, 12, 0.88), rgba(10, 10, 12, 0.66) 65%, rgba(10, 10, 12, 0.35)); }
       .card { padding: 22px 16px; border-radius: 24px; }
-      .rv { flex-direction: column; text-align: center; padding: 22px 26px; }
+      .rv { flex-direction: column; text-align: center; padding: 20px 24px; min-height: 175px; }
       .rest { grid-template-columns: 1fr; }
       .brand { font-size: 11px; }
     }
@@ -365,18 +411,32 @@
     <div class="w">
       <div class="bar-left">
         <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener">
-          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--m);"></i>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           New Market, Biharigarh, Chhutmalpur, Saharanpur, UP 247662
         </a>
         <span>
-          <i data-lucide="clock" style="width:14px;height:14px;color:var(--m);"></i>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <b id="st2" style="font-weight:600">Open daily, 9:00 AM to 8:00 PM</b>
         </span>
       </div>
+
+      <!-- Crisp Inline SVG Social Icons -->
       <div class="top-socials">
-        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="Instagram"><i data-lucide="instagram" style="width:14px;height:14px;"></i></a>
-        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="YouTube"><i data-lucide="youtube" style="width:14px;height:14px;"></i></a>
-        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="sc" aria-label="Facebook"><i data-lucide="facebook" style="width:14px;height:14px;"></i></a>
+        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="sc" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="sc" aria-label="X">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener" class="sc" aria-label="Google Maps">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        </a>
       </div>
     </div>
   </div>
@@ -393,7 +453,7 @@
       <ul class="menu" id="menu">
         <li><a href="services.html">Services</a></li>
         <li><a href="courses.html">Academy</a></li>
-        <li><a href="#artists">Best Artists</a></li>
+        <li><a href="branches.html">Our Branches</a></li>
         <li><a href="#gallery">Gallery</a></li>
 
         <li class="dd">
@@ -552,8 +612,8 @@
       <div class="dr" id="dr"></div>
     </section>
 
-    <!-- Monthly Academy Leaderboard -->
-    <section id="results" class="sec card">
+    <!-- Monthly Academy Leaderboard (Original Look with Rank Badges) -->
+    <section id="results" class="sec card result-card">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
         <div>
           <h2>Monthly Academy Leaderboard</h2>
@@ -567,16 +627,16 @@
       <div id="lb"><div class="em">Loading latest monthly rankings...</div></div>
     </section>
 
-    <!-- Our Gallery (Auto-Scroll + Instagram Link) & Student Reviews -->
+    <!-- Compact Gallery & Student Reviews -->
     <section id="gallery" class="sec g2">
-      <div class="card">
-        <div class="chd">
+      <div class="card gal-rev-card">
+        <div class="chd" style="margin-bottom:14px;">
           <div>
             <h2>Our Gallery</h2>
             <p class="sub">Moments from our studio. Tap a photo to zoom.</p>
           </div>
           <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="pill-lk">
-            <i data-lucide="instagram" style="width:15px;height:15px;"></i>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
             <span>Instagram</span>
             <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
           </a>
@@ -584,10 +644,10 @@
         <div class="gt" id="gt"></div>
       </div>
 
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
-        <div>
+      <div class="card gal-rev-card">
+        <div style="margin-bottom:14px;">
           <h2>What Our Students Say</h2>
-          <p class="sub" style="margin-bottom:18px;">Experiences from our academy learners</p>
+          <p class="sub">Experiences from our academy learners</p>
         </div>
         <div class="cw">
           <button class="ar l" aria-label="Previous"><i data-lucide="chevron-left" style="width:19px;height:19px;"></i></button>
@@ -666,12 +726,23 @@
         <div>
           <h4>PD International Makeup Academy</h4>
           <p style="color:var(--g);font-style:italic">Beauty is Confidence...</p>
+          <!-- Crisp Inline SVG Social & Google Maps Logos -->
           <div class="so">
-            <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
-            <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
-            <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
-            <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" aria-label="X">X</a>
-            <a href="https://g.page/r/CcJt7VuqRjeyEAE/review" target="_blank" rel="noopener" aria-label="Google review">G</a>
+            <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" aria-label="X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener" aria-label="Google Maps">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            </a>
           </div>
         </div>
         <div>
@@ -680,6 +751,7 @@
             <li><a href="about.html">About Us</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="courses.html">Courses</a></li>
+            <li><a href="branches.html">Our Branches</a></li>
             <li><a href="checkfees.html">Check Fees</a></li>
             <li><a href="verification.html">Student Verification</a></li>
           </ul>
@@ -767,7 +839,7 @@
       hs[hi].classList.add('on');
     }, 4500);
 
-    // True Endless Circular Carousel (1,2,3,4 -> 2,3,4,5 -> 3,4,5,1)
+    // True Endless Circular Carousel
     function car(id, items, fn, ms) {
       const t = $(id);
       const triple = [...items, ...items, ...items];
@@ -869,7 +941,7 @@
     gt.onclick = e => { if (e.target.tagName === 'IMG') { $('lbi').src = e.target.getAttribute('src'); $('lb2').classList.add('on'); } };
     $('lb2').onclick = () => $('lb2').classList.remove('on');
 
-    // 4. Student Reviews (4.2s + Fixed Blank Avatar Silhouette)
+    // 4. Student Reviews (4.2s)
     const rev = [
       ['Neelam', 'Neelam.jpeg', 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.'],
       ['Nishu', 'Nishu.jpeg', 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.'],
@@ -882,7 +954,7 @@
       ['Prince Saini', '', 'Professional infrastructure, updated beauty machines, and structured modules make PD International stand out from every other institute.'],
       ['Vandana', '', 'Every session builds real confidence. I am proud to be trained at PD International Makeup Academy.']
     ];
-    car('t3', rev, r => `<div class="rv">${r[1] ? `<img src="${r[1]}" alt="${r[0]}" loading="lazy">` : `<div class="rv-av"><i data-lucide="user" style="width:28px;height:28px;"></i></div>`}<div><p>“${r[2]}”</p><strong>— ${r[0]}</strong><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>`, 4200);
+    car('t3', rev, r => `<div class="rv">${r[1] ? `<img src="${r[1]}" alt="${r[0]}" loading="lazy">` : `<div class="rv-av"><i data-lucide="user" style="width:26px;height:26px;"></i></div>`}<div><p>“${r[2]}”</p><strong>— ${r[0]}</strong><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>`, 4200);
 
     // Outside Tap Close
     document.addEventListener('click', e => {
@@ -947,7 +1019,18 @@
         const top = list.slice(0, 10);
         if (!top.length) { $('lb').innerHTML = '<div class="em">Upcoming monthly rankings will be announced soon.</div>'; return; }
         const pod = top.slice(0, 3).map((s, i) => `<div class="pd p${i + 1}"><b class="pn">${i + 1}</b><span>Rank ${i + 1}</span><strong>${esc(s.n)}</strong><small>${esc(s.r)}</small></div>`).join('');
-        const rest = top.slice(3).map((s, i) => `<div class="rr"><b>#${i + 4}</b><div><strong>${esc(s.n)}</strong><small>${esc(s.r)}</small></div></div>`).join('');
+        const rest = top.slice(3).map((s, i) => `
+          <div class="rr">
+            <div class="rr-left">
+              <b>#${i + 4}</b>
+              <div>
+                <strong>${esc(s.n)}</strong>
+                <small>${esc(s.r)}</small>
+              </div>
+            </div>
+            <span class="rank-tag">Rank ${i + 4}</span>
+          </div>
+        `).join('');
         $('lb').innerHTML = `<div class="pods">${pod}</div><div class="rest">${rest}</div>`;
       } catch (e) { lbFail(); }
     };
