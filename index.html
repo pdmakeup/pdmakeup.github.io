@@ -131,7 +131,7 @@
       align-items: center;
       justify-content: space-between;
       height: 76px;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -157,7 +157,7 @@
     .brand-sub {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 14px;
       letter-spacing: -0.01em;
       color: var(--brand-maroon);
       line-height: 1.2;
@@ -167,12 +167,12 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
       list-style: none;
     }
 
     .nav-link {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--text-primary);
       transition: color 0.2s;
@@ -181,6 +181,7 @@
       gap: 4px;
       cursor: pointer;
       padding: 10px 0;
+      white-space: nowrap;
     }
 
     .nav-link:hover { color: var(--brand-maroon); }
@@ -226,16 +227,134 @@
       color: var(--brand-maroon);
     }
 
+    /* Live Navbar Search Box & Dropdown Results */
+    .nav-search-wrap {
+      position: relative;
+    }
+
+    .nav-search-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-page);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      width: 175px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-search-pill:focus-within {
+      width: 225px;
+      background: #ffffff;
+      border-color: var(--brand-maroon);
+      box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1);
+    }
+
+    .nav-search-input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-primary);
+      width: 100%;
+    }
+
+    .search-results-box {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(360px, calc(100vw - 28px));
+      max-height: 410px;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(122, 20, 56, 0.14);
+      display: none;
+      z-index: 1500;
+    }
+
+    .search-results-box.open { display: block; }
+
+    .sr-group-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1d1d1f;
+      background: var(--bg-page);
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin: 6px 0 6px;
+    }
+
+    .sr-group-title:first-child { margin-top: 0; }
+
+    .sr-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .sr-item:hover {
+      background: var(--brand-maroon-soft);
+      color: var(--brand-maroon);
+    }
+
+    .sr-not-found {
+      text-align: center;
+      padding: 14px 10px;
+    }
+
+    .sr-not-found p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .sr-contact-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .sr-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--brand-maroon);
+      color: #ffffff;
+    }
+
+    .sr-contact-btn.wa {
+      background: #157347;
+    }
+
     .btn-primary {
       background: var(--brand-maroon);
       color: #ffffff;
-      padding: 11px 22px;
+      padding: 10px 19px;
       border-radius: var(--radius-pill);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.25s ease;
       border: none;
       cursor: pointer;
@@ -276,8 +395,8 @@
       display: none;
       background: var(--bg-page);
       border: none;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       align-items: center;
       justify-content: center;
@@ -475,7 +594,7 @@
     .pill-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 9px 18px;
       border-radius: var(--radius-pill);
       background: var(--bg-page);
@@ -582,7 +701,7 @@
       color: var(--text-secondary);
     }
 
-    /* Native Finger-Drag & Smooth Scroll-Snap Track */
+    /* True Circular Carousel Track */
     .carousel-wrapper {
       position: relative;
       width: 100%;
@@ -640,7 +759,7 @@
       padding: 15px;
       border: 1px solid var(--border-light);
       text-align: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       user-select: none;
       min-width: 0;
     }
@@ -649,6 +768,14 @@
       background: #ffffff;
       transform: translateY(-4px);
       box-shadow: var(--shadow-hover);
+    }
+
+    .person-card.clickable-equip { cursor: pointer; }
+
+    .person-card.selected-equip {
+      background: #ffffff;
+      border: 1.5px solid var(--brand-maroon);
+      box-shadow: 0 12px 28px rgba(122, 20, 56, 0.14);
     }
 
     .person-photo {
@@ -704,6 +831,46 @@
       font-size: 13px;
       color: var(--text-secondary);
       margin-top: 2px;
+    }
+
+    /* Full-Width Equipment Detail Drawer Below the 4 Cards */
+    .equip-detail-drawer {
+      display: none;
+      margin-top: 18px;
+      padding: 22px 26px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ffffff 0%, #fcf7f9 100%);
+      border: 1.5px solid rgba(122, 20, 56, 0.22);
+      box-shadow: 0 14px 34px rgba(122, 20, 56, 0.08);
+      animation: drawerSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .equip-detail-drawer.open { display: block; }
+
+    @keyframes drawerSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .equip-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .equip-drawer-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-maroon);
+    }
+
+    .equip-drawer-text {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text-secondary);
     }
 
     /* Live Monthly Leaderboard */
@@ -857,18 +1024,28 @@
       font-weight: 500;
     }
 
-    /* Gallery & Student Reviews */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    /* Gallery Auto-Loop Track (No Arrows + Tap to Zoom) */
+    .gallery-track {
+      display: flex;
       gap: 12px;
+      overflow-x: auto;
+      scroll-behavior: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
     }
 
+    .gallery-track:active { cursor: grabbing; }
+    .gallery-track::-webkit-scrollbar { display: none; }
+
     .gallery-item {
+      flex: 0 0 calc((100% - 24px) / 3);
       border-radius: 22px;
       overflow: hidden;
-      aspect-ratio: 3 / 3.6;
+      aspect-ratio: 3 / 3.7;
       background: #eee;
+      cursor: zoom-in;
+      user-select: none;
     }
 
     .gallery-item img {
@@ -876,10 +1053,62 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.35s ease;
+      pointer-events: none;
     }
 
     .gallery-item:hover img { transform: scale(1.05); }
 
+    /* Fullscreen Photo Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(10, 10, 12, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-modal.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(860px, 94vw);
+      max-height: 88vh;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+      background: #141416;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 84vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1d1d1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Student Reviews */
     .review-slide {
       flex: 0 0 100%;
       scroll-snap-align: start;
@@ -953,6 +1182,26 @@
       align-items: center;
       justify-content: center;
     }
+
+    /* Floating Bottom-Right WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1200;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .floating-wa:hover { transform: scale(1.08); }
 
     /* Footer */
     .footer {
@@ -1034,6 +1283,12 @@
     }
 
     /* Mobile & Tablet Responsive Rules */
+    @media (max-width: 1120px) {
+      .nav-search-pill { width: 140px; }
+      .nav-search-pill:focus-within { width: 175px; }
+      .nav-links { gap: 14px; }
+    }
+
     @media (max-width: 1024px) {
       .two-col-grid,
       .about-full-grid { grid-template-columns: 1fr; }
@@ -1042,7 +1297,7 @@
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       .container { padding: 0 14px; }
       .top-strip { font-size: 11px; }
       .top-info-left { gap: 7px 13px; }
@@ -1051,8 +1306,10 @@
       .brand img { height: 40px; }
       .apple-card { padding: 22px 16px; border-radius: 24px; }
       .card-title { font-size: 20px; }
-      .brand-title, .brand-sub { font-size: 12.5px; }
-      .btn-primary { padding: 9px 15px; font-size: 13px; }
+      .brand-title, .brand-sub { font-size: 12px; }
+      .nav-search-pill { width: 125px; padding: 6px 10px; }
+      .nav-search-pill:focus-within { width: 155px; }
+      .btn-primary { padding: 8px 13px; font-size: 12.5px; }
       .nav-links {
         display: none;
         position: absolute;
@@ -1101,22 +1358,19 @@
       .leaderboard-rest { grid-template-columns: 1fr; }
       .result-meta { width: 100%; }
       .meta-pill { max-width: 100%; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item { flex: 0 0 calc((100% - 10px) / 2); }
       .review-slide { flex-direction: column; text-align: center; padding: 24px 26px; }
       .footer { border-radius: 28px 28px 0 0; }
       .footer-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 380px) {
-      .brand-title, .brand-sub { font-size: 11px; }
-      .nav-inner > div .btn-primary { padding: 8px 10px; font-size: 11px; }
+    @media (max-width: 420px) {
+      .brand-title, .brand-sub { font-size: 10.5px; }
+      .nav-search-pill { width: 105px; }
+      .nav-inner > div .btn-primary span { display: none; }
       .leaderboard-podium { grid-template-columns: 1fr; }
       .podium-card { min-height: 105px; }
       .about-highlights { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -1126,7 +1380,7 @@
   <div class="top-strip">
     <div class="container top-strip-inner">
       <div class="top-info-left">
-        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="top-info-item">
+        <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener" class="top-info-item">
           <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
           <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)</span>
         </a>
@@ -1156,7 +1410,7 @@
   <!-- Sticky Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">
+      <a href="#home" class="brand">
         <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
         <div class="brand-text">
           <span class="brand-title">PD INTERNATIONAL</span>
@@ -1166,7 +1420,7 @@
 
       <ul class="nav-links" id="navLinks">
         <li class="dropdown">
-          <a href="index.html" class="nav-link">Home</a>
+          <a href="#home" class="nav-link">Home</a>
           <div class="dropdown-menu" style="min-width:170px;">
             <a href="admin.html" class="dropdown-item">
               <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
@@ -1175,11 +1429,11 @@
           </div>
         </li>
 
-        <li><a href="about.html" class="nav-link">About Us</a></li>
-        <li><a href="services.html" class="nav-link">Services</a></li>
-        <li><a href="courses.html" class="nav-link">Courses</a></li>
-        <li><a href="index.html#artists" class="nav-link">Best Artists</a></li>
-        <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#about" class="nav-link">About Us</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#courses" class="nav-link">Courses</a></li>
+        <li><a href="#artists" class="nav-link">Best Artists</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
 
         <li class="dropdown">
           <span class="nav-link">
@@ -1202,7 +1456,7 @@
               <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
               <span>Monthly Test</span>
             </a>
-            <a href="index.html#results" class="dropdown-item">
+            <a href="#results" class="dropdown-item">
               <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
               <span>Monthly Star Performers</span>
             </a>
@@ -1213,14 +1467,24 @@
           </div>
         </li>
 
-        <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
+        <li><a href="#contact" class="nav-link">Contact Us</a></li>
       </ul>
 
       <div style="display:flex;align-items:center;gap:8px;">
+        <!-- Live Service & Academy Search Box -->
+        <div class="nav-search-wrap" id="navSearchWrap">
+          <div class="nav-search-pill">
+            <i data-lucide="search" style="width:14px;height:14px;color:var(--text-secondary);flex-shrink:0;"></i>
+            <input type="text" id="globalSearchInput" class="nav-search-input" placeholder="Search service / course..." autocomplete="off" />
+          </div>
+          <div class="search-results-box" id="searchResultsBox"></div>
+        </div>
+
         <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
           <span>Register Now</span>
           <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
         </a>
+
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-controls="navLinks" aria-expanded="false">
           <i data-lucide="menu" style="width:20px;height:20px;"></i>
         </button>
@@ -1403,7 +1667,7 @@
       </div>
     </section>
 
-    <!-- All-Time Best Artists -->
+    <!-- All-Time Best Artists (True Circular Loop) -->
     <section id="artists" class="section-block">
       <div class="apple-card">
         <div class="card-header">
@@ -1413,29 +1677,39 @@
           </div>
         </div>
         <div class="carousel-wrapper">
-          <button class="edge-arrow-btn edge-arrow-left" onclick="scrollTrack('artistsTrack', -1)" aria-label="Previous Artist">
+          <button class="edge-arrow-btn edge-arrow-left" onclick="stepCircular('artistsTrack', -1)" aria-label="Previous Artist">
             <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
           </button>
           <div class="snap-track" id="artistsTrack"></div>
-          <button class="edge-arrow-btn edge-arrow-right" onclick="scrollTrack('artistsTrack', 1)" aria-label="Next Artist">
+          <button class="edge-arrow-btn edge-arrow-right" onclick="stepCircular('artistsTrack', 1)" aria-label="Next Artist">
             <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Studio & Equipment Showcase -->
-    <section class="section-block">
-      <div class="apple-card">
+    <!-- Our Studio & Luxury Equipment (Heading + 6 Items + Circular Loop + Tap-to-Expand Drawer) -->
+    <section id="studio" class="section-block">
+      <div class="apple-card" id="studioCardBox">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Our Studio & Luxury Equipment</h2>
+            <p class="card-subtitle">Modern beauty technology, comfortable styling stations, and hygienic care suites</p>
+          </div>
+        </div>
+
         <div class="carousel-wrapper">
-          <button class="edge-arrow-btn edge-arrow-left" onclick="scrollTrack('studioTrack', -1)" aria-label="Previous Item">
+          <button class="edge-arrow-btn edge-arrow-left" onclick="stepCircular('studioTrack', -1)" aria-label="Previous Equipment">
             <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
           </button>
           <div class="snap-track" id="studioTrack"></div>
-          <button class="edge-arrow-btn edge-arrow-right" onclick="scrollTrack('studioTrack', 1)" aria-label="Next Item">
+          <button class="edge-arrow-btn edge-arrow-right" onclick="stepCircular('studioTrack', 1)" aria-label="Next Equipment">
             <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
           </button>
         </div>
+
+        <!-- Full-Width Drawer Below the 4 Cards (Opens on Tap, Closes on Outside Tap) -->
+        <div class="equip-detail-drawer" id="equipDrawer"></div>
       </div>
     </section>
 
@@ -1474,15 +1748,13 @@
             <p class="card-subtitle">Moments from our studio and classrooms</p>
           </div>
           <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="pill-badge">
-            Instagram <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            <span>Instagram</span>
+            <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
           </a>
         </div>
-        <div class="gallery-grid">
-          <div class="gallery-item"><img src="hgerb1hgerb1hger.jpg" alt="Bridal Artistry" /></div>
-          <div class="gallery-item"><img src="Hero4.jpeg" alt="Luxury Bridal Look" /></div>
-          <div class="gallery-item"><img src="Hero2.jpeg" alt="Makeup Artistry" /></div>
-          <div class="gallery-item"><img src="se180zse180zse18.jpg" alt="Academy Showcase" /></div>
-        </div>
+        <!-- Auto-Scroll Circular Gallery (No Arrows + Tap to Zoom) -->
+        <div class="gallery-track" id="galleryTrack"></div>
       </div>
 
       <div class="apple-card" style="display:flex;flex-direction:column;justify-content:space-between;">
@@ -1494,11 +1766,11 @@
         </div>
 
         <div class="carousel-wrapper">
-          <button class="edge-arrow-btn edge-arrow-left" onclick="scrollTrack('reviewTrack', -1)" aria-label="Previous Review">
+          <button class="edge-arrow-btn edge-arrow-left" onclick="stepCircular('reviewTrack', -1)" aria-label="Previous Review">
             <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
           </button>
           <div class="snap-track" id="reviewTrack"></div>
-          <button class="edge-arrow-btn edge-arrow-right" onclick="scrollTrack('reviewTrack', 1)" aria-label="Next Review">
+          <button class="edge-arrow-btn edge-arrow-right" onclick="stepCircular('reviewTrack', 1)" aria-label="Next Review">
             <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
           </button>
         </div>
@@ -1560,6 +1832,21 @@
 
   </main>
 
+  <!-- Photo Zoom Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close Preview">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Gallery Preview" />
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right WhatsApp Button -->
+  <a href="https://wa.me/919068085233?text=Hello%20PD%20International%20Makeup%20Academy%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" class="floating-wa" aria-label="WhatsApp Enquiry">
+    <i data-lucide="message-circle" style="width:25px;height:25px;"></i>
+  </a>
+
   <!-- Footer -->
   <footer id="contact" class="footer">
     <div class="container">
@@ -1579,11 +1866,11 @@
         <div>
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="#home">Home</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="courses.html">Courses</a></li>
-            <li><a href="index.html#gallery">Gallery</a></li>
+            <li><a href="#gallery">Gallery</a></li>
           </ul>
         </div>
 
@@ -1594,7 +1881,7 @@
             <li><a href="attendance.html">Attendance</a></li>
             <li><a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;">Check Fees</a></li>
             <li><a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener">Monthly Test</a></li>
-            <li><a href="index.html#results">Monthly Star Performers</a></li>
+            <li><a href="#results">Monthly Star Performers</a></li>
             <li><a href="verification.html">Student Verification</a></li>
           </ul>
         </div>
@@ -1603,7 +1890,7 @@
           <h4>Contact Us</h4>
           <div class="footer-contact-item">
             <i data-lucide="map-pin" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;color:var(--brand-gold);"></i>
-            <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener">
+            <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener">
               New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)
             </a>
           </div>
@@ -1644,12 +1931,95 @@
   </footer>
 
   <script>
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      const nav = document.getElementById('navLinks');
-      const isOpen = nav.classList.toggle('active');
-      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(isOpen));
+    // Mobile Menu Toggle & Outside Tap Close
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinksEl = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLinksEl.classList.toggle('active');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
+    // Live Search Database (Parlour Services + Academy Courses)
+    const searchCatalog = {
+      services: [
+        'Basic Bridal Makeup', 'HD Bridal Makeup', 'Air Brush Bridal Makeup', 'Signature Bridal Makeup', 'Royal Signature Makeup',
+        'Basic Engagement Makeup', 'HD Engagement Makeup', 'Air Brush Reception Makeup', 'Signature Reception Makeup', 'Royal Signature Reception',
+        'Basic Party Makeup', 'HD Party Makeup', 'Air Brush Party Makeup',
+        'Temporary Straight', 'Hair Ironing', 'Temporary Curls', 'Temporary Crimping',
+        'Straight Cut', 'U Cut', 'V Cut', 'Front Cut', 'Layer Cut', 'Step Cut', 'Layer With Step', 'Baby Cut',
+        'Hair Treatment — Rebonding & Keratin', 'Deep Conditioning Hair Treatment', 'Hydra Damage Repair & Moisture',
+        'Hair Botox Treatment', 'Protein Hair Treatment', 'Scalp Treatment (Dandruff & Oiliness)', 'Laser Hair Treatment', 'Hair Spa',
+        'Laser & Light Skin Therapy', 'Chemical Peels for Skin Brightening', 'Oxygen Facial', 'Hydra Facial', 'Korean Hydra Facial', 'O3+ Facial',
+        'Herbal Cleanup', 'Natural Fruit Facial', 'Papaya Facial', 'Gold Facial', 'Diamond Facial', 'Pearl Facial', 'Lotus Facial', 'Herbal Bleach', 'D-Tan Treatment',
+        'Chrome Effect Nail Art', 'Glitter Effect Nail Art', 'Nail Filing & Shaping', 'Gel Polish', 'Gel Nail Extension', 'Acrylic Nail Extension',
+        'Complete Pre-Bridal Package', 'Full Body Polishing', 'Basic Mehndi', 'Arabic Mehndi', 'Bridal Mehndi',
+        'Manicure & Pedicure', 'Eyebrow, Upper Lips & Forehead Threading',
+        'Rica Wax', 'Chocolate Wax', 'Honey & Fruit Wax', 'Hard & Soft Wax', 'Hot & Cold Wax', 'Bean & Laser Wax', 'Full Body Waxing'
+      ],
+      courses: [
+        'Bridal Makeup Mastery Course', 'HD & Airbrush Makeup Training', 'Party & Engagement Makeup Course',
+        'Hair Treatment & Chemical Science (Rebonding, Keratin, Botox)', 'Professional Hair Cutting Course (V Cut, Layer, Step)',
+        'Skin Care & Hydra Facial Aesthetics Course', 'Nail Art & Gel/Acrylic Extension Course',
+        'Mehndi Artistry Course', 'Saree & Dupatta Draping Training'
+      ]
+    };
+
+    const searchInput = document.getElementById('globalSearchInput');
+    const searchBox = document.getElementById('searchResultsBox');
+
+    searchInput.addEventListener('input', function() {
+      const q = this.value.trim().toLowerCase();
+      if (!q) {
+        searchBox.classList.remove('open');
+        searchBox.innerHTML = '';
+        return;
+      }
+
+      const matchedServices = searchCatalog.services.filter(item => item.toLowerCase().includes(q));
+      const matchedCourses = searchCatalog.courses.filter(item => item.toLowerCase().includes(q));
+
+      if (!matchedServices.length && !matchedCourses.length) {
+        searchBox.innerHTML = `
+          <div class="sr-not-found">
+            <p>This service/course is not listed online. Contact <strong>Preeti Ma’am</strong> directly for availability:</p>
+            <div class="sr-contact-actions">
+              <a href="tel:+919068085233" class="sr-contact-btn">Call +91 90680 85233</a>
+              <a href="https://wa.me/919068085233?text=${encodeURIComponent('Hello Preeti Ma’am, I wanted to ask about: ' + this.value.trim())}" target="_blank" rel="noopener" class="sr-contact-btn wa">WhatsApp</a>
+            </div>
+          </div>
+        `;
+        searchBox.classList.add('open');
+        return;
+      }
+
+      let html = '';
+      if (matchedServices.length) {
+        html += `<div class="sr-group-title">Parlour Services</div>`;
+        html += matchedServices.slice(0, 6).map(s => `
+          <a href="services.html" class="sr-item">
+            <span>${s}</span>
+            <span style="font-size:11px;color:var(--brand-maroon);font-weight:700;">Service →</span>
+          </a>
+        `).join('');
+      }
+
+      if (matchedCourses.length) {
+        html += `<div class="sr-group-title">Academy Courses</div>`;
+        html += matchedCourses.slice(0, 5).map(c => `
+          <a href="courses.html" class="sr-item">
+            <span>${c}</span>
+            <span style="font-size:11px;color:var(--brand-maroon);font-weight:700;">Academy →</span>
+          </a>
+        `).join('');
+      }
+
+      searchBox.innerHTML = html;
+      searchBox.classList.add('open');
+    });
+
+    // Hero 5-Photo Auto Slideshow
     let currentHero = 0;
     const heroSlides = document.querySelectorAll('.hero-slide');
     setInterval(() => {
@@ -1658,55 +2028,89 @@
       heroSlides[currentHero].classList.add('active');
     }, 4500);
 
-    function scrollTrack(trackId, dir) {
+    // True Endless Circular Carousel Engine (1,2,3,4 -> 2,3,4,5 -> 3,4,5,1 -> 4,5,1,2)
+    function initCircularTrack(trackId, itemsArray, renderCardFn) {
       const track = document.getElementById(trackId);
-      const firstItem = track.firstElementChild;
-      if (!firstItem) return;
-      const gap = parseFloat(getComputedStyle(track).gap) || 16;
-      const step = firstItem.offsetWidth + gap;
-      const maxScroll = track.scrollWidth - track.clientWidth;
+      // Clone items 3 times so scrolling left or right never hits a wall
+      const triple = [...itemsArray, ...itemsArray, ...itemsArray];
+      track.innerHTML = triple.map((item, idx) => renderCardFn(item, idx % itemsArray.length)).join('');
 
-      if (dir > 0) {
-        if (track.scrollLeft >= maxScroll - 8) {
-          track.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          track.scrollBy({ left: step, behavior: 'smooth' });
-        }
-      } else {
-        if (track.scrollLeft <= 8) {
-          track.scrollTo({ left: maxScroll, behavior: 'smooth' });
-        } else {
-          track.scrollBy({ left: -step, behavior: 'smooth' });
-        }
-      }
-    }
+      const getStep = () => {
+        const first = track.firstElementChild;
+        if (!first) return 260;
+        const gap = parseFloat(getComputedStyle(track).gap) || 16;
+        return first.offsetWidth + gap;
+      };
 
-    function enableMouseDrag(trackId) {
-      const slider = document.getElementById(trackId);
-      let isDown = false, startX, scrollLeft;
-      slider.addEventListener('mousedown', (e) => {
+      // Jump silently to the middle copy on load
+      requestAnimationFrame(() => {
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = getStep() * itemsArray.length;
+        track.style.scrollBehavior = 'smooth';
+      });
+
+      // Keep scroll seamlessly inside middle copy whenever user scrolls/swipes
+      let resetTimer;
+      track.addEventListener('scroll', () => {
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          const step = getStep();
+          const setWidth = step * itemsArray.length;
+          if (track.scrollLeft < setWidth * 0.4) {
+            track.style.scrollBehavior = 'auto';
+            track.scrollLeft += setWidth;
+            track.style.scrollBehavior = 'smooth';
+          } else if (track.scrollLeft >= setWidth * 1.6) {
+            track.style.scrollBehavior = 'auto';
+            track.scrollLeft -= setWidth;
+            track.style.scrollBehavior = 'smooth';
+          }
+        }, 320);
+      }, { passive: true });
+
+      // Desktop mouse drag support
+      let isDown = false, startX, scrollLeft, dragged = false;
+      track.addEventListener('mousedown', (e) => {
         isDown = true;
-        slider.style.scrollSnapType = 'none';
-        slider.style.scrollBehavior = 'auto';
-        startX = e.pageX - slider.offsetLeft;
-        scrollLeft = slider.scrollLeft;
+        dragged = false;
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto';
+        startX = e.pageX - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
       });
       const stopDrag = () => {
         if (!isDown) return;
         isDown = false;
-        slider.style.scrollSnapType = 'x mandatory';
-        slider.style.scrollBehavior = 'smooth';
+        track.style.scrollSnapType = 'x mandatory';
+        track.style.scrollBehavior = 'smooth';
       };
-      slider.addEventListener('mouseleave', stopDrag);
-      slider.addEventListener('mouseup', stopDrag);
-      slider.addEventListener('mousemove', (e) => {
+      track.addEventListener('mouseleave', stopDrag);
+      track.addEventListener('mouseup', stopDrag);
+      track.addEventListener('mousemove', (e) => {
         if (!isDown) return;
         e.preventDefault();
-        const x = e.pageX - slider.offsetLeft;
-        slider.scrollLeft = scrollLeft - (x - startX) * 1.4;
+        const x = e.pageX - track.offsetLeft;
+        if (Math.abs(x - startX) > 6) dragged = true;
+        track.scrollLeft = scrollLeft - (x - startX) * 1.4;
       });
+      track.addEventListener('click', (e) => {
+        if (dragged) {
+          e.stopPropagation();
+          dragged = false;
+        }
+      }, true);
     }
 
+    function stepCircular(trackId, dir) {
+      const track = document.getElementById(trackId);
+      const first = track.firstElementChild;
+      if (!first) return;
+      const gap = parseFloat(getComputedStyle(track).gap) || 16;
+      const step = first.offsetWidth + gap;
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    // 1. All-Time Best Artists (Circular Loop)
     const bestArtists = [
       { name: 'Preeti Dhiman', role: 'Lead Makeup Artist & Educator', badge: 'Founder', photo: 'PreetiDhiman.jpeg' },
       { name: 'Neelam', role: 'Mehandi and Bridal Makeup', badge: 'Best Artist', photo: 'Neelam.jpeg' },
@@ -1717,31 +2121,68 @@
       { name: 'Sindhu', role: 'Makeup Artist & Body Massage', badge: 'Best Artist', photo: 'Sindhu.jpeg' }
     ];
 
-    document.getElementById('artistsTrack').innerHTML = bestArtists.map(a => `
+    initCircularTrack('artistsTrack', bestArtists, (a) => `
       <div class="person-card">
         <div class="person-photo">
-          ${a.photo
-            ? `<img src="${a.photo}" alt="${a.name}" />`
-            : `<div class="empty-avatar"><i data-lucide="user" style="width:30px;height:30px;"></i></div>`
-          }
+          <img src="${a.photo}" alt="${a.name}" />
         </div>
         <span class="person-badge">${a.badge}</span>
         <h3 class="person-name">${a.name}</h3>
         <p class="person-role">${a.role}</p>
       </div>
-    `).join('');
-    enableMouseDrag('artistsTrack');
+    `);
 
+    // 2. Our Studio & Luxury Equipment (6 Items + Circular Loop + Full-Width Drawer on Tap)
     const studioItems = [
-      { name: 'Preeti Dhiman', role: 'Founder & Lead Makeup Artist', badge: 'Lead Mentor', photo: 'PreetiDhiman.jpeg' },
-      { name: 'Luxury Salon Chairs', role: 'Ergonomic Hydraulic Styling Comfort', badge: 'Studio Comfort', photo: 'Red Salon Chair.jpg' },
-      { name: 'Hydra Facial Machine', role: 'Advanced Skin Cleansing & Glow Tech', badge: 'Skin Equipment', photo: 'shopphoto1.jpeg' },
-      { name: 'UV Nail Art Station', role: 'Gel & Acrylic Extension Curing', badge: 'Nail Studio', photo: 'shopphoto2.jpeg' },
-      { name: 'Hair Spa & Steamer Unit', role: 'Deep Conditioning & Scalp Therapy', badge: 'Hair Care Tech', photo: 'Hero5.jpg' }
+      {
+        name: 'Luxury Salon Chairs',
+        role: 'Ergonomic Hydraulic Styling Comfort',
+        badge: 'Studio Comfort',
+        photo: 'Red Salon Chair.jpg',
+        desc: 'Our ergonomic hydraulic salon chairs are designed to keep clients relaxed through extended bridal makeovers, hair styling, and beauty rituals. Featuring plush cushioning, smooth height adjustment, and full reclining support, they allow our artists to work with steady precision from every angle. At PD International Makeup Academy, every station is sanitized between sessions to maintain a clean, welcoming luxury atmosphere.'
+      },
+      {
+        name: 'Hydra Facial Machine',
+        role: 'Advanced Skin Cleansing & Glow Tech',
+        badge: 'Skin Equipment',
+        photo: 'hydrafacialmachine.jpeg',
+        desc: 'Our multi-step Hydra Facial machine combines gentle vortex extraction with deep hyaluronic and antioxidant serum infusion to revitalize dull, congested skin. Unlike harsh manual extractions, it clears blackheads and minimizes pores painlessly with zero redness or downtime. The certified skin specialists at PD International Makeup Academy customize every session for an instant, camera-ready glass-skin glow.'
+      },
+      {
+        name: 'UV Nail Art Station',
+        role: 'Gel & Acrylic Extension Curing',
+        badge: 'Nail Studio',
+        photo: 'UVnailartstation.jpeg',
+        desc: 'Our dedicated UV Nail Art Station is equipped with high-efficiency LED/UV curing lamps, precision filing tools, and an extensive collection of bridal and trendy gel shades. Whether you choose mirror chrome effects, glitter ombré, or sculpted gel and acrylic extensions, every manicure cures to a chip-free, high-gloss finish. Our nail technicians maintain strict tool sterilization and neat cuticle care for lasting elegance.'
+      },
+      {
+        name: 'Hair Spa & Steamer Unit',
+        role: 'Deep Conditioning & Scalp Therapy',
+        badge: 'Hair Care Tech',
+        photo: 'Hairspa&steamerunit.jpeg',
+        desc: 'Our professional Hair Spa and Ozone Steamer Unit infuses controlled micro-mist warmth that opens hair cuticles so nourishing keratin, protein, and botanical masks penetrate deeply. Ideal for repairing heat-damaged, frizzy, or dry strands, this therapy restores natural shine, softness, and scalp balance. At PD International Makeup Academy, every hair spa includes a relaxing head and neck massage.'
+      },
+      {
+        name: 'Bridal Makeup Vanity',
+        role: 'HD & Airbrush Bridal Studio Setup',
+        badge: 'Bridal Studio',
+        photo: 'bridalvanity.jpeg',
+        desc: 'Our illuminated Bridal Makeup Vanity features studio-grade daylight ring lighting, sanitized international brush kits, and luxury skin-prep formulations for flawless color accuracy. True daylight illumination ensures your foundation, contour, and eye shimmer look equally natural in sunlight and wedding flash photography. Led by Preeti Dhiman and our senior artists, every bride enjoys a calm, personalized makeover experience.'
+      },
+      {
+        name: 'Skin & Facial Suite',
+        role: 'Private Pre-Bridal & Therapy Room',
+        badge: 'Wellness Suite',
+        photo: 'facialbed.jpeg',
+        desc: 'Our private Skin & Facial Therapy Suite offers a serene, hygienic space with comfortable treatment beds for pre-bridal packages, full-body polishing, and luxury facials. Soft ambient lighting and fresh, sanitized linens help clients unwind completely while our aestheticians rejuvenate their skin. Clients love the peaceful privacy and attentive care during every pampering session.'
+      }
     ];
 
-    document.getElementById('studioTrack').innerHTML = studioItems.map(item => `
-      <div class="person-card">
+    let activeEquipIndex = null;
+    const equipDrawer = document.getElementById('equipDrawer');
+
+    initCircularTrack('studioTrack', studioItems, (item, realIdx) => `
+      <div class="person-card clickable-equip" data-equip-idx="${realIdx}">
         <div class="person-photo">
           <img src="${item.photo}" alt="${item.name}" />
         </div>
@@ -1749,9 +2190,106 @@
         <h3 class="person-name">${item.name}</h3>
         <p class="person-role">${item.role}</p>
       </div>
-    `).join('');
-    enableMouseDrag('studioTrack');
+    `);
 
+    function closeEquipDrawer() {
+      equipDrawer.classList.remove('open');
+      equipDrawer.innerHTML = '';
+      activeEquipIndex = null;
+      document.querySelectorAll('.clickable-equip.selected-equip').forEach(el => el.classList.remove('selected-equip'));
+    }
+
+    document.getElementById('studioTrack').addEventListener('click', (e) => {
+      const card = e.target.closest('.clickable-equip');
+      if (!card) return;
+      e.stopPropagation();
+
+      const idx = Number(card.getAttribute('data-equip-idx'));
+      if (activeEquipIndex === idx && equipDrawer.classList.contains('open')) {
+        closeEquipDrawer();
+        return;
+      }
+
+      document.querySelectorAll('.clickable-equip.selected-equip').forEach(el => el.classList.remove('selected-equip'));
+      document.querySelectorAll(`.clickable-equip[data-equip-idx="${idx}"]`).forEach(el => el.classList.add('selected-equip'));
+      activeEquipIndex = idx;
+
+      const item = studioItems[idx];
+      equipDrawer.innerHTML = `
+        <div class="equip-drawer-head">
+          <h3 class="equip-drawer-title">${item.name}</h3>
+          <span class="person-badge" style="margin:0;">${item.badge}</span>
+        </div>
+        <p class="equip-drawer-text">${item.desc}</p>
+      `;
+      equipDrawer.classList.add('open');
+    });
+
+    // 3. Our Gallery (All Parlour Photos + Continuous Auto-Scroll Loop + No Arrows + Tap to Zoom)
+    const galleryPhotos = [
+      { src: 'Hero1.jpeg', alt: 'Bridal Studio Showcase' },
+      { src: 'hgerb1hgerb1hger.jpg', alt: 'Bridal Makeup Look' },
+      { src: 'Hero2.jpeg', alt: 'Royal Bridal Artistry' },
+      { src: 'hydrafacialmachine.jpeg', alt: 'Hydra Facial Machine' },
+      { src: 'se180zse180zse18.jpg', alt: 'Academy Makeup Artistry' },
+      { src: 'UVnailartstation.jpeg', alt: 'UV Nail Art Studio' },
+      { src: 'Hero3.jpg', alt: 'Professional Makeup Training' },
+      { src: 'Hairspa&steamerunit.jpeg', alt: 'Hair Spa & Steamer Unit' },
+      { src: 'Hero4.jpeg', alt: 'Luxury Bridal Makeover' },
+      { src: 'bridalvanity.jpeg', alt: 'Bridal Makeup Vanity' },
+      { src: 'Red Salon Chair.jpg', alt: 'Luxury Salon Chairs' },
+      { src: 'facialbed.jpeg', alt: 'Facial & Skin Care Suite' },
+      { src: 'shopphoto1.jpeg', alt: 'PD International Salon Interior' },
+      { src: 'shopphoto2.jpeg', alt: 'PD International Academy Studio' },
+      { src: 'Hero5.jpg', alt: 'Makeup Studio Portfolio' },
+      { src: 'aboutphoto.jpg', alt: 'PD International Makeup Academy' }
+    ];
+
+    const galleryTrack = document.getElementById('galleryTrack');
+    const doubledGallery = [...galleryPhotos, ...galleryPhotos];
+    galleryTrack.innerHTML = doubledGallery.map(p => `
+      <div class="gallery-item" data-full-src="${p.src}">
+        <img src="${p.src}" alt="${p.alt}" />
+      </div>
+    `).join('');
+
+    let galleryPaused = false;
+    galleryTrack.addEventListener('mouseenter', () => galleryPaused = true);
+    galleryTrack.addEventListener('mouseleave', () => galleryPaused = false);
+    galleryTrack.addEventListener('touchstart', () => galleryPaused = true, { passive: true });
+    galleryTrack.addEventListener('touchend', () => setTimeout(() => galleryPaused = false, 2000), { passive: true });
+
+    // Smooth continuous auto-scroll loop for Gallery
+    function autoScrollGallery() {
+      if (!galleryPaused) {
+        galleryTrack.scrollLeft += 0.65;
+        const halfWidth = galleryTrack.scrollWidth / 2;
+        if (halfWidth > 0 && galleryTrack.scrollLeft >= halfWidth) {
+          galleryTrack.scrollLeft -= halfWidth;
+        }
+      }
+      requestAnimationFrame(autoScrollGallery);
+    }
+    requestAnimationFrame(autoScrollGallery);
+
+    // Lightbox Zoom on Gallery Photo Tap
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    galleryTrack.addEventListener('click', (e) => {
+      const item = e.target.closest('.gallery-item');
+      if (!item) return;
+      e.stopPropagation();
+      lightboxImg.src = item.getAttribute('data-full-src');
+      lightboxModal.classList.add('open');
+    });
+
+    document.getElementById('lightboxClose').addEventListener('click', () => lightboxModal.classList.remove('open'));
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove('open');
+    });
+
+    // 4. Student Reviews (Circular Loop + Auto-Scroll)
     const studentReviews = [
       { name: 'Neelam', photo: 'Neelam.jpeg', text: 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.' },
       { name: 'Nishu', photo: 'Nishu.jpeg', text: 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.' },
@@ -1765,7 +2303,7 @@
       { name: 'Vandana', photo: '', text: 'Every session builds real confidence. I am proud to be trained at PD International Makeup Academy.' }
     ];
 
-    document.getElementById('reviewTrack').innerHTML = studentReviews.map(r => `
+    initCircularTrack('reviewTrack', studentReviews, (r) => `
       <div class="review-slide">
         ${r.photo
           ? `<img src="${r.photo}" alt="${r.name}" class="testimonial-avatar" />`
@@ -1779,8 +2317,7 @@
           <div class="stars">★★★★★</div>
         </div>
       </div>
-    `).join('');
-    enableMouseDrag('reviewTrack');
+    `);
 
     let reviewPaused = false;
     const revTrackEl = document.getElementById('reviewTrack');
@@ -1790,13 +2327,37 @@
     revTrackEl.addEventListener('mouseleave', () => reviewPaused = false);
 
     setInterval(() => {
-      if (!reviewPaused) scrollTrack('reviewTrack', 1);
-    }, 4000);
+      if (!reviewPaused) stepCircular('reviewTrack', 1);
+    }, 4200);
+
+    // Global Outside Tap Handler (Closes Equipment Drawer, Search Box, Mobile Menu & Lightbox)
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#studioCardBox')) {
+        closeEquipDrawer();
+      }
+      if (!e.target.closest('#navSearchWrap')) {
+        searchBox.classList.remove('open');
+      }
+      if (!e.target.closest('#navLinks') && !e.target.closest('#mobileMenuBtn')) {
+        navLinksEl.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeEquipDrawer();
+        searchBox.classList.remove('open');
+        lightboxModal.classList.remove('open');
+        navLinksEl.classList.remove('active');
+      }
+    });
 
     window.addEventListener('load', () => {
       if (window.lucide) window.lucide.createIcons();
     }, { once: true });
 
+    // Live Google Sheet Leaderboard
     const SHEET_ID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
 
     const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -1953,7 +2514,10 @@
     });
 
     document.querySelectorAll('#navLinks a').forEach(link => {
-      link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active'));
+      link.addEventListener('click', () => {
+        navLinksEl.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
     });
 
     loadMonthlyResults();
