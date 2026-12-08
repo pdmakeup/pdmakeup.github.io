@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Branches | PD International Makeup Academy</title>
+  <link rel="icon" type="image/jpeg" href="Pdlogo2.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --m: #7a1438;
+      --md: #450a1f;
+      --ms: #f6e8ed;
+      --bg: #f6f3f5;
+      --t: #1d1d1f;
+      --t2: #6e6e73;
+      --b: rgba(0, 0, 0, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--t);
+      line-height: 1.5;
+      position: relative;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* 7% Fixed Center Watermark */
+    .wm {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .wm img { width: min(420px, 72vw); opacity: 0.07; object-fit: contain; }
+
+    .nav, .wrap { position: relative; z-index: 1; }
+    .nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--b);
+      padding: 14px 18px;
+    }
+    .nav-in {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--m);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .brand img { height: 42px; }
+    .home-btn {
+      padding: 9px 18px;
+      border-radius: 99px;
+      background: var(--ms);
+      color: var(--m);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+    .head-box {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .head-box h1 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .head-box p { color: var(--t2); font-size: 14.5px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .b-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--b);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.045);
+    }
+    .tag {
+      display: inline-block;
+      background: var(--ms);
+      color: var(--m);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .b-card h2 { font-size: 20px; margin-bottom: 8px; }
+    .b-card p { font-size: 14px; color: var(--t2); margin-bottom: 8px; }
+    .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--m);
+      color: #fff;
+    }
+    .btn.wa { background: #25d366; }
+    .btn.map { background: var(--bg); color: var(--t); }
+
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="wm" aria-hidden="true">
+    <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg'" alt="" />
+  </div>
+
+  <header class="nav">
+    <div class="nav-in">
+      <a href="index.html" class="brand">
+        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg'" alt="PD Logo" />
+        <span>PD International<br>Makeup Academy</span>
+      </a>
+      <a href="index.html" class="home-btn">&larr; Back to Home</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="head-box">
+      <h1>Our Branches</h1>
+      <p>Visit any of our PD International Makeup Salon &amp; Academy studios</p>
+    </div>
+
+    <div class="grid">
+      <!-- Branch 1: Main Branch -->
+      <div class="b-card">
+        <span class="tag">Head Office &amp; Main Branch</span>
+        <h2>Biharigarh, Saharanpur</h2>
+        <p><b>Address:</b> New Market, Biharigarh, Chhutmalpur, Saharanpur, Uttar Pradesh (247662)</p>
+        <p><b>Timing:</b> Daily 9:00 AM to 8:00 PM</p>
+        <p><b>Contact:</b> +91 90680 85233</p>
+        <div class="btns">
+          <a href="tel:+919068085233" class="btn">Call Now</a>
+          <a href="https://wa.me/919068085233" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
+          <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z" target="_blank" rel="noopener" class="btn map">Google Maps</a>
+        </div>
+      </div>
+
+      <!-- Branch 2: Edit Details Below -->
+      <div class="b-card">
+        <span class="tag">Branch 2</span>
+        <h2>Branch Name / City Here</h2>
+        <p><b>Address:</b> Enter your second branch full address here</p>
+        <p><b>Timing:</b> Daily 9:00 AM to 8:00 PM</p>
+        <p><b>Contact:</b> +91 90680 85233</p>
+        <div class="btns">
+          <a href="tel:+919068085233" class="btn">Call Now</a>
+          <a href="https://wa.me/919068085233" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
+          <a href="#" target="_blank" rel="noopener" class="btn map">Google Maps</a>
+        </div>
+      </div>
+
+      <!-- Branch 3: Edit Details Below (Ya hata dein agar 2 hi hain) -->
+      <div class="b-card">
+        <span class="tag">Branch 3</span>
+        <h2>Branch Name / City Here</h2>
+        <p><b>Address:</b> Enter your third branch full address here</p>
+        <p><b>Timing:</b> Daily 9:00 AM to 8:00 PM</p>
+        <p><b>Contact:</b> +91 90680 85233</p>
+        <div class="btns">
+          <a href="tel:+919068085233" class="btn">Call Now</a>
+          <a href="https://wa.me/919068085233" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
+          <a href="#" target="_blank" rel="noopener" class="btn map">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
