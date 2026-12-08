@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Student Fees | PD International Makeup Academy</title>
+  <link rel="icon" type="image/jpeg" href="Pdlogo2.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <style>
+    :root {
+      --m: #7a1438;
+      --md: #450a1f;
+      --ms: #f6e8ed;
+      --bg: #f6f3f5;
+      --t: #1d1d1f;
+      --t2: #6e6e73;
+      --b: rgba(0, 0, 0, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--t);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Header */
+    .top-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--b);
+      padding: 14px 18px;
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--m);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .brand img { height: 42px; width: auto; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 99px;
+      background: var(--ms);
+      color: var(--m);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 540px;
+      width: 100%;
+      margin: 34px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+    .search-box {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--b);
+    }
+    .search-box h1 {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .search-box p {
+      font-size: 13.5px;
+      color: var(--t2);
+      margin-bottom: 20px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      font: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: var(--m);
+      box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 99px;
+      border: 0;
+      background: var(--m);
+      color: #ffffff;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .submit-btn:hover { background: var(--md); }
+
+    .status-msg {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--m);
+    }
+
+    /* Yellow Digital Fee Card */
+    .fee-card {
+      display: none;
+      margin-top: 22px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 26px 22px;
+      background: linear-gradient(145deg, #fff6c9 0%, #fde68a 55%, #fcd34d 100%);
+      border: 1.5px solid #e5b83b;
+      box-shadow: 0 18px 42px rgba(180, 130, 15, 0.22);
+      color: #2c2105;
+    }
+    .fee-card.show { display: block; animation: popIn 0.28s ease; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Center Watermark Logo Inside Yellow Card */
+    .card-wm {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+    }
+    .card-wm img {
+      width: 210px;
+      height: auto;
+      opacity: 0.11;
+      object-fit: contain;
+    }
+
+    .fc-content { position: relative; z-index: 2; }
+    .fc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(44, 33, 5, 0.25);
+      margin-bottom: 16px;
+    }
+    .fc-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--md);
+      line-height: 1.2;
+    }
+    .fc-brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .running-badge {
+      background: #15803d;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .running-badge.inactive { background: #6b7280; }
+
+    .fc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 12px;
+      margin-bottom: 18px;
+    }
+    .fc-item small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(44, 33, 5, 0.68);
+      margin-bottom: 2px;
+    }
+    .fc-item strong {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1f1703;
+    }
+    .fc-amount {
+      font-size: 21px !important;
+      font-weight: 800 !important;
+      color: var(--md) !important;
+    }
+
+    .fc-note {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 18px;
+      padding: 13px 14px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #3a2c08;
+    }
+    .fc-note p { margin-bottom: 10px; font-weight: 500; }
+    .fc-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .fc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .fc-btn.wa { background: #15803d; }
+    .fc-btn.call { background: var(--m); }
+  </style>
+</head>
+<body>
+
+  <header class="top-nav">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg'" alt="PD Logo" />
+        <span>PD International<br>Makeup Academy</span>
+      </a>
+      <a href="index.html" class="back-btn">
+        <i data-lucide="arrow-left" style="width:15px;height:15px;"></i> Home
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="search-box">
+      <h1>Check Student Fee Receipt</h1>
+      <p>Enter your Registration Number and Date of Birth to view your last paid fee summary.</p>
+
+      <form id="feeForm">
+        <div class="field">
+          <label for="regInput">Registration Number</label>
+          <input type="text" id="regInput" placeholder="e.g. 2601 0718 4633" required />
+        </div>
+        <div class="field">
+          <label for="dobInput">Date of Birth (DOB)</label>
+          <input type="date" id="dobInput" required />
+        </div>
+        <button type="submit" class="submit-btn">
+          <i data-lucide="search" style="width:17px;height:17px;"></i> View Fee Card
+        </button>
+      </form>
+
+      <div id="statusMsg" class="status-msg"></div>
+
+      <!-- Yellow Fee Card Output -->
+      <div class="fee-card" id="feeCard">
+        <div class="card-wm" aria-hidden="true">
+          <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg'" alt="" />
+        </div>
+
+        <div class="fc-content">
+          <div class="fc-head">
+            <div class="fc-brand">
+              <img src="Pdlogo2.jpg" alt="PD Logo" />
+              <span>PD International<br>Makeup Academy</span>
+            </div>
+            <span class="running-badge" id="studentStatus">Running Student</span>
+          </div>
+
+          <div class="fc-grid">
+            <div class="fc-item">
+              <small>Student Name</small>
+              <strong id="stName">--</strong>
+            </div>
+            <div class="fc-item">
+              <small>Registration No.</small>
+              <strong id="stReg">--</strong>
+            </div>
+            <div class="fc-item">
+              <small>Last Fee Paid</small>
+              <strong class="fc-amount" id="lastAmount">₹ --</strong>
+            </div>
+            <div class="fc-item">
+              <small>Last Payment Date</small>
+              <strong id="lastDate">--</strong>
+            </div>
+          </div>
+
+          <div class="fc-note">
+            <p>Baaki ki fee details ya installments ki jaankari ke liye WhatsApp ya Call par sampark karein:</p>
+            <div class="fc-btns">
+              <a id="waFeeLink" href="https://wa.me/919068085233" target="_blank" rel="noopener" class="fc-btn wa">
+                <i data-lucide="message-circle" style="width:15px;height:15px;"></i> WhatsApp
+              </a>
+              <a href="tel:+919068085233" class="fc-btn call">
+                <i data-lucide="phone" style="width:15px;height:15px;"></i> +91 90680 85233
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 1. Apni Fees wali Google Sheet ID aur Tab Name yahan daalein:
+    const FEES_SHEET_ID = 'PASTE_YOUR_FEES_SHEET_ID_HERE';
+    const FEES_TAB_NAME = 'Fees';
+
+    let feeRecords = [];
+    let sheetLoaded = false;
+
+    const cleanDigits = v => String(v || '').replace(/\D/g, '');
+    const normalizeDob = raw => {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      // Handles YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY, or Date(YYYY,M,D)
+      const gvizMatch = s.match(/Date\((\d+),(\d+),(\d+)\)/);
+      if (gvizMatch) {
+        const y = gvizMatch[1], m = String(Number(gvizMatch[2]) + 1).padStart(2, '0'), d = String(gvizMatch[3]).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+      const parsed = new Date(s);
+      if (!isNaN(parsed)) {
+        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+      }
+      return s;
+    };
+
+    window.handleFeesSheet = function (res) {
+      try {
+        if (!res || !res.table) throw 0;
+        const cols = (res.table.cols || []).map(c => String(c.label || '').toLowerCase());
+        const rows = res.table.rows || [];
+
+        const findCol = (keys, fallback) => {
+          const idx = cols.findIndex(h => keys.some(k => h.includes(k)));
+          return idx !== -1 ? idx : fallback;
+        };
+
+        // Auto-detect columns (fallback: A=Reg, B=Name, C=DOB, D=Amount, E=Date, F=Status)
+        const iReg = findCol(['reg', 'id', 'roll'], 0);
+        const iName = findCol(['name', 'student'], 1);
+        const iDob = findCol(['dob', 'birth'], 2);
+        const iAmt = findCol(['amount', 'paid', 'fee', 'last'], 3);
+        const iDate = findCol(['date', 'deposit'], 4);
+        const iStat = findCol(['status', 'running'], 5);
+
+        feeRecords = rows.map(r => {
+          const c = r.c || [];
+          const val = idx => {
+            const cell = c[idx];
+            if (!cell) return '';
+            return cell.f != null && String(cell.f).trim() !== '' ? String(cell.f).trim() : String(cell.v ?? '').trim();
+          };
+          return {
+            reg: val(iReg),
+            name: val(iName),
+            dob: normalizeDob(val(iDob)),
+            amount: val(iAmt),
+            date: val(iDate),
+            status: val(iStat) || 'Running Student'
+          };
+        }).filter(x => x.reg || x.name);
+
+        sheetLoaded = true;
+      } catch (e) {
+        sheetLoaded = false;
+      }
+    };
+
+    if (FEES_SHEET_ID !== 'PASTE_YOUR_FEES_SHEET_ID_HERE') {
+      const s = document.createElement('script');
+      s.src = `https://docs.google.com/spreadsheets/d/${FEES_SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(FEES_TAB_NAME)}&headers=1&tqx=responseHandler:handleFeesSheet`;
+      s.async = true;
+      document.body.appendChild(s);
+    }
+
+    document.getElementById('feeForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const statusMsg = document.getElementById('statusMsg');
+      const card = document.getElementById('feeCard');
+      card.classList.remove('show');
+
+      if (FEES_SHEET_ID === 'PASTE_YOUR_FEES_SHEET_ID_HERE') {
+        statusMsg.textContent = 'Please connect your Google Sheet ID in checkfees.html first.';
+        return;
+      }
+      if (!sheetLoaded) {
+        statusMsg.textContent = 'Unable to fetch fee records right now. Please try again.';
+        return;
+      }
+
+      const inReg = cleanDigits(document.getElementById('regInput').value);
+      const inDob = document.getElementById('dobInput').value;
+
+      const match = feeRecords.find(r => cleanDigits(r.reg) === inReg && r.dob === inDob);
+      if (!match) {
+        statusMsg.textContent = 'No matching record found. Please check your Registration Number and DOB.';
+        return;
+      }
+
+      statusMsg.textContent = '';
+      document.getElementById('stName').textContent = match.name || '--';
+      document.getElementById('stReg').textContent = match.reg || '--';
+      const amtText = String(match.amount || '').replace(/^₹\s*/, '');
+      document.getElementById('lastAmount').textContent = amtText ? `₹ ${amtText}` : '₹ --';
+      document.getElementById('lastDate').textContent = match.date || '--';
+
+      const badge = document.getElementById('studentStatus');
+      badge.textContent = match.status;
+      badge.classList.toggle('inactive', !match.status.toLowerCase().includes('running'));
+
+      const waText = `Hello PD International Makeup Academy, I am ${match.name} (Reg: ${match.reg}). I checked my fee card and would like to know my remaining fee details.`;
+      document.getElementById('waFeeLink').href = `https://wa.me/919068085233?text=${encodeURIComponent(waText)}`;
+
+      card.classList.add('show');
+    });
+
+    window.addEventListener('load', () => { if (window.lucide) window.lucide.createIcons(); }, { once: true });
+  </script>
+</body>
+</html>
