@@ -45,6 +45,11 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
+    /* Offset so sticky navbar never hides target sections */
+    #book, #results, #gallery, #artists, #studio, #about, #contact {
+      scroll-margin-top: 94px;
+    }
+
     /* Fixed 7% Center Watermark Logo */
     .page-watermark {
       position: fixed;
@@ -131,7 +136,7 @@
     .sr-pill:focus-within { width: 215px; background: #fff; border-color: var(--m); box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1); }
     .sr-pill input { border: 0; background: transparent; outline: 0; font: inherit; font-size: 13px; color: var(--t); width: 100%; }
     .sr-drop {
-      position: absolute; top: calc(100% + 10px); right: 0; width: min(350px, calc(100vw - 28px));
+      position: absolute; top: calc(100% + 10px); right: 0; width: 350px;
       max-height: 390px; overflow-y: auto; background: #fff; border-radius: 22px; padding: 12px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); border: 1px solid rgba(122, 20, 56, 0.14);
       display: none; z-index: 1500;
@@ -150,7 +155,7 @@
       transition: all 0.2s; white-space: nowrap;
     }
     .btn:hover { background: var(--md); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(122, 20, 56, 0.25); }
-    .btn.o { background: #fff; color: var(--m); }
+    .btn.o { background: #fff; color: var(--m); border: 1px solid rgba(122, 20, 56, 0.18); }
     .btn.o:hover { background: var(--ms); }
     .btn.wa { background: #25d366; }
     .btn.wa:hover { background: #1ea851; }
@@ -234,14 +239,16 @@
     .pc {
       flex: 0 0 calc((100% - 42px) / 4); scroll-snap-align: start; background: var(--sub-bg);
       border: 1px solid var(--b); border-radius: 24px; padding: 13px; text-align: center;
+      display: flex; flex-direction: column; align-items: center;
       transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; user-select: none; min-width: 0;
     }
     .pc:hover { background: #fff; transform: translateY(-4px); box-shadow: var(--sh-h); }
     .pc.c { cursor: pointer; }
     .pc.s { border: 1.5px solid var(--m); background: #fff; box-shadow: 0 12px 28px rgba(122, 20, 56, 0.14); }
     .pc img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 18px; margin-bottom: 10px; background: #efe6ea; pointer-events: none; }
-    .pc small { display: block; color: var(--t2); font-size: 12.5px; margin-top: 2px; }
-    .bd { display: inline-block; font-size: 11px; font-weight: 600; color: var(--m); background: var(--ms); padding: 3px 11px; border-radius: var(--pill); margin-bottom: 5px; }
+    .bd { display: inline-block; font-size: 11px; font-weight: 600; color: var(--m); background: var(--ms); padding: 3px 11px; border-radius: var(--pill); margin-bottom: 6px; }
+    .pc-title { display: block; width: 100%; font-size: 15px; font-weight: 700; color: var(--t); line-height: 1.25; }
+    .pc small { display: block; width: 100%; color: var(--t2); font-size: 12.5px; margin-top: 3px; }
 
     .ar {
       position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
@@ -258,7 +265,7 @@
     .dr h3 { color: var(--m); margin-bottom: 5px; font-size: 17px; }
     .dr p { color: var(--t2); font-size: 14.5px; line-height: 1.65; }
 
-    /* Compact Gallery & Student Reviews (Matched Clean Proportions) */
+    /* Compact Gallery & Student Reviews */
     .gal-rev-card {
       padding: 24px 26px;
       display: flex;
@@ -292,7 +299,7 @@
     .rv strong { color: var(--m); display: inline-block; margin-top: 6px; font-size: 13.5px; }
     .st { color: #f5a623; letter-spacing: 2px; font-size: 14px; margin-top: 2px; }
 
-    /* Leaderboard (Original Premium Design with Rank Tag on Every Row) */
+    /* Leaderboard */
     .result-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 248, 250, 0.96) 100%);
     }
@@ -350,6 +357,29 @@
     .ab img { border-radius: 24px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
     .ab p { color: var(--t2); margin: 10px 0 16px; }
 
+    /* Sleek Action Strip Below About */
+    .action-strip {
+      background: linear-gradient(135deg, #ffffff 0%, var(--ms) 100%);
+      border: 1px solid rgba(122, 20, 56, 0.16);
+      border-radius: var(--pill);
+      padding: 12px 18px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--sh);
+    }
+    .strip-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--m);
+      text-align: center;
+      flex: 1;
+    }
+
     /* Footer */
     .foot { background: var(--md); color: rgba(255, 255, 255, 0.85); border-radius: 36px 36px 0 0; padding: 44px 0 22px; margin-top: 10px; }
     .fgr { display: grid; grid-template-columns: 1.15fr 0.85fr 1.05fr 1.25fr; gap: 26px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 14px; }
@@ -379,8 +409,17 @@
       .gt img { flex-basis: calc((100% - 10px) / 2); height: 175px; }
       #mb { display: flex; }
       .nr .btn span { display: none; }
-      .sr-pill { width: 120px; }
-      .sr-pill:focus-within { width: 155px; }
+      .sr-wrap { position: static; }
+      .sr-pill { width: 118px; }
+      .sr-pill:focus-within { width: 145px; }
+      .sr-drop {
+        position: fixed;
+        top: 114px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-height: 62vh;
+      }
       .menu {
         display: none; position: absolute; top: 72px; left: 12px; right: 12px;
         background: #fff; flex-direction: column; align-items: flex-start; gap: 4px;
@@ -395,6 +434,18 @@
       .rv { flex-direction: column; text-align: center; padding: 20px 24px; min-height: 175px; }
       .rest { grid-template-columns: 1fr; }
       .brand { font-size: 11px; }
+      .action-strip {
+        border-radius: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 14px 16px;
+      }
+      .strip-title {
+        order: -1;
+        flex-basis: 100%;
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
     }
     @media (max-width: 480px) { .pods { grid-template-columns: 1fr; } .fg { grid-template-columns: 1fr; } }
   </style>
@@ -420,7 +471,6 @@
         </span>
       </div>
 
-      <!-- Crisp Inline SVG Social Icons -->
       <div class="top-socials">
         <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="Instagram">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -467,7 +517,7 @@
               <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--m);"></i>
               <span>Attendance</span>
             </a>
-            <a href="checkfees.html">
+            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;">
               <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--m);"></i>
               <span>Check Fees</span>
             </a>
@@ -536,13 +586,13 @@
     <nav class="q" aria-label="Quick links">
       <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener"><span class="q-ic"><i data-lucide="graduation-cap" style="width:18px;height:18px;"></i></span>Academy Registration</a>
       <a href="attendance.html"><span class="q-ic"><i data-lucide="calendar-check" style="width:18px;height:18px;"></i></span>Attendance</a>
-      <a href="checkfees.html"><span class="q-ic"><i data-lucide="credit-card" style="width:18px;height:18px;"></i></span>Check Fees</a>
+      <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;"><span class="q-ic"><i data-lucide="credit-card" style="width:18px;height:18px;"></i></span>Check Fees</a>
       <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener"><span class="q-ic"><i data-lucide="clipboard-check" style="width:18px;height:18px;"></i></span>Monthly Test</a>
       <a href="#results"><span class="q-ic"><i data-lucide="trophy" style="width:18px;height:18px;"></i></span>Star Performers</a>
       <a href="verification.html"><span class="q-ic"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></span>Student Verification</a>
     </nav>
 
-    <!-- Services & Academy Courses (With Squircle Icons) -->
+    <!-- Services & Academy Courses -->
     <section class="sec g2">
       <div class="card" id="services">
         <div class="chd">
@@ -589,7 +639,7 @@
       </div>
     </section>
 
-    <!-- All-Time Best Artists (True Circular Loop + 19s Auto-Scroll) -->
+    <!-- All-Time Best Artists -->
     <section id="artists" class="sec card">
       <h2>All-Time Best Artists</h2>
       <p class="sub" style="margin-bottom:18px;">Our lead educator and top-performing academy artists</p>
@@ -600,7 +650,7 @@
       </div>
     </section>
 
-    <!-- Our Studio & Luxury Equipment (True Circular Loop + 20.5s Auto-Scroll + Expand Drawer) -->
+    <!-- Our Studio & Luxury Equipment -->
     <section id="studio" class="sec card">
       <h2>Our Studio &amp; Luxury Equipment</h2>
       <p class="sub" style="margin-bottom:18px;">Modern beauty technology and hygienic care suites. Tap a card to read more.</p>
@@ -612,7 +662,7 @@
       <div class="dr" id="dr"></div>
     </section>
 
-    <!-- Monthly Academy Leaderboard (Original Look with Rank Badges) -->
+    <!-- Monthly Academy Leaderboard -->
     <section id="results" class="sec card result-card">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
         <div>
@@ -709,6 +759,15 @@
       </div>
     </section>
 
+    <!-- Sleek Action Strip Below About -->
+    <section class="action-strip" aria-label="Quick Action Bar">
+      <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn o">
+        <i data-lucide="graduation-cap" style="width:16px;height:16px;"></i> Join Academy
+      </a>
+      <div class="strip-title">PD International Makeup Academy</div>
+      <a href="#book" class="btn">Book Service</a>
+    </section>
+
   </main>
 
   <!-- Lightbox Modal -->
@@ -726,7 +785,6 @@
         <div>
           <h4>PD International Makeup Academy</h4>
           <p style="color:var(--g);font-style:italic">Beauty is Confidence...</p>
-          <!-- Crisp Inline SVG Social & Google Maps Logos -->
           <div class="so">
             <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" aria-label="Instagram">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -752,7 +810,6 @@
             <li><a href="services.html">Services</a></li>
             <li><a href="courses.html">Courses</a></li>
             <li><a href="branches.html">Our Branches</a></li>
-            <li><a href="checkfees.html">Check Fees</a></li>
             <li><a href="verification.html">Student Verification</a></li>
           </ul>
         </div>
@@ -778,6 +835,7 @@
 
   <script>
     const $ = id => document.getElementById(id);
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyTLeMDeqAayekqWg6cO4vrLmEp5BAtDLMz9I4zEA8213Ro0o6o-FcMwuLrem7Ms0wH/exec';
 
     // Mobile Menu & Dropdown
     $('mb').onclick = e => {
@@ -884,9 +942,9 @@
       setInterval(() => { if (!hold && !document.hidden) step(1); }, ms);
     }
 
-    // 1. All-Time Best Artists (19s)
+    // 1. All-Time Best Artists (Badge on top, Name neatly below)
     const artists = [
-      ['Preeti Dhiman', 'Lead Makeup Artist & Educator', 'Founder', 'PreetiDhiman.jpeg'],
+      ['Preeti Dhiman', 'Lead Makeup Artist & Educator', 'Founder & Artist', 'PreetiDhiman.jpeg'],
       ['Neelam', 'Mehandi and Bridal Makeup', 'Best Artist', 'Neelam.jpeg'],
       ['Nishu', 'HD Party Makeup & Hair Style', 'Best Artist', 'Nishu.jpeg'],
       ['Anushka', 'Nail Art & Bridal Artistry', 'Best Artist', 'Anushka.jpeg'],
@@ -894,9 +952,9 @@
       ['Kavita', 'Bridal Makeup & Party Makeup', 'Best Artist', 'Kavita.jpeg'],
       ['Sindhu', 'Makeup Artist & Body Massage', 'Best Artist', 'Sindhu.jpeg']
     ];
-    car('t1', artists, a => `<div class="pc"><img src="${a[3]}" alt="${a[0]}" loading="lazy"><span class="bd">${a[2]}</span><b>${a[0]}</b><small>${a[1]}</small></div>`, 19000);
+    car('t1', artists, a => `<div class="pc"><img src="${a[3]}" alt="${a[0]}" loading="lazy"><span class="bd">${a[2]}</span><b class="pc-title">${a[0]}</b><small>${a[1]}</small></div>`, 19000);
 
-    // 2. Our Studio & Luxury Equipment (20.5s + Tap Drawer)
+    // 2. Our Studio & Luxury Equipment (Badge on top, Name neatly below)
     const studio = [
       ['Bridal Makeup Vanity', 'HD & Airbrush Bridal Studio Setup', 'Bridal Studio', 'bridalvanity.jpeg', 'Our illuminated Bridal Makeup Vanity features studio-grade daylight ring lighting, sanitized international brush kits, and luxury skin-prep formulations for flawless color accuracy in both natural sunlight and wedding flash photography.'],
       ['Hydra Facial Machine', 'Advanced Skin Cleansing & Glow Tech', 'Skin Equipment', 'hydrafacialmachine.jpeg', 'Our multi-step Hydra Facial machine combines gentle vortex extraction with deep hyaluronic and antioxidant serum infusion to clear blackheads and revitalize dull skin painlessly with zero redness or downtime.'],
@@ -905,7 +963,7 @@
       ['UV Nail Art Station', 'Gel & Acrylic Extension Curing', 'Nail Studio', 'UVnailartstation.jpeg', 'Our dedicated UV Nail Art Station is equipped with high-efficiency LED/UV curing lamps, precision tools, and bridal gel shades so chrome, glitter, and sculpted extensions cure to a chip-free glossy finish.'],
       ['Skin & Facial Suite', 'Private Pre-Bridal & Therapy Room', 'Wellness Suite', 'facialbed.jpeg', 'Our private Skin & Facial Therapy Suite offers a serene, hygienic space with comfortable treatment beds for pre-bridal packages, body polishing, and luxury facials with fresh sanitized linens.']
     ];
-    car('t2', studio, (s, i) => `<div class="pc c" data-i="${i}"><img src="${s[3]}" alt="${s[0]}" loading="lazy"><span class="bd">${s[2]}</span><b>${s[0]}</b><small>${s[1]}</small></div>`, 20500);
+    car('t2', studio, (s, i) => `<div class="pc c" data-i="${i}"><img src="${s[3]}" alt="${s[0]}" loading="lazy"><span class="bd">${s[2]}</span><b class="pc-title">${s[0]}</b><small>${s[1]}</small></div>`, 20500);
 
     let act = -1;
     $('t2').addEventListener('click', e => {
@@ -941,7 +999,7 @@
     gt.onclick = e => { if (e.target.tagName === 'IMG') { $('lbi').src = e.target.getAttribute('src'); $('lb2').classList.add('on'); } };
     $('lb2').onclick = () => $('lb2').classList.remove('on');
 
-    // 4. Student Reviews (4.2s)
+    // 4. Student Reviews
     const rev = [
       ['Neelam', 'Neelam.jpeg', 'PD International Makeup Academy gave me the right direction, practical exposure, and confidence to start my professional bridal makeup career.'],
       ['Nishu', 'Nishu.jpeg', 'Every class is focused on real hands-on practice. Preeti Ma’am explains skin prep, blending, and bridal techniques with complete clarity.'],
@@ -988,44 +1046,29 @@
       window.open('https://wa.me/919068085233?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     };
 
-    // Leaderboard (Google Sheet: Col B = label, Col C = Reg No, Col D = Name)
-    const SID = '1Z3nZFrzI4bGvxPgdIJRm3T-e4kHbCnvmcSw0cmPGtbs';
+    // Leaderboard via Secure Apps Script Backend
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const rc = (c, i) => { const x = c[i]; if (!x) return ''; const v = x.f != null && String(x.f).trim() !== '' ? x.f : x.v; return v == null ? '' : String(v).trim(); };
-    const mask = r => { const d = String(r || '').replace(/\D/g, ''); const s = d.length >= 4 ? d.slice(-4) : String(r || '').trim().slice(-4); return s ? 'XXXX XXXX ' + s : ''; };
     const isToday = s => { const d = new Date(String(s).replace(/,/g, '').trim()); return !isNaN(d) && d.toDateString() === new Date().toDateString(); };
     const lbFail = () => { $('tn').textContent = 'Monthly Assessment'; $('td').textContent = 'Schedule'; $('lb').innerHTML = '<div class="em">Rankings could not be loaded right now. Please try again shortly.</div>'; };
 
-    window.handleSheetData = function (res) {
+    window.handleResultResponse = function (data) {
       try {
-        if (!res || !res.table) throw 0;
-        const cols = res.table.cols || [], rows = res.table.rows || [], list = [];
-        let name = 'Monthly Assessment', date = '';
-        rows.forEach(r => {
-          const c = r.c || [], b = rc(c, 1), cc = rc(c, 2), d = rc(c, 3);
-          if (b.toLowerCase() === 'date') { if (cc) date = cc; if (d) name = d.replace(/\bName\b/gi, '').trim(); return; }
-          if (!d) return;
-          const l = d.toLowerCase();
-          if (l === 'name' || l === 'result' || l.includes('academy') || l.includes('monthly')) return;
-          list.push({ n: d, r: mask(cc) });
-        });
-        const m = cols.map(c => c && c.label ? c.label : '').join(' ').match(/\b\d{1,2}-[A-Za-z]{3}-\d{4}\b/);
-        if (m && !date) date = m[0];
-        const h = cols[3] && cols[3].label ? String(cols[3].label) : '';
-        if (h) { const k = h.search(/\bName\b/i), t = (k !== -1 ? h.slice(0, k) : h).replace(/\bRESULT\b/gi, '').trim(); if (t) name = t; }
-        $('tn').textContent = name || 'Monthly Assessment';
+        if (!data || !data.ok) throw 0;
+        const name = data.testName || 'Monthly Assessment';
+        const date = data.testDate || '';
+        $('tn').textContent = name;
         $('td').textContent = date || 'Latest Assessment';
         if (isToday(date)) { $('lb').innerHTML = '<div class="em">Today’s evaluation is in progress. Results will be published tomorrow.</div>'; return; }
-        const top = list.slice(0, 10);
+        const top = Array.isArray(data.top) ? data.top.slice(0, 10) : [];
         if (!top.length) { $('lb').innerHTML = '<div class="em">Upcoming monthly rankings will be announced soon.</div>'; return; }
-        const pod = top.slice(0, 3).map((s, i) => `<div class="pd p${i + 1}"><b class="pn">${i + 1}</b><span>Rank ${i + 1}</span><strong>${esc(s.n)}</strong><small>${esc(s.r)}</small></div>`).join('');
+        const pod = top.slice(0, 3).map((s, i) => `<div class="pd p${i + 1}"><b class="pn">${i + 1}</b><span>Rank ${i + 1}</span><strong>${esc(s.name)}</strong><small>${esc(s.maskedReg)}</small></div>`).join('');
         const rest = top.slice(3).map((s, i) => `
           <div class="rr">
             <div class="rr-left">
               <b>#${i + 4}</b>
               <div>
-                <strong>${esc(s.n)}</strong>
-                <small>${esc(s.r)}</small>
+                <strong>${esc(s.name)}</strong>
+                <small>${esc(s.maskedReg)}</small>
               </div>
             </div>
             <span class="rank-tag">Rank ${i + 4}</span>
@@ -1038,7 +1081,7 @@
     const sc = document.createElement('script');
     sc.async = true;
     sc.onerror = lbFail;
-    sc.src = `https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?sheet=Result&headers=1&tqx=responseHandler:handleSheetData`;
+    sc.src = `${API_URL}?action=result&callback=handleResultResponse`;
     document.body.appendChild(sc);
 
     window.addEventListener('load', () => { if (window.lucide) window.lucide.createIcons(); }, { once: true });
