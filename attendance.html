@@ -309,7 +309,7 @@
         <li><a href="about.html" class="nav-link">About Us</a></li>
         <li><a href="services.html" class="nav-link">Services</a></li>
         <li><a href="courses.html" class="nav-link">Courses</a></li>
-        <li><a href="index.html#artists" class="nav-link">Best Artists</a></li>
+        <li><a href="branches.html" class="nav-link">Our Branches</a></li>
         <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
 
         <li class="dropdown">
@@ -411,11 +411,11 @@
       document.getElementById('navLinks').classList.toggle('active');
     });
 
-    const ATTENDANCE_SHEET_ID = '148cRtDcZcdFZQpqgyUfAulOMLN7YufS16djgWQn_viU';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyTLeMDeqAayekqWg6cO4vrLmEp5BAtDLMz9I4zEA8213Ro0o6o-FcMwuLrem7Ms0wH/exec';
     let allStudents = [];
     let filteredStudents = [];
     let totalDaysInMonth = 31;
-    let activeDateColumns = {};
+    let activeDateSet = new Set();
     let activeStudentIndex = null;
 
     window.addEventListener('load', () => {
@@ -425,23 +425,6 @@
     const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
-
-    const readCell = (cells, index) => {
-      const cell = cells[index];
-      if (!cell) return '';
-      const val = (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '')
-        ? cell.f : cell.v;
-      return val === null || val === undefined ? '' : String(val).trim();
-    };
-
-    function maskRegNumber(raw) {
-      const digits = String(raw || '').replace(/\D/g, '');
-      if (digits.length >= 4) {
-        return `XXXX XXXX ${digits.slice(-4)}`;
-      }
-      const trimmed = String(raw || '').trim();
-      return trimmed ? `XXXX XXXX ${trimmed.slice(-4)}` : 'XXXX XXXX ----';
-    }
 
     function getDaysInMonth(monthName, yearStr) {
       const months = {
@@ -490,7 +473,7 @@
 
       let miniDaysHTML = '';
       for (let day = 1; day <= totalDaysInMonth; day++) {
-        if (activeDateColumns[day] === undefined) {
+        if (!activeDateSet.has(day)) {
           miniDaysHTML += `
             <div class="pop-day h">
               <span class="pop-day-num">${day}</span>
@@ -498,7 +481,7 @@
             </div>
           `;
         } else {
-          const mark = (st.days[day] || '').trim();
+          const mark = ((st.days && st.days[day]) || '').trim();
           if (mark.includes('✔') || mark.toLowerCase() === 'p' || mark.toLowerCase() === 'present') {
             miniDaysHTML += `
               <div class="pop-day p">
@@ -572,7 +555,7 @@
 
       let dateHeadersHTML = '';
       for (let day = 1; day <= totalDaysInMonth; day++) {
-        const isHoliday = activeDateColumns[day] === undefined;
+        const isHoliday = !activeDateSet.has(day);
         dateHeadersHTML += `<th class="${isHoliday ? 'holiday-th' : ''}">${day}</th>`;
       }
 
@@ -581,10 +564,10 @@
         let cellsHTML = '';
 
         for (let day = 1; day <= totalDaysInMonth; day++) {
-          if (activeDateColumns[day] === undefined) {
+          if (!activeDateSet.has(day)) {
             cellsHTML += `<td><span class="mark-chip mark-h">Holiday</span></td>`;
           } else {
-            const mark = (st.days[day] || '').trim();
+            const mark = ((st.days && st.days[day]) || '').trim();
             if (mark.includes('✔') || mark.toLowerCase() === 'p' || mark.toLowerCase() === 'present') {
               cellsHTML += `<td><span class="mark-chip mark-p">✔</span></td>`;
             } else if (mark.includes('✖') || mark.includes('✘') || mark.toLowerCase() === 'a' || mark.toLowerCase() === 'absent') {
@@ -664,82 +647,27 @@
       if (e.key === 'Escape') closeStudentPopover();
     });
 
-    window.handleAttendanceSheet = function(response) {
+    window.handleAttendanceResponse = function(data) {
       const container = document.getElementById('attendanceContainer');
       const monthBadge = document.querySelector('#monthYearBadge span');
 
       try {
-        if (!response || !response.table || !response.table.rows) {
-          throw new Error('Invalid sheet response');
+        if (!data || !data.ok || !Array.isArray(data.students)) {
+          throw new Error('Invalid API response');
         }
 
-        const rows = response.table.rows;
-        let monthName = '';
-        let yearVal = '';
-        let headerRowIndex = -1;
-
-        rows.forEach((row, idx) => {
-          const cells = row.c || [];
-          const colA = readCell(cells, 0);
-          const colB = readCell(cells, 1);
-
-          if (colA.toLowerCase() === 'month' && idx + 1 < rows.length) {
-            const nextCells = rows[idx + 1].c || [];
-            monthName = readCell(nextCells, 0);
-            yearVal = readCell(nextCells, 1);
-          }
-
-          if (colA.toLowerCase().includes('registration') || colB.toLowerCase().includes('student name')) {
-            headerRowIndex = idx;
-          }
-        });
+        const monthName = data.monthName || '';
+        const yearVal = data.yearVal || '';
 
         monthBadge.textContent = (monthName && yearVal)
           ? `${monthName} ${yearVal}`
           : (monthName || 'Current Month');
 
         totalDaysInMonth = getDaysInMonth(monthName, yearVal);
+        activeDateSet = new Set((data.activeDays || []).map(Number));
 
-        if (headerRowIndex === -1) {
-          throw new Error('Header row not found');
-        }
-
-        const headerCells = rows[headerRowIndex].c || [];
-        activeDateColumns = {};
-        for (let c = 3; c < headerCells.length; c++) {
-          const dayNum = parseInt(readCell(headerCells, c), 10);
-          if (!isNaN(dayNum) && dayNum >= 1 && dayNum <= 31) {
-            activeDateColumns[dayNum] = c;
-          }
-        }
-
-        const parsedStudents = [];
-        for (let r = headerRowIndex + 1; r < rows.length; r++) {
-          const cells = rows[r].c || [];
-          const regRaw = readCell(cells, 0);
-          const name = readCell(cells, 1);
-          const pct = readCell(cells, 2);
-
-          if (!name) continue;
-
-          const dayMarks = {};
-          Object.keys(activeDateColumns).forEach(dayStr => {
-            const d = Number(dayStr);
-            const colIdx = activeDateColumns[d];
-            dayMarks[d] = readCell(cells, colIdx);
-          });
-
-          parsedStudents.push({
-            name: name,
-            maskedReg: maskRegNumber(regRaw),
-            last4: regRaw.replace(/\D/g, '').slice(-4),
-            percentage: pct,
-            days: dayMarks
-          });
-        }
-
-        allStudents = parsedStudents;
-        filteredStudents = parsedStudents;
+        allStudents = data.students;
+        filteredStudents = data.students;
         renderAttendanceTable(filteredStudents);
       } catch (err) {
         monthBadge.textContent = 'Attendance Report';
@@ -749,7 +677,7 @@
 
     function loadAttendanceData() {
       const script = document.createElement('script');
-      script.src = `https://docs.google.com/spreadsheets/d/${ATTENDANCE_SHEET_ID}/gviz/tq?sheet=Monthly%20Report&headers=0&tqx=responseHandler:handleAttendanceSheet`;
+      script.src = `${API_URL}?action=attendance&callback=handleAttendanceResponse`;
       script.async = true;
       script.onerror = () => {
         document.querySelector('#monthYearBadge span').textContent = 'Attendance Report';
@@ -765,7 +693,7 @@
         filteredStudents = allStudents;
       } else {
         filteredStudents = allStudents.filter(st =>
-          st.name.toLowerCase().includes(q) || st.last4.includes(q)
+          st.name.toLowerCase().includes(q) || String(st.last4 || '').includes(q)
         );
       }
       renderAttendanceTable(filteredStudents);
