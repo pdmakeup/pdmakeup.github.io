@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <style>
     :root {
@@ -44,6 +43,7 @@
     body { line-height: 1.5; overflow-x: hidden; position: relative; }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
+    .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
     /* Offset so sticky navbar never hides target sections */
     #book, #results, #gallery, #artists, #studio, #about, #contact {
@@ -70,10 +70,10 @@
       opacity: 0.07;
     }
 
-    .bar, #cb, .nav, main.w, .foot { position: relative; z-index: 1; }
+    .bar, .nav, main.w, .foot { position: relative; z-index: 1; }
     .w { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 
-    /* Top Bar & Closed Alert */
+    /* Top Bar */
     .bar {
       background: rgba(255, 255, 255, 0.94);
       border-bottom: 1px solid var(--b);
@@ -92,7 +92,6 @@
       transition: all 0.2s;
     }
     .sc:hover { background: var(--m); color: #fff; transform: translateY(-2px); }
-    #cb { background: var(--m); color: #fff; text-align: center; padding: 10px 16px; font-weight: 600; font-size: 14px; }
 
     /* Sticky Navbar */
     .nav {
@@ -350,7 +349,59 @@
     .fg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
     .fg label { font-size: 13px; font-weight: 600; display: block; }
     .fg input, .fg select { width: 100%; margin-top: 4px; padding: 12px; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 14px; font: inherit; background: #fff; }
+    .time-hint { display: block; font-size: 12px; font-weight: 500; color: var(--t2); margin-top: 5px; }
     #bm { color: var(--m); font-weight: 600; margin-top: 10px; font-size: 14px; }
+
+    /* Booking Confirmation Modal */
+    .bk-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(10, 10, 12, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .bk-modal.on { display: flex; }
+    .bk-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 26px 24px;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--b);
+    }
+    .bk-card h3 {
+      font-size: 20px;
+      color: var(--m);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .bk-list {
+      background: var(--sub-bg);
+      border: 1px solid var(--b);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .bk-list div { line-height: 1.4; }
+    .bk-list b { color: var(--t); margin-right: 4px; }
+    .bk-acts {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
 
     /* About */
     .ab { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: center; }
@@ -393,7 +444,25 @@
       display: inline-flex; align-items: center; justify-content: center; color: #fff; transition: all 0.2s;
     }
     .so a:hover { background: var(--g); color: var(--md); transform: translateY(-2px); text-decoration: none; }
-    .fb { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 18px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+    .fb { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 18px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+    .admin-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      transition: all 0.2s;
+    }
+    .admin-link:hover {
+      background: var(--g);
+      color: var(--md);
+      border-color: var(--g);
+      text-decoration: none !important;
+    }
 
     .fw { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4); }
     #lb2 { position: fixed; inset: 0; z-index: 2000; background: rgba(10, 10, 12, 0.88); display: none; align-items: center; justify-content: center; padding: 18px; }
@@ -447,10 +516,57 @@
         margin-bottom: 2px;
       }
     }
-    @media (max-width: 480px) { .pods { grid-template-columns: 1fr; } .fg { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .pods { gap: 8px; }
+      .pd { padding: 12px 6px; }
+      .pn { width: 32px; height: 32px; font-size: 14px; }
+      .pd strong { font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
+      .pd small { font-size: 10px; }
+      .pd span { display: none; }
+    }
+    @media (max-width: 480px) { .fg { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+
+  <!-- Hidden Inline SVG Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></symbol>
+    <symbol id="i-credit-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
+    <symbol id="i-file-check-2" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="m3 15 2 2 4-4"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+    <symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12"/><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"/><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"/></symbol>
+    <symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08v0c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+    <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  </svg>
 
   <!-- Fixed 7% Center Watermark Logo -->
   <div class="page-watermark" aria-hidden="true">
@@ -465,10 +581,6 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           New Market, Biharigarh, Chhutmalpur, Saharanpur, UP 247662
         </a>
-        <span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <b id="st2" style="font-weight:600">Open daily, 9:00 AM to 8:00 PM</b>
-        </span>
       </div>
 
       <div class="top-socials">
@@ -490,7 +602,6 @@
       </div>
     </div>
   </div>
-  <div id="cb" hidden></div>
 
   <!-- Sticky Navbar -->
   <header class="nav">
@@ -507,30 +618,30 @@
         <li><a href="#gallery">Gallery</a></li>
 
         <li class="dd">
-          <button id="ddb">Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <button id="ddb">Student <svg class="ic" style="width:15px;height:15px;"><use href="#i-chevron-down"/></svg></button>
           <div class="dd-box">
             <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener">
-              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--m);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-user-plus"/></svg>
               <span>Academy Registration</span>
             </a>
             <a href="attendance.html">
-              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--m);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-calendar-check"/></svg>
               <span>Attendance</span>
             </a>
-            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;">
-              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--m);"></i>
+            <a href="checkfees.html">
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-credit-card"/></svg>
               <span>Check Fees</span>
             </a>
             <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener">
-              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--m);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-file-check-2"/></svg>
               <span>Monthly Test</span>
             </a>
             <a href="#results">
-              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--m);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-trophy"/></svg>
               <span>Monthly Star Performers</span>
             </a>
             <a href="verification.html">
-              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--m);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-shield-check"/></svg>
               <span>Student Verification</span>
             </a>
           </div>
@@ -543,18 +654,18 @@
         <!-- Live Service & Academy Search Box -->
         <div class="sr-wrap" id="srWrap">
           <div class="sr-pill">
-            <i data-lucide="search" style="width:14px;height:14px;color:var(--t2);flex-shrink:0;"></i>
+            <svg class="ic" style="width:14px;height:14px;color:var(--t2);flex-shrink:0;"><use href="#i-search"/></svg>
             <input type="text" id="srIn" placeholder="Search service / course..." autocomplete="off" />
           </div>
           <div class="sr-drop" id="srDrop"></div>
         </div>
 
         <a href="tel:+919068085233" class="btn">
-          <i data-lucide="phone" style="width:15px;height:15px;"></i>
+          <svg class="ic" style="width:15px;height:15px;"><use href="#i-phone"/></svg>
           <span>Call Now</span>
         </a>
         <button id="mb" aria-label="Menu" aria-expanded="false">
-          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+          <svg class="ic" style="width:20px;height:20px;"><use href="#i-menu"/></svg>
         </button>
       </div>
     </div>
@@ -576,7 +687,7 @@
         <div class="acts">
           <a href="#book" class="btn">Book Parlour Service</a>
           <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn o">
-            <i data-lucide="graduation-cap" style="width:16px;height:16px;"></i> Join Academy
+            <svg class="ic" style="width:16px;height:16px;"><use href="#i-graduation-cap"/></svg> Join Academy
           </a>
         </div>
       </div>
@@ -584,12 +695,12 @@
 
     <!-- 6-Card Student & Quick Strip -->
     <nav class="q" aria-label="Quick links">
-      <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener"><span class="q-ic"><i data-lucide="graduation-cap" style="width:18px;height:18px;"></i></span>Academy Registration</a>
-      <a href="attendance.html"><span class="q-ic"><i data-lucide="calendar-check" style="width:18px;height:18px;"></i></span>Attendance</a>
-      <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;"><span class="q-ic"><i data-lucide="credit-card" style="width:18px;height:18px;"></i></span>Check Fees</a>
-      <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener"><span class="q-ic"><i data-lucide="clipboard-check" style="width:18px;height:18px;"></i></span>Monthly Test</a>
-      <a href="#results"><span class="q-ic"><i data-lucide="trophy" style="width:18px;height:18px;"></i></span>Star Performers</a>
-      <a href="verification.html"><span class="q-ic"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></span>Student Verification</a>
+      <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener"><span class="q-ic"><svg class="ic" style="width:18px;height:18px;"><use href="#i-graduation-cap"/></svg></span>Academy Registration</a>
+      <a href="attendance.html"><span class="q-ic"><svg class="ic" style="width:18px;height:18px;"><use href="#i-calendar-check"/></svg></span>Attendance</a>
+      <a href="checkfees.html"><span class="q-ic"><svg class="ic" style="width:18px;height:18px;"><use href="#i-credit-card"/></svg></span>Check Fees</a>
+      <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener"><span class="q-ic"><svg class="ic" style="width:18px;height:18px;"><use href="#i-clipboard-check"/></svg></span>Monthly Test</a>
+      <a href="#results"><span class="q-ic"><svg class="ic" style="width:18px;height:18px;"><use href="#i-trophy"/></svg></span>Star Performers</a>
+      <a href="verification.html"><span class="q-ic"><svg class="ic" style="width:18px;height:18px;"><use href="#i-shield-check"/></svg></span>Student Verification</a>
     </nav>
 
     <!-- Services & Academy Courses -->
@@ -600,19 +711,19 @@
             <h2>Beauty Parlour Services</h2>
             <p class="sub">Luxury salon care for every occasion</p>
           </div>
-          <a href="services.html" class="pill-lk">All Services <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          <a href="services.html" class="pill-lk">All Services <svg class="ic" style="width:14px;height:14px;"><use href="#i-arrow-right"/></svg></a>
         </div>
         <div class="mini-grid">
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="crown" style="width:19px;height:19px;"></i></div><span>Bridal Makeup</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="sparkles" style="width:19px;height:19px;"></i></div><span>Party Makeup</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="scissors" style="width:19px;height:19px;"></i></div><span>Hair Styling</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="droplets" style="width:19px;height:19px;"></i></div><span>Hair Botox &amp; Keratin</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="gem" style="width:19px;height:19px;"></i></div><span>Nail Extensions</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="sun" style="width:19px;height:19px;"></i></div><span>Hydra Facial</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="flower-2" style="width:19px;height:19px;"></i></div><span>Bridal Mehndi</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="heart-handshake" style="width:19px;height:19px;"></i></div><span>Pre-Bridal Package</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="shield-check" style="width:19px;height:19px;"></i></div><span>Skin Therapy</span></div>
-          <a href="services.html" class="mini-tile" style="background:var(--ms);"><div class="mini-ic" style="background:#fff;"><i data-lucide="grid" style="width:19px;height:19px;"></i></div><span style="color:var(--m);">More Services</span></a>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-crown"/></svg></div><span>Bridal Makeup</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-sparkles"/></svg></div><span>Party Makeup</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-scissors"/></svg></div><span>Hair Styling</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-droplets"/></svg></div><span>Hair Botox &amp; Keratin</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-gem"/></svg></div><span>Nail Extensions</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-sun"/></svg></div><span>Hydra Facial</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-flower-2"/></svg></div><span>Bridal Mehndi</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-heart-handshake"/></svg></div><span>Pre-Bridal Package</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-shield-check"/></svg></div><span>Skin Therapy</span></div>
+          <a href="services.html" class="mini-tile" style="background:var(--ms);"><div class="mini-ic" style="background:#fff;"><svg class="ic" style="width:19px;height:19px;"><use href="#i-grid"/></svg></div><span style="color:var(--m);">More Services</span></a>
         </div>
       </div>
 
@@ -622,19 +733,19 @@
             <h2>Makeup Academy Courses</h2>
             <p class="sub">Certified hands-on training for aspiring artists</p>
           </div>
-          <a href="courses.html" class="pill-lk">All Courses <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          <a href="courses.html" class="pill-lk">All Courses <svg class="ic" style="width:14px;height:14px;"><use href="#i-arrow-right"/></svg></a>
         </div>
         <div class="mini-grid">
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="award" style="width:19px;height:19px;"></i></div><span>Bridal Makeup</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="palette" style="width:19px;height:19px;"></i></div><span>HD &amp; Airbrush</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="gem" style="width:19px;height:19px;"></i></div><span>Nail Art Mastery</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="flask-conical" style="width:19px;height:19px;"></i></div><span>Hair Chemical</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="leaf" style="width:19px;height:19px;"></i></div><span>Skin &amp; Aesthetics</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="flower-2" style="width:19px;height:19px;"></i></div><span>Mehndi Artistry</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="shirt" style="width:19px;height:19px;"></i></div><span>Saree Draping</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="sparkles" style="width:19px;height:19px;"></i></div><span>Hydra Facial Tech</span></div>
-          <div class="mini-tile"><div class="mini-ic"><i data-lucide="scissors" style="width:19px;height:19px;"></i></div><span>Pro Hair Cutting</span></div>
-          <a href="courses.html" class="mini-tile" style="background:var(--ms);"><div class="mini-ic" style="background:#fff;"><i data-lucide="book-open" style="width:19px;height:19px;"></i></div><span style="color:var(--m);">All Courses</span></a>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-award"/></svg></div><span>Bridal Makeup</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-palette"/></svg></div><span>HD &amp; Airbrush</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-gem"/></svg></div><span>Nail Art Mastery</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-flask-conical"/></svg></div><span>Hair Chemical</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-leaf"/></svg></div><span>Skin &amp; Aesthetics</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-flower-2"/></svg></div><span>Mehndi Artistry</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-shirt"/></svg></div><span>Saree Draping</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-sparkles"/></svg></div><span>Hydra Facial Tech</span></div>
+          <div class="mini-tile"><div class="mini-ic"><svg class="ic" style="width:19px;height:19px;"><use href="#i-scissors"/></svg></div><span>Pro Hair Cutting</span></div>
+          <a href="courses.html" class="mini-tile" style="background:var(--ms);"><div class="mini-ic" style="background:#fff;"><svg class="ic" style="width:19px;height:19px;"><use href="#i-book-open"/></svg></div><span style="color:var(--m);">All Courses</span></a>
         </div>
       </div>
     </section>
@@ -644,9 +755,9 @@
       <h2>All-Time Best Artists</h2>
       <p class="sub" style="margin-bottom:18px;">Our lead educator and top-performing academy artists</p>
       <div class="cw">
-        <button class="ar l" aria-label="Previous"><i data-lucide="chevron-left" style="width:19px;height:19px;"></i></button>
+        <button class="ar l" aria-label="Previous"><svg class="ic" style="width:19px;height:19px;"><use href="#i-chevron-left"/></svg></button>
         <div class="tr" id="t1"></div>
-        <button class="ar r" aria-label="Next"><i data-lucide="chevron-right" style="width:19px;height:19px;"></i></button>
+        <button class="ar r" aria-label="Next"><svg class="ic" style="width:19px;height:19px;"><use href="#i-chevron-right"/></svg></button>
       </div>
     </section>
 
@@ -655,9 +766,9 @@
       <h2>Our Studio &amp; Luxury Equipment</h2>
       <p class="sub" style="margin-bottom:18px;">Modern beauty technology and hygienic care suites. Tap a card to read more.</p>
       <div class="cw">
-        <button class="ar l" aria-label="Previous"><i data-lucide="chevron-left" style="width:19px;height:19px;"></i></button>
+        <button class="ar l" aria-label="Previous"><svg class="ic" style="width:19px;height:19px;"><use href="#i-chevron-left"/></svg></button>
         <div class="tr" id="t2"></div>
-        <button class="ar r" aria-label="Next"><i data-lucide="chevron-right" style="width:19px;height:19px;"></i></button>
+        <button class="ar r" aria-label="Next"><svg class="ic" style="width:19px;height:19px;"><use href="#i-chevron-right"/></svg></button>
       </div>
       <div class="dr" id="dr"></div>
     </section>
@@ -670,8 +781,8 @@
           <p class="sub" style="margin-bottom:0">Top 10 performers from our latest monthly evaluation</p>
         </div>
         <div class="mt">
-          <span><i data-lucide="award" style="width:14px;height:14px;"></i> <b id="tn" style="font-weight:600">Loading...</b></span>
-          <span><i data-lucide="calendar" style="width:14px;height:14px;"></i> <b id="td" style="font-weight:600">--</b></span>
+          <span><svg class="ic" style="width:14px;height:14px;"><use href="#i-award"/></svg> <b id="tn" style="font-weight:600">Loading...</b></span>
+          <span><svg class="ic" style="width:14px;height:14px;"><use href="#i-calendar"/></svg> <b id="td" style="font-weight:600">--</b></span>
         </div>
       </div>
       <div id="lb"><div class="em">Loading latest monthly rankings...</div></div>
@@ -688,7 +799,7 @@
           <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="pill-lk">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
             <span>Instagram</span>
-            <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
+            <svg class="ic" style="width:14px;height:14px;"><use href="#i-arrow-up-right"/></svg>
           </a>
         </div>
         <div class="gt" id="gt"></div>
@@ -700,9 +811,9 @@
           <p class="sub">Experiences from our academy learners</p>
         </div>
         <div class="cw">
-          <button class="ar l" aria-label="Previous"><i data-lucide="chevron-left" style="width:19px;height:19px;"></i></button>
+          <button class="ar l" aria-label="Previous"><svg class="ic" style="width:19px;height:19px;"><use href="#i-chevron-left"/></svg></button>
           <div class="tr" id="t3"></div>
-          <button class="ar r" aria-label="Next"><i data-lucide="chevron-right" style="width:19px;height:19px;"></i></button>
+          <button class="ar r" aria-label="Next"><svg class="ic" style="width:19px;height:19px;"><use href="#i-chevron-right"/></svg></button>
         </div>
       </div>
     </section>
@@ -731,10 +842,13 @@
             </select>
           </label>
           <label>Preferred date<input type="date" id="bd" required /></label>
-          <label>Preferred time<input type="time" id="bt" min="09:00" max="20:00" required /></label>
+          <label>Preferred time
+            <input type="time" id="bt" min="10:00" max="19:00" required />
+            <span class="time-hint">Bookings: 10 AM to 7 PM</span>
+          </label>
         </div>
         <button class="btn wa" type="submit">
-          <i data-lucide="message-circle" style="width:17px;height:17px;"></i> Send on WhatsApp
+          <svg class="ic" style="width:17px;height:17px;"><use href="#i-message-circle"/></svg> Send on WhatsApp
         </button>
         <p id="bm" role="status"></p>
       </form>
@@ -755,14 +869,14 @@
         <span class="bd" style="margin-bottom:8px;">About Us</span>
         <h2>About PD International Makeup Academy</h2>
         <p>Located in Biharigarh, Saharanpur, we blend a luxury client beauty studio with certified professional education. Founded by <b>Preeti Dhiman</b> (Founder &amp; Lead Makeup Artist) and expanded with <b>Shubham Kabeer</b> (Co-Founder &amp; Managing Director).</p>
-        <a href="about.html" class="btn">Read More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+        <a href="about.html" class="btn">Read More <svg class="ic" style="width:15px;height:15px;"><use href="#i-arrow-right"/></svg></a>
       </div>
     </section>
 
     <!-- Sleek Action Strip Below About -->
     <section class="action-strip" aria-label="Quick Action Bar">
       <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn o">
-        <i data-lucide="graduation-cap" style="width:16px;height:16px;"></i> Join Academy
+        <svg class="ic" style="width:16px;height:16px;"><use href="#i-graduation-cap"/></svg> Join Academy
       </a>
       <div class="strip-title">PD International Makeup Academy</div>
       <a href="#book" class="btn">Book Service</a>
@@ -770,12 +884,31 @@
 
   </main>
 
+  <!-- Booking Confirmation Modal -->
+  <div id="bkModal" class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <div class="bk-card">
+      <h3 id="bkTitle">Please confirm your booking</h3>
+      <div class="bk-list">
+        <div><b>Name:</b> <span id="cfmName"></span></div>
+        <div><b>Service:</b> <span id="cfmService"></span></div>
+        <div><b>Date:</b> <span id="cfmDate"></span></div>
+        <div><b>Time:</b> <span id="cfmTime"></span></div>
+      </div>
+      <div class="bk-acts">
+        <button type="button" id="bkEdit" class="btn o">Edit</button>
+        <a id="bkConfirm" href="#" target="_blank" rel="noopener" class="btn wa">
+          <svg class="ic" style="width:16px;height:16px;"><use href="#i-message-circle"/></svg> Confirm &amp; Send on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox Modal -->
   <div id="lb2"><img id="lbi" alt="Gallery preview" /></div>
 
   <!-- Floating Bottom-Right WhatsApp -->
   <a class="fw" href="https://wa.me/919068085233?text=Hello%20PD%20International%20Makeup%20Academy%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" aria-label="WhatsApp">
-    <i data-lucide="message-circle" style="width:25px;height:25px;"></i>
+    <svg class="ic" style="width:25px;height:25px;"><use href="#i-message-circle"/></svg>
   </a>
 
   <!-- Footer -->
@@ -814,11 +947,10 @@
           </ul>
         </div>
         <div>
-          <h4>Contact &amp; Timing</h4>
+          <h4>Contact</h4>
           <ul>
             <li><a href="tel:+919068085233">+91 90680 85233</a></li>
             <li><a href="mailto:pdinternationalmakeup@gmail.com">pdinternationalmakeup@gmail.com</a></li>
-            <li>Open daily: 9:00 AM to 8:00 PM</li>
           </ul>
         </div>
         <div>
@@ -828,7 +960,7 @@
       </div>
       <div class="fb">
         <span>&copy; 2026 PD International Makeup Academy. All Rights Reserved.</span>
-        <a href="admin.html">Admin</a>
+        <a href="admin.html" class="admin-link"><svg class="ic" style="width:14px;height:14px"><use href="#i-lock"/></svg> Admin</a>
       </div>
     </div>
   </footer>
@@ -1012,55 +1144,150 @@
       ['Prince Saini', '', 'Professional infrastructure, updated beauty machines, and structured modules make PD International stand out from every other institute.'],
       ['Vandana', '', 'Every session builds real confidence. I am proud to be trained at PD International Makeup Academy.']
     ];
-    car('t3', rev, r => `<div class="rv">${r[1] ? `<img src="${r[1]}" alt="${r[0]}" loading="lazy">` : `<div class="rv-av"><i data-lucide="user" style="width:26px;height:26px;"></i></div>`}<div><p>“${r[2]}”</p><strong>— ${r[0]}</strong><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>`, 4200);
+    car('t3', rev, r => `<div class="rv">${r[1] ? `<img src="${r[1]}" alt="${r[0]}" loading="lazy">` : `<div class="rv-av"><svg class="ic" style="width:26px;height:26px;"><use href="#i-user"/></svg></div>`}<div><p>“${r[2]}”</p><strong>— ${r[0]}</strong><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>`, 4200);
 
-    // Outside Tap Close
+    // Outside Tap & Escape Key Close
+    const closeBkModal = () => $('bkModal').classList.remove('on');
     document.addEventListener('click', e => {
       if (!e.target.closest('.dd')) document.querySelector('.dd').classList.remove('open');
       if (!e.target.closest('.nav')) $('menu').classList.remove('on');
       if (!e.target.closest('#srWrap')) $('srDrop').classList.remove('on');
       if (!e.target.closest('#studio')) { $('dr').classList.remove('on'); act = -1; document.querySelectorAll('#t2 .s').forEach(x => x.classList.remove('s')); }
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('lb2').classList.remove('on'); $('menu').classList.remove('on'); $('srDrop').classList.remove('on'); } });
+    $('bkModal').addEventListener('click', e => { if (e.target === $('bkModal')) closeBkModal(); });
+    $('bkEdit').addEventListener('click', closeBkModal);
+    $('bkConfirm').addEventListener('click', () => setTimeout(closeBkModal, 50));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        $('lb2').classList.remove('on');
+        $('menu').classList.remove('on');
+        $('srDrop').classList.remove('on');
+        closeBkModal();
+      }
+    });
 
-    // Dates, Closed Days & WhatsApp Booking
+    // India Time (Asia/Kolkata) Pre-fill & Booking Confirmation Popup
     const pad = n => String(n).padStart(2, '0');
-    const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
-    $('bd').min = today();
-    const STATUS_URL = '';
-    let closed = [];
-    if (STATUS_URL) fetch(STATUS_URL + '?action=closed').then(r => r.json()).then(j => {
-      closed = j.dates || [];
-      if (closed.includes(today())) { $('st2').textContent = 'Closed today'; $('cb').hidden = false; $('cb').textContent = j.note || 'We are closed today. We will be back tomorrow at 9:00 AM.'; }
-    }).catch(() => {});
+    function getIndiaNow() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach(p => { if (p.type !== 'literal') map[p.type] = +p.value; });
+      return map;
+    }
+
+    function addDaysToYMD(y, m, d, offset) {
+      const dt = new Date(Date.UTC(y, m - 1, d + offset));
+      return dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
+    }
+
+    (function initBookingSlot() {
+      const now = getIndiaNow();
+      const todayStr = addDaysToYMD(now.year, now.month, now.day, 0);
+      $('bd').min = todayStr;
+
+      const nowMin = now.hour * 60 + now.minute;
+      let target = Math.ceil((nowMin + 180) / 30) * 30;
+      let dayOffset = 0;
+
+      if (target >= 1440) {
+        target -= 1440;
+        dayOffset = 1;
+      }
+
+      if (target < 600) {
+        target = 600;
+      } else if (target > 1140) {
+        target = 600;
+        dayOffset += 1;
+      }
+
+      $('bd').value = addDaysToYMD(now.year, now.month, now.day, dayOffset);
+      $('bt').value = pad(Math.floor(target / 60)) + ':' + pad(target % 60);
+    })();
 
     $('bf').onsubmit = e => {
       e.preventDefault();
       const n = $('bn').value.trim(), s = $('bs').value, d = $('bd').value, t = $('bt').value, m = $('bm');
-      if (closed.includes(d)) { m.textContent = 'Sorry, we are closed on that date. Please choose another date.'; return; }
-      if (t < '09:00' || t > '20:00') { m.textContent = 'Please choose a time between 9:00 AM and 8:00 PM.'; return; }
+      if (!n) { m.textContent = 'Please enter your name.'; return; }
+      if (t < '10:00' || t > '19:00') {
+        m.textContent = 'Please choose a time between 10:00 AM and 7:00 PM.';
+        return;
+      }
+
+      const now = getIndiaNow();
+      const indiaToday = addDaysToYMD(now.year, now.month, now.day, 0);
+      const selectedMin = (+t.slice(0, 2)) * 60 + (+t.slice(3, 5));
+      const currentIndiaMin = now.hour * 60 + now.minute;
+
+      if (d === indiaToday && selectedMin <= currentIndiaMin) {
+        m.textContent = 'Please choose a time later than the current time.';
+        return;
+      }
+
       m.textContent = '';
-      const ds = new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-      const h = +t.slice(0, 2), ts = ((h + 11) % 12 + 1) + ':' + t.slice(3) + (h < 12 ? ' AM' : ' PM');
+
+      const [yy, mm, dd] = d.split('-').map(Number);
+      const ds = new Date(yy, mm - 1, dd).toLocaleDateString('en-IN', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      const h = +t.slice(0, 2);
+      const ts = ((h + 11) % 12 + 1) + ':' + t.slice(3) + (h < 12 ? ' AM' : ' PM');
+
+      $('cfmName').textContent = n;
+      $('cfmService').textContent = s;
+      $('cfmDate').textContent = ds;
+      $('cfmTime').textContent = ts;
+
       const msg = `Hello PD International, I am ${n}. I would like to book ${s} on ${ds} at ${ts}. Please confirm availability.`;
-      window.open('https://wa.me/919068085233?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      $('bkConfirm').href = 'https://wa.me/919068085233?text=' + encodeURIComponent(msg);
+
+      $('bkModal').classList.add('on');
     };
 
     // Leaderboard via Secure Apps Script Backend
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const isToday = s => { const d = new Date(String(s).replace(/,/g, '').trim()); return !isNaN(d) && d.toDateString() === new Date().toDateString(); };
-    const lbFail = () => { $('tn').textContent = 'Monthly Assessment'; $('td').textContent = 'Schedule'; $('lb').innerHTML = '<div class="em">Rankings could not be loaded right now. Please try again shortly.</div>'; };
+    let lbDone = false;
+    const lbFail = () => {
+      if (lbDone) return;
+      lbDone = true;
+      $('tn').textContent = 'Monthly Assessment';
+      $('td').textContent = 'Schedule';
+      $('lb').innerHTML = '<div class="em">Rankings could not be loaded right now. Please try again shortly.</div>';
+    };
+    const lbTimer = setTimeout(lbFail, 12000);
 
     window.handleResultResponse = function (data) {
+      clearTimeout(lbTimer);
+      if (lbDone) return;
       try {
         if (!data || !data.ok) throw 0;
         const name = data.testName || 'Monthly Assessment';
         const date = data.testDate || '';
         $('tn').textContent = name;
         $('td').textContent = date || 'Latest Assessment';
-        if (isToday(date)) { $('lb').innerHTML = '<div class="em">Today’s evaluation is in progress. Results will be published tomorrow.</div>'; return; }
+        if (isToday(date)) {
+          lbDone = true;
+          $('lb').innerHTML = '<div class="em">Today’s evaluation is in progress. Results will be published tomorrow.</div>';
+          return;
+        }
         const top = Array.isArray(data.top) ? data.top.slice(0, 10) : [];
-        if (!top.length) { $('lb').innerHTML = '<div class="em">Upcoming monthly rankings will be announced soon.</div>'; return; }
+        if (!top.length) {
+          lbDone = true;
+          $('lb').innerHTML = '<div class="em">Upcoming monthly rankings will be announced soon.</div>';
+          return;
+        }
         const pod = top.slice(0, 3).map((s, i) => `<div class="pd p${i + 1}"><b class="pn">${i + 1}</b><span>Rank ${i + 1}</span><strong>${esc(s.name)}</strong><small>${esc(s.maskedReg)}</small></div>`).join('');
         const rest = top.slice(3).map((s, i) => `
           <div class="rr">
@@ -1074,6 +1301,7 @@
             <span class="rank-tag">Rank ${i + 4}</span>
           </div>
         `).join('');
+        lbDone = true;
         $('lb').innerHTML = `<div class="pods">${pod}</div><div class="rest">${rest}</div>`;
       } catch (e) { lbFail(); }
     };
@@ -1083,8 +1311,6 @@
     sc.onerror = lbFail;
     sc.src = `${API_URL}?action=result&callback=handleResultResponse`;
     document.body.appendChild(sc);
-
-    window.addEventListener('load', () => { if (window.lucide) window.lucide.createIcons(); }, { once: true });
   </script>
 </body>
 </html>
