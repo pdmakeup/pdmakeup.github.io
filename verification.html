@@ -383,7 +383,7 @@
         <li><a href="about.html" class="nav-link">About Us</a></li>
         <li><a href="services.html" class="nav-link">Services</a></li>
         <li><a href="courses.html" class="nav-link">Courses</a></li>
-        <li><a href="index.html#artists" class="nav-link">Best Artists</a></li>
+        <li><a href="branches.html" class="nav-link">Our Branches</a></li>
         <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
 
         <li class="dropdown">
@@ -504,10 +504,9 @@
       document.getElementById('navLinks').classList.toggle('active');
     });
 
-    const CERT_SHEET_ID = '1iDaZU2sJ470o-VTVOTo9U7gSXN9xzwIM30p92JexVuk';
-    let studentRecordsMap = null;
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyTLeMDeqAayekqWg6cO4vrLmEp5BAtDLMz9I4zEA8213Ro0o6o-FcMwuLrem7Ms0wH/exec';
     let isLoadingData = false;
-    let pendingQuery = null;
+    let lastQueriedReg = '';
 
     window.addEventListener('load', () => {
       if (window.lucide) window.lucide.createIcons();
@@ -516,98 +515,6 @@
     const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
-
-    const readCell = (cells, index) => {
-      const cell = cells[index];
-      if (!cell) return '';
-      const val = (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '')
-        ? cell.f : cell.v;
-      return val === null || val === undefined ? '' : String(val).trim();
-    };
-
-    const formatRegNumber = (raw) => {
-      const digits = raw.replace(/\s+/g, '');
-      if (/^\d{12}$/.test(digits)) {
-        return digits.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3');
-      }
-      return raw.trim();
-    };
-
-    const cleanParlourName = (val) => val.replace(/^\d+\.\s*/, '').trim();
-
-    window.handleCertificateSheet = function(response) {
-      isLoadingData = false;
-      const btn = document.getElementById('verifyBtn');
-      btn.disabled = false;
-      btn.innerHTML = `<span>Verify Record</span><i data-lucide="arrow-right" style="width:17px;height:17px;"></i>`;
-      if (window.lucide) window.lucide.createIcons();
-
-      try {
-        if (!response || !response.table || !response.table.rows) {
-          throw new Error('Unable to read sheet');
-        }
-
-        const map = {};
-        response.table.rows.forEach(row => {
-          const cells = row.c || [];
-          const regRaw = readCell(cells, 0);
-          const fullName = readCell(cells, 1);
-          const guardian = readCell(cells, 2);
-          const course = readCell(cells, 3);
-          const parlour = readCell(cells, 4);
-          const grade = readCell(cells, 6);
-          const certStatus = readCell(cells, 11);
-
-          const cleanKey = regRaw.replace(/\s+/g, '').toLowerCase();
-          if (!cleanKey || cleanKey === 'registrationnumber' || !fullName) return;
-
-          map[cleanKey] = {
-            regFormatted: formatRegNumber(regRaw),
-            name: fullName,
-            guardian: guardian || '—',
-            course: course || '—',
-            parlour: cleanParlourName(parlour) || 'PD International Makeup Academy',
-            grade: grade,
-            rawStatus: certStatus
-          };
-        });
-
-        studentRecordsMap = map;
-        if (pendingQuery !== null) {
-          const q = pendingQuery;
-          pendingQuery = null;
-          renderVerificationResult(q);
-        }
-      } catch (err) {
-        showErrorState('Could not connect to the academy database right now. Please try again in a moment.');
-      }
-    };
-
-    function fetchSheetRecords(callbackQuery) {
-      pendingQuery = callbackQuery;
-      if (isLoadingData) return;
-      isLoadingData = true;
-
-      const btn = document.getElementById('verifyBtn');
-      btn.disabled = true;
-      btn.innerHTML = `<span>Checking Database...</span>`;
-
-      const oldScript = document.getElementById('certSheetScript');
-      if (oldScript) oldScript.remove();
-
-      const script = document.createElement('script');
-      script.id = 'certSheetScript';
-      script.src = `https://docs.google.com/spreadsheets/d/${CERT_SHEET_ID}/gviz/tq?sheet=Sheet1&headers=1&tqx=responseHandler:handleCertificateSheet`;
-      script.async = true;
-      script.onerror = () => {
-        isLoadingData = false;
-        btn.disabled = false;
-        btn.innerHTML = `<span>Verify Record</span><i data-lucide="arrow-right" style="width:17px;height:17px;"></i>`;
-        if (window.lucide) window.lucide.createIcons();
-        showErrorState('Network error while checking database. Please check your internet connection.');
-      };
-      document.body.appendChild(script);
-    }
 
     function getStatusConfig(record) {
       const s = (record.rawStatus || '').toLowerCase();
@@ -701,15 +608,7 @@
       resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function renderVerificationResult(rawInput) {
-      const cleanKey = rawInput.replace(/\s+/g, '').toLowerCase();
-      const record = studentRecordsMap ? studentRecordsMap[cleanKey] : null;
-
-      if (!record) {
-        showErrorState(`No student or certificate record matched registration number <strong>${escapeHTML(rawInput)}</strong>.`);
-        return;
-      }
-
+    function renderVerificationRecord(record) {
       const cfg = getStatusConfig(record);
       const resultCard = document.getElementById('resultCard');
       const resultTopPill = document.getElementById('resultTopPill');
@@ -769,11 +668,57 @@
       resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    window.handleVerifyResponse = function(data) {
+      isLoadingData = false;
+      const btn = document.getElementById('verifyBtn');
+      btn.disabled = false;
+      btn.innerHTML = `<span>Verify Record</span><i data-lucide="arrow-right" style="width:17px;height:17px;"></i>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      if (!data || !data.ok) {
+        showErrorState('Could not connect to the academy database right now. Please try again in a moment.');
+        return;
+      }
+
+      if (!data.found || !data.record) {
+        showErrorState(`No student or certificate record matched registration number <strong>${escapeHTML(lastQueriedReg)}</strong>.`);
+        return;
+      }
+
+      renderVerificationRecord(data.record);
+    };
+
+    function verifyRecordOnline(rawInput) {
+      if (isLoadingData) return;
+      isLoadingData = true;
+      lastQueriedReg = rawInput;
+
+      const btn = document.getElementById('verifyBtn');
+      btn.disabled = true;
+      btn.innerHTML = `<span>Checking Database...</span>`;
+
+      const oldScript = document.getElementById('verifyApiScript');
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement('script');
+      script.id = 'verifyApiScript';
+      script.src = `${API_URL}?action=verify&reg=${encodeURIComponent(rawInput)}&callback=handleVerifyResponse`;
+      script.async = true;
+      script.onerror = () => {
+        isLoadingData = false;
+        btn.disabled = false;
+        btn.innerHTML = `<span>Verify Record</span><i data-lucide="arrow-right" style="width:17px;height:17px;"></i>`;
+        if (window.lucide) window.lucide.createIcons();
+        showErrorState('Network error while checking database. Please check your internet connection.');
+      };
+      document.body.appendChild(script);
+    }
+
     document.getElementById('verifyForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const rawInput = document.getElementById('regInput').value.trim();
       if (!rawInput) return;
-      fetchSheetRecords(rawInput);
+      verifyRecordOnline(rawInput);
     });
   </script>
 </body>
