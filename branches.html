@@ -1,203 +1,481 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Branches | PD International Makeup Academy</title>
-  <link rel="icon" type="image/jpeg" href="Pdlogo2.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --m: #7a1438;
-      --md: #450a1f;
-      --ms: #f6e8ed;
-      --bg: #f6f3f5;
-      --t: #1d1d1f;
-      --t2: #6e6e73;
-      --b: rgba(0, 0, 0, 0.07);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--t);
-      line-height: 1.5;
-      position: relative;
-      min-height: 100vh;
-    }
-    a { text-decoration: none; color: inherit; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 
-    /* 7% Fixed Center Watermark */
-    .wm {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .wm img { width: min(420px, 72vw); opacity: 0.07; object-fit: contain; }
+<title>Branch Details | PD International Makeup Academy</title>
+<meta name="description" content="Explore PD International Makeup Academy and its professional beauty branches. Find contact details, timings and location information.">
 
-    .nav, .wrap { position: relative; z-index: 1; }
-    .nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--b);
-      padding: 14px 18px;
-    }
-    .nav-in {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 13.5px;
-      color: var(--m);
-      text-transform: uppercase;
-      line-height: 1.2;
-    }
-    .brand img { height: 42px; }
-    .home-btn {
-      padding: 9px 18px;
-      border-radius: 99px;
-      background: var(--ms);
-      color: var(--m);
-      font-size: 13px;
-      font-weight: 600;
-    }
+<style>
+:root {
+  --brand: #7a1438;
+  --brand-dark: #450a1f;
+  --soft: #f6e8ed;
+  --bg: #f6f3f5;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+}
 
-    .wrap {
-      max-width: 1100px;
-      margin: 30px auto;
-      padding: 0 16px;
-    }
-    .head-box {
-      text-align: center;
-      margin-bottom: 26px;
-    }
-    .head-box h1 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .head-box p { color: var(--t2); font-size: 14.5px; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .b-card {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--b);
-      border-radius: 28px;
-      padding: 26px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.045);
-    }
-    .tag {
-      display: inline-block;
-      background: var(--ms);
-      color: var(--m);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-bottom: 10px;
-    }
-    .b-card h2 { font-size: 20px; margin-bottom: 8px; }
-    .b-card p { font-size: 14px; color: var(--t2); margin-bottom: 8px; }
-    .btns {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-    .btn {
-      padding: 9px 16px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 600;
-      background: var(--m);
-      color: #fff;
-    }
-    .btn.wa { background: #25d366; }
-    .btn.map { background: var(--bg); color: var(--t); }
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+  "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
 
-    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
-  </style>
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.header {
+  background: #fff;
+  border-bottom: 2px solid var(--brand);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 1100px;
+  height: 65px;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: .2px;
+}
+
+.back-btn {
+  background: var(--soft);
+  color: var(--brand);
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.container {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.profile-card {
+  background: #fff;
+  border-radius: 28px;
+  padding: 35px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.045);
+  border: 1px solid rgba(0,0,0,.04);
+}
+
+.top-label {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--soft);
+  color: var(--brand);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  margin-bottom: 7px;
+  letter-spacing: -.6px;
+}
+
+.manager {
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.info-box {
+  background: #fbf9fa;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(0,0,0,.05);
+}
+
+.info-row {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee9eb;
+  font-size: 14px;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-icon {
+  color: var(--brand);
+  font-size: 17px;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.info-label {
+  font-weight: 700;
+}
+
+.info-value {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 21px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.call {
+  background: var(--brand);
+  color: white;
+}
+
+.whatsapp {
+  background: #25c866;
+  color: white;
+}
+
+.maps {
+  background: #f1eff0;
+  color: var(--text);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+.about-box {
+  margin-top: 28px;
+  padding-top: 23px;
+  border-top: 1px solid #eee9eb;
+}
+
+.about-box h2 {
+  font-size: 18px;
+  margin-bottom: 9px;
+}
+
+.about-box p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer strong {
+  color: var(--brand);
+}
+
+.error {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.error h2 {
+  margin-bottom: 10px;
+}
+
+@media(max-width:600px) {
+  .container {
+    margin: 20px auto;
+    padding: 0 13px;
+  }
+
+  .profile-card {
+    padding: 24px 19px;
+    border-radius: 23px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .header-inner {
+    height: 58px;
+    padding: 0 14px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .action-btn {
+    padding: 12px 10px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <div class="wm" aria-hidden="true">
-    <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg'" alt="" />
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      PD INTERNATIONAL<br>
+      MAKEUP ACADEMY
+    </a>
+
+    <a href="index.html" class="back-btn">
+      ← Back to Home
+    </a>
+  </div>
+</header>
+
+<main class="container" id="content">
+
+  <div class="profile-card" id="branch-card" hidden>
+
+    <span class="top-label" id="branch-type"></span>
+
+    <h1 id="branch-name"></h1>
+
+    <div class="manager" id="branch-manager"></div>
+
+    <div class="info-box">
+
+      <h2 class="section-title">Branch Information</h2>
+
+      <div class="info-row">
+        <span class="info-icon">⌖</span>
+        <div>
+          <div class="info-label">Address</div>
+          <div class="info-value" id="branch-address"></div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <span class="info-icon">◷</span>
+        <div>
+          <div class="info-label">Opening Hours</div>
+          <div class="info-value" id="branch-timing"></div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <span class="info-icon">☎</span>
+        <div>
+          <div class="info-label">Contact Number</div>
+          <div class="info-value" id="branch-phone"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <h2 class="section-title">Get in Touch</h2>
+
+    <div class="actions">
+
+      <a id="call-btn" class="action-btn call">
+        Call Now
+      </a>
+
+      <a id="whatsapp-btn"
+         class="action-btn whatsapp"
+         target="_blank"
+         rel="noopener noreferrer">
+        WhatsApp
+      </a>
+
+      <a id="maps-btn"
+         class="action-btn maps"
+         target="_blank"
+         rel="noopener noreferrer"
+         hidden>
+        Google Maps
+      </a>
+
+    </div>
+
+    <div class="about-box">
+      <h2>About This Branch</h2>
+      <p id="branch-about"></p>
+    </div>
+
+    <div class="footer">
+      Part of <strong>PD International Makeup Academy</strong>
+    </div>
+
   </div>
 
-  <header class="nav">
-    <div class="nav-in">
-      <a href="index.html" class="brand">
-        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg'" alt="PD Logo" />
-        <span>PD International<br>Makeup Academy</span>
-      </a>
-      <a href="index.html" class="home-btn">&larr; Back to Home</a>
-    </div>
-  </header>
+  <div class="profile-card error" id="error-card" hidden>
+    <h2>Branch Not Found</h2>
+    <p>Please check the branch link and try again.</p>
+    <br>
+    <a href="branches.html" class="action-btn call">
+      View All Branches
+    </a>
+  </div>
 
-  <main class="wrap">
-    <div class="head-box">
-      <h1>Our Branches</h1>
-      <p>Visit any of our PD International Makeup Salon &amp; Academy studios</p>
-    </div>
+</main>
 
-    <div class="grid">
-      <!-- Branch 1: Main Branch -->
-      <div class="b-card">
-        <span class="tag">Head Office &amp; Main Branch</span>
-        <h2>Biharigarh, Saharanpur</h2>
-        <p><b>Address:</b> New Market, Biharigarh, Chhutmalpur, Saharanpur, Uttar Pradesh (247662)</p>
-        <p><b>Timing:</b> Daily 9:00 AM to 8:00 PM</p>
-        <p><b>Contact:</b> +91 90680 85233</p>
-        <div class="btns">
-          <a href="tel:+919068085233" class="btn">Call Now</a>
-          <a href="https://wa.me/919068085233" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
-          <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z" target="_blank" rel="noopener" class="btn map">Google Maps</a>
-        </div>
-      </div>
+<script>
+const branches = {
 
-      <!-- Branch 2: Edit Details Below -->
-      <div class="b-card">
-        <span class="tag">Branch 2</span>
-        <h2>Branch Name / City Here</h2>
-        <p><b>Address:</b> Enter your second branch full address here</p>
-        <p><b>Timing:</b> Daily 9:00 AM to 8:00 PM</p>
-        <p><b>Contact:</b> +91 90680 85233</p>
-        <div class="btns">
-          <a href="tel:+919068085233" class="btn">Call Now</a>
-          <a href="https://wa.me/919068085233" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
-          <a href="#" target="_blank" rel="noopener" class="btn map">Google Maps</a>
-        </div>
-      </div>
+  pd: {
+    name: "PD International Makeup Academy",
+    type: "Head Office & Main Branch",
+    manager: "Founder & Lead Makeup Artist – Preeti Dhiman",
+    address: "New Market, Biharigarh, Chhutmalpur, Saharanpur, Uttar Pradesh (247662)",
+    timing: "Daily, 9:00 AM to 8:00 PM",
+    phone: "9068085233",
+    map: "New Market, Biharigarh, Chhutmalpur, Saharanpur, Uttar Pradesh 247662",
+    about: "PD International Makeup Academy is a professional beauty academy and salon dedicated to makeup artistry, beauty education and skill development. Led by Preeti Dhiman, the academy provides professional beauty services and practical learning opportunities for aspiring beauty professionals."
+  },
 
-      <!-- Branch 3: Edit Details Below (Ya hata dein agar 2 hi hain) -->
-      <div class="b-card">
-        <span class="tag">Branch 3</span>
-        <h2>Branch Name / City Here</h2>
-        <p><b>Address:</b> Enter your third branch full address here</p>
-        <p><b>Timing:</b> Daily 9:00 AM to 8:00 PM</p>
-        <p><b>Contact:</b> +91 90680 85233</p>
-        <div class="btns">
-          <a href="tel:+919068085233" class="btn">Call Now</a>
-          <a href="https://wa.me/919068085233" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
-          <a href="#" target="_blank" rel="noopener" class="btn map">Google Maps</a>
-        </div>
-      </div>
-    </div>
-  </main>
+  neelam: {
+    name: "Neelam Professional Makeover",
+    type: "Professional Branch",
+    manager: "Managed by Neelam",
+    address: "",
+    timing: "Daily, 9:00 AM to 8:00 PM",
+    phone: "9058906003",
+    map: "",
+    about: "Neelam Professional Makeover is a professional beauty studio associated with the PD network. Contact the branch directly for service information and appointments."
+  },
+
+  nishu: {
+    name: "Nishu Professional Makeover",
+    type: "Professional Branch",
+    manager: "Managed by Nishu",
+    address: "",
+    timing: "Daily, 9:00 AM to 8:00 PM",
+    phone: "9927258254",
+    map: "",
+    about: "Nishu Professional Makeover is a beauty studio associated with the PD network. Contact the branch directly for service information and appointments."
+  },
+
+  seema: {
+    name: "Seema Beauty Parlour",
+    type: "Professional Branch",
+    manager: "Managed by Seema",
+    address: "",
+    timing: "Daily, 9:00 AM to 8:00 PM",
+    phone: "9368600783",
+    map: "",
+    about: "Seema Beauty Parlour is a beauty studio associated with the PD network. Contact the branch directly for service information and appointments."
+  },
+
+  vanshika: {
+    name: "Vanshika Beauty Parlour",
+    type: "Professional Branch",
+    manager: "Managed by Kavita",
+    address: "",
+    timing: "Daily, 9:00 AM to 8:00 PM",
+    phone: "6396829653",
+    map: "",
+    about: "Vanshika Beauty Parlour is a beauty studio associated with the PD network. Contact the branch directly for service information and appointments."
+  },
+
+  anjani: {
+    name: "Professional Anjani Makeover",
+    type: "Professional Branch",
+    manager: "Managed by Anjani",
+    address: "",
+    timing: "Daily, 9:00 AM to 8:00 PM",
+    phone: "9761488827",
+    map: "",
+    about: "Professional Anjani Makeover is a beauty studio associated with the PD network. Contact the branch directly for service information and appointments."
+  }
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+const branch = branches[id];
+
+if (branch) {
+
+  document.getElementById("branch-card").hidden = false;
+
+  document.title = branch.name + " | PD International Makeup Academy";
+
+  document.getElementById("branch-type").textContent = branch.type;
+  document.getElementById("branch-name").textContent = branch.name;
+  document.getElementById("branch-manager").textContent = branch.manager;
+
+  document.getElementById("branch-address").textContent =
+    branch.address || "Location details will be updated soon.";
+
+  document.getElementById("branch-timing").textContent = branch.timing;
+  document.getElementById("branch-phone").textContent = "+91 " + branch.phone;
+  document.getElementById("branch-about").textContent = branch.about;
+
+  document.getElementById("call-btn").href = "tel:+91" + branch.phone;
+
+  document.getElementById("whatsapp-btn").href =
+    "https://wa.me/91" + branch.phone +
+    "?text=" + encodeURIComponent(
+      "Hello, I would like to know more about " + branch.name + "."
+    );
+
+  const mapsBtn = document.getElementById("maps-btn");
+
+  if (branch.map) {
+    mapsBtn.href =
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(branch.map);
+
+    mapsBtn.hidden = false;
+  }
+
+} else {
+  document.getElementById("error-card").hidden = false;
+}
+</script>
 
 </body>
 </html>
