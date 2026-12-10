@@ -61,7 +61,9 @@
     body {
       line-height: 1.5;
       overflow-x: hidden;
-      padding-bottom: 68px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       position: relative;
     }
 
@@ -75,6 +77,31 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
+    }
+
+    /* Fixed 7% Center Watermark Logo */
+    .page-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      padding: 24px;
+    }
+    .page-watermark img {
+      width: min(440px, 74vw);
+      max-height: 74vh;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.07;
+    }
+
+    .bar, .nav, .main-wrap, .foot {
+      position: relative;
+      z-index: 1;
     }
 
     .w { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
@@ -223,9 +250,29 @@
     .nr {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       position: relative;
     }
+
+    /* Bare Red/Maroon Calendar Icon Button (No circle/pill container) */
+    .cal-icon-btn {
+      background: transparent;
+      border: 0;
+      padding: 6px;
+      color: #c81e3a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.18s, transform 0.18s;
+      flex-shrink: 0;
+    }
+    .cal-icon-btn:hover,
+    .cal-icon-btn.active {
+      color: var(--m);
+      transform: scale(1.08);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -249,16 +296,6 @@
       box-shadow: 0 10px 24px rgba(122, 20, 56, 0.25);
     }
 
-    .cal-trigger-btn {
-      padding: 9px 15px;
-      font-size: 13px;
-      box-shadow: 0 6px 18px rgba(122, 20, 56, 0.18);
-    }
-    .cal-trigger-btn.active {
-      background: var(--md);
-      box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.18);
-    }
-
     #mb {
       display: none;
       background: var(--ms);
@@ -273,17 +310,17 @@
       flex-shrink: 0;
     }
 
-    /* Interactive Smooth-Scrolling Academy Calendar Popup */
+    /* Smooth Multi-Month Vertical-Scroll Calendar Popup */
     .cal-popup {
       position: absolute;
-      top: calc(100% + 12px);
+      top: calc(100% + 14px);
       right: 0;
       width: 356px;
       max-width: calc(100vw - 24px);
       background: #ffffff;
       border: 1px solid rgba(122, 20, 56, 0.16);
       border-radius: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
       z-index: 1600;
       display: none;
       overflow: hidden;
@@ -310,7 +347,7 @@
       font-weight: 700;
       color: var(--t);
     }
-    .cal-pop-title .ic { color: var(--m); }
+    .cal-pop-title .ic { color: #c81e3a; }
 
     .cal-pop-actions {
       display: flex;
@@ -371,7 +408,7 @@
     }
 
     .cal-scroll-box {
-      height: 360px;
+      max-height: 360px;
       overflow-y: auto;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
@@ -401,7 +438,7 @@
     .cal-month-sticky {
       position: sticky;
       top: 0;
-      z-index: 3;
+      z-index: 2;
       background: #ffffff;
       padding: 8px 4px;
       display: flex;
@@ -445,18 +482,8 @@
       color: var(--red-text);
       background: #fff6f6;
     }
-    .cal-cell.class-day {
-      background: var(--green-bg);
-      color: var(--green-text);
-      font-weight: 700;
-    }
-    .cal-cell.sheet-off {
-      background: var(--holiday-bg);
-      color: var(--holiday-text);
-      font-weight: 700;
-    }
     .cal-cell.today {
-      background: var(--m) !important;
+      background: #7a1438 !important;
       color: #ffffff !important;
       font-weight: 800;
       box-shadow: 0 4px 12px rgba(122, 20, 56, 0.32);
@@ -466,7 +493,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
       padding: 10px 14px;
       background: var(--sub-bg);
@@ -486,9 +513,14 @@
       border-radius: 50%;
       display: inline-block;
     }
-    .cal-dot.today { background: var(--m); }
-    .cal-dot.cls { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .cal-dot.today { background: #7a1438; }
     .cal-dot.off { background: #fff6f6; border: 1px solid var(--red-border); }
+
+    /* Main Content Container */
+    .main-wrap {
+      flex: 1;
+      padding-bottom: 44px;
+    }
 
     /* Header & Search Card */
     .header-card {
@@ -908,6 +940,44 @@
       margin-top: 14px;
     }
 
+    /* Footer */
+    .foot {
+      background: var(--md);
+      color: rgba(255, 255, 255, 0.88);
+      border-radius: 26px 26px 0 0;
+      padding: 22px 0 18px;
+      margin-top: auto;
+      font-size: 13px;
+    }
+    .foot-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 22px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .foot-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      transition: color 0.2s;
+    }
+    .foot-links a:hover {
+      color: var(--g);
+    }
+    .foot-links .ic {
+      color: var(--g);
+    }
+    .fb {
+      text-align: center;
+      padding-top: 12px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
     /* Floating WhatsApp */
     .fw {
       position: fixed;
@@ -949,10 +1019,6 @@
         padding: 0 0 0 12px;
       }
       .brand { font-size: 11px; }
-      .cal-trigger-btn {
-        padding: 8px 12px;
-        font-size: 12px;
-      }
       .cal-popup {
         position: fixed;
         top: 118px;
@@ -977,7 +1043,10 @@
       .st-name { font-size: 13.5px; }
       .st-reg { font-size: 11px; }
       .cal-scroll-box {
-        height: 320px;
+        max-height: 320px;
+      }
+      .foot .w {
+        padding-right: 74px;
       }
     }
   </style>
@@ -996,8 +1065,16 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
   </svg>
+
+  <!-- Fixed 7% Center Watermark Logo -->
+  <div class="page-watermark" aria-hidden="true">
+    <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="" />
+  </div>
 
   <!-- Top Info Strip -->
   <div class="bar">
@@ -1006,6 +1083,10 @@
         <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           New Market, Biharigarh, Chhutmalpur, Saharanpur, UP 247662
+        </a>
+        <a href="tel:+919068085233">
+          <svg class="ic" style="width:14px;height:14px;color:var(--m);"><use href="#i-phone"/></svg>
+          +91 90680 85233
         </a>
       </div>
 
@@ -1021,9 +1102,6 @@
         </a>
         <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="sc" aria-label="X">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="sc" aria-label="Google Maps">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
         </a>
       </div>
     </div>
@@ -1080,9 +1158,8 @@
       </ul>
 
       <div class="nr" id="calWrap">
-        <button type="button" class="btn cal-trigger-btn" id="calTriggerBtn" aria-expanded="false" aria-controls="calPopup">
-          <svg class="ic" style="width:15px;height:15px;"><use href="#i-calendar"/></svg>
-          <span id="calTriggerLabel">Calendar</span>
+        <button type="button" class="cal-icon-btn" id="calBtn" aria-label="Open Calendar" aria-expanded="false" aria-controls="calPopup" title="Academy Calendar">
+          <svg class="ic" style="width:26px;height:26px;"><use href="#i-calendar"/></svg>
         </button>
 
         <button id="mb" type="button" aria-label="Menu" aria-expanded="false">
@@ -1093,7 +1170,7 @@
         <div class="cal-popup" id="calPopup" role="dialog" aria-label="Academy Calendar">
           <div class="cal-pop-head">
             <div class="cal-pop-title">
-              <svg class="ic" style="width:16px;height:16px;"><use href="#i-calendar"/></svg>
+              <svg class="ic" style="width:17px;height:17px;"><use href="#i-calendar"/></svg>
               <span>Academy Calendar</span>
             </div>
             <div class="cal-pop-actions">
@@ -1105,14 +1182,13 @@
           </div>
 
           <div class="cal-weekdays-bar" aria-hidden="true">
-            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
           </div>
 
           <div class="cal-scroll-box" id="calScrollBox"></div>
 
           <div class="cal-pop-foot">
             <span class="cal-leg"><i class="cal-dot today"></i> Today</span>
-            <span class="cal-leg"><i class="cal-dot cls"></i> Class Day</span>
             <span class="cal-leg"><i class="cal-dot off"></i> Sunday / Off</span>
           </div>
         </div>
@@ -1120,58 +1196,60 @@
     </div>
   </header>
 
-  <div class="w">
-    <!-- Header & Search Card -->
-    <section class="header-card">
-      <div class="header-top">
-        <div class="brand-row">
-          <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD Logo" />
-          <div>
-            <h1 class="header-title">Monthly Student Attendance</h1>
-            <p class="header-sub">PD International Makeup Academy • Live Attendance Record</p>
+  <main class="main-wrap">
+    <div class="w">
+      <!-- Header & Search Card -->
+      <section class="header-card">
+        <div class="header-top">
+          <div class="brand-row">
+            <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD Logo" />
+            <div>
+              <h1 class="header-title">Monthly Student Attendance</h1>
+              <p class="header-sub">PD International Makeup Academy • Live Attendance Record</p>
+            </div>
+          </div>
+
+          <div class="month-pill" id="monthYearBadge">
+            <svg class="ic" style="width:16px;height:16px;"><use href="#i-calendar"/></svg>
+            <span>Loading Period...</span>
           </div>
         </div>
 
-        <div class="month-pill" id="monthYearBadge">
-          <svg class="ic" style="width:16px;height:16px;"><use href="#i-calendar"/></svg>
-          <span>Loading Period...</span>
-        </div>
-      </div>
+        <div class="controls-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search by student name or last 4 digits..."
+            />
+          </div>
 
-      <div class="controls-row">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="Search by student name or last 4 digits..."
-          />
+          <div class="legend-group">
+            <span class="legend-item legend-p">✔ Present</span>
+            <span class="legend-item legend-a">✖ Absent</span>
+            <span class="legend-item legend-h">Holiday</span>
+            <span class="legend-item legend-n">— Not Joined</span>
+          </div>
         </div>
+      </section>
 
-        <div class="legend-group">
-          <span class="legend-item legend-p">✔ Present</span>
-          <span class="legend-item legend-a">✖ Absent</span>
-          <span class="legend-item legend-h">Holiday</span>
-          <span class="legend-item legend-n">— Not Joined</span>
+      <!-- Unified Attendance Sheet Container -->
+      <section id="attendanceContainer">
+        <div class="skel-box">
+          <div class="skel-line" style="width:45%;"></div>
+          <div class="skel-line" style="width:100%;"></div>
+          <div class="skel-line" style="width:94%;"></div>
+          <div class="skel-line" style="width:97%;"></div>
+          <div class="skel-line" style="width:88%;margin-bottom:0;"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Unified Attendance Sheet Container -->
-    <section id="attendanceContainer">
-      <div class="skel-box">
-        <div class="skel-line" style="width:45%;"></div>
-        <div class="skel-line" style="width:100%;"></div>
-        <div class="skel-line" style="width:94%;"></div>
-        <div class="skel-line" style="width:97%;"></div>
-        <div class="skel-line" style="width:88%;margin-bottom:0;"></div>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  </main>
 
   <!-- Real Calendar Floating Student Popup -->
   <div class="student-popover" id="studentPopover" role="dialog" aria-modal="false"></div>
@@ -1180,6 +1258,29 @@
   <a class="fw" href="https://wa.me/919068085233?text=Hello%20PD%20International%20Makeup%20Academy%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg class="ic" style="width:25px;height:25px;"><use href="#i-message-circle"/></svg>
   </a>
+
+  <!-- Footer -->
+  <footer id="contact" class="foot">
+    <div class="w">
+      <div class="foot-links">
+        <a href="tel:+919068085233">
+          <svg class="ic" style="width:15px;height:15px;"><use href="#i-phone"/></svg>
+          <span>+91 90680 85233</span>
+        </a>
+        <a href="mailto:pdinternationalmakeup@gmail.com">
+          <svg class="ic" style="width:15px;height:15px;"><use href="#i-mail"/></svg>
+          <span>pdinternationalmakeup@gmail.com</span>
+        </a>
+        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener">
+          <svg class="ic" style="width:15px;height:15px;"><use href="#i-map-pin"/></svg>
+          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP 247662</span>
+        </a>
+      </div>
+      <div class="fb">
+        <span>&copy; 2026 PD International Makeup Academy. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const $ = id => document.getElementById(id);
@@ -1235,10 +1336,6 @@
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
-    const SHORT_MONTH_NAMES = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-    ];
 
     function getIndiaTodayParts() {
       const parts = new Intl.DateTimeFormat('en-CA', {
@@ -1270,7 +1367,7 @@
       };
     }
 
-    /* ---------- Top-Right Smooth-Scrolling Academy Calendar Popup ---------- */
+    /* ---------- Top-Right Smooth-Scrolling Multi-Month Calendar Popup ---------- */
     let calendarBuilt = false;
 
     function buildScrollableCalendar() {
@@ -1278,7 +1375,7 @@
       const today = getIndiaTodayParts();
       const sheetMeta = getMonthMeta(currentMonthName, currentYearVal);
 
-      // Anchor around today's date: 12 months back through 12 months ahead (25 months total)
+      // Build 25 consecutive months: 12 months before current month, current month, and 12 months ahead
       const baseDate = new Date(today.year, today.month, 1);
       let html = '';
 
@@ -1302,13 +1399,6 @@
           const classes = ['cal-cell'];
 
           if (weekday === 0) classes.push('sunday');
-          if (isSheetMonth) {
-            if (activeDateSet.has(day)) {
-              classes.push('class-day');
-            } else {
-              classes.push('sheet-off');
-            }
-          }
           if (isTodayMonth && day === today.day) {
             classes.push('today');
           }
@@ -1317,7 +1407,7 @@
         }
 
         const blockId = `cal-m-${yr}-${mo}`;
-        const tagHTML = isSheetMonth ? `<span class="cal-sheet-tag">Attendance Sheet</span>` : '';
+        const tagHTML = isSheetMonth ? `<span class="cal-sheet-tag">Active Sheet</span>` : '';
 
         html += `
           <div class="cal-month-block" id="${blockId}">
@@ -1336,20 +1426,10 @@
       calendarBuilt = true;
     }
 
-    function scrollCalendarToTarget(useSmooth, forceToday) {
+    function scrollCalendarToCurrentMonth(useSmooth) {
       const box = $('calScrollBox');
       const today = getIndiaTodayParts();
-      const sheetMeta = getMonthMeta(currentMonthName, currentYearVal);
-
-      let targetId = `cal-m-${today.year}-${today.month}`;
-      if (!forceToday && sheetMeta.monthIndex !== -1) {
-        const sheetBlockId = `cal-m-${sheetMeta.year}-${sheetMeta.monthIndex}`;
-        if (document.getElementById(sheetBlockId)) {
-          targetId = sheetBlockId;
-        }
-      }
-
-      const targetEl = document.getElementById(targetId);
+      const targetEl = document.getElementById(`cal-m-${today.year}-${today.month}`);
       if (!targetEl) return;
 
       const topPos = Math.max(0, targetEl.offsetTop - 4);
@@ -1372,26 +1452,26 @@
       }
 
       const popup = $('calPopup');
-      const trigger = $('calTriggerBtn');
+      const trigger = $('calBtn');
       popup.classList.add('open');
       trigger.classList.add('active');
       trigger.setAttribute('aria-expanded', 'true');
 
       requestAnimationFrame(() => {
-        scrollCalendarToTarget(false, false);
+        scrollCalendarToCurrentMonth(false);
       });
     }
 
     function closeAcademyCalendar() {
       const popup = $('calPopup');
-      const trigger = $('calTriggerBtn');
+      const trigger = $('calBtn');
       if (!popup.classList.contains('open')) return;
       popup.classList.remove('open');
       trigger.classList.remove('active');
       trigger.setAttribute('aria-expanded', 'false');
     }
 
-    $('calTriggerBtn').addEventListener('click', (e) => {
+    $('calBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       if ($('calPopup').classList.contains('open')) {
         closeAcademyCalendar();
@@ -1407,7 +1487,7 @@
 
     $('calTodayBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      scrollCalendarToTarget(true, true);
+      scrollCalendarToCurrentMonth(true);
     });
 
     /* ---------- Student Attendance Table & Per-Student Calendar Popover ---------- */
@@ -1659,15 +1739,11 @@
       totalDaysInMonth = meta.daysInMonth;
       activeDateSet = new Set((data.activeDays || []).map(Number));
 
-      if (meta.monthIndex !== -1) {
-        $('calTriggerLabel').textContent = `${SHORT_MONTH_NAMES[meta.monthIndex]} ${meta.year}`;
-      }
-
-      // Refresh calendar grid so sheet class days / holidays reflect latest data
+      // Rebuild calendar grid so the active sheet tag reflects the loaded month
       calendarBuilt = false;
       if ($('calPopup').classList.contains('open')) {
         buildScrollableCalendar();
-        scrollCalendarToTarget(false, false);
+        scrollCalendarToCurrentMonth(false);
       }
 
       allStudents = data.students;
@@ -1739,15 +1815,11 @@
       script.async = true;
       script.onerror = handleAttemptFailure;
 
-      attemptTimer = setTimeout(handleAttemptFailure, 10000);
+      attemptTimer = setTimeout(handleAttemptFailure, 12000);
       document.body.appendChild(script);
     }
 
     function loadAttendanceData() {
-      // Set initial button label to current India month/year immediately
-      const today = getIndiaTodayParts();
-      $('calTriggerLabel').textContent = `${SHORT_MONTH_NAMES[today.month]} ${today.year}`;
-
       try {
         const cachedRaw = sessionStorage.getItem(CACHE_KEY);
         if (cachedRaw) {
