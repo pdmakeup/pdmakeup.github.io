@@ -13,8 +13,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <script src="https://unpkg.com/lucide@latest" defer></script>
-
   <style>
     :root {
       --bg-page: #f5f5f7;
@@ -22,6 +20,7 @@
       --brand-maroon: #7a1438;
       --brand-maroon-dark: #450a1f;
       --brand-maroon-soft: #f6e8ed;
+      --brand-gold: #e3b857;
 
       --green-text: #157347;
       --green-bg: #e7f6ee;
@@ -54,49 +53,207 @@
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      padding-bottom: 54px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
     }
 
     a { text-decoration: none; color: inherit; }
-    .nav-container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+    img { display: block; max-width: 100%; }
 
-    /* Shared Top Strip & Sticky Navbar */
-    .top-strip { background: #ffffff; border-bottom: 1px solid var(--border-light); font-size: 12.5px; color: var(--text-secondary); padding: 9px 0; }
-    .top-strip-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .top-info-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .top-info-item { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
-    .top-info-item:hover { color: var(--brand-maroon); }
+    .ic {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Fixed Center Page Watermark */
+    .page-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      padding: 24px;
+    }
+    .page-watermark img {
+      width: min(440px, 74vw);
+      max-height: 74vh;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.07;
+    }
+
+    .top-strip, .navbar, .main-content, .foot {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Strip (Social Icons Only, Right-Aligned) */
+    .top-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 7px 0;
+    }
+    .top-strip-inner {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
     .top-socials { display: flex; align-items: center; gap: 9px; }
-    .social-circle { width: 29px; height: 29px; border-radius: 50%; background: var(--bg-page); display: inline-flex; align-items: center; justify-content: center; color: var(--text-primary); transition: all 0.25s ease; }
-    .social-circle:hover { background: var(--brand-maroon); color: #ffffff; transform: translateY(-2px); }
+    .social-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-page);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social-circle:hover {
+      background: var(--brand-maroon);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
 
-    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); margin-bottom: 28px; }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 12px; }
+    /* Solid White Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid var(--brand-maroon);
+      margin-bottom: 28px;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 12px;
+    }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { height: 46px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .brand img { height: 45px; width: auto; object-fit: contain; flex-shrink: 0; }
     .brand-text { display: flex; flex-direction: column; }
-    .brand-title, .brand-sub { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; color: var(--brand-maroon); line-height: 1.2; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
-    .nav-link { font-size: 14px; font-weight: 500; color: var(--text-primary); transition: color 0.2s; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 10px 0; }
-    .nav-link:hover { color: var(--brand-maroon); }
-    .dropdown { position: relative; }
-    .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px); background: #ffffff; border-radius: 24px; padding: 10px; min-width: 235px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); border: 1px solid var(--border-light); opacity: 0; visibility: hidden; transition: all 0.22s ease; }
-    .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
-    .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; font-size: 13.5px; font-weight: 500; color: var(--text-primary); transition: background 0.2s, color 0.2s; }
-    .dropdown-item:hover { background: var(--brand-maroon-soft); color: var(--brand-maroon); }
-    .btn-primary { background: var(--brand-maroon); color: #ffffff; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; border: none; cursor: pointer; white-space: nowrap; }
-    .btn-primary:hover { background: var(--brand-maroon-dark); transform: translateY(-2px); }
-    .mobile-menu-btn { display: none; background: var(--bg-page); border: none; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .brand-title, .brand-sub {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: var(--brand-maroon);
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
 
-    /* Verification Wrapper */
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 10px 0;
+      background: none;
+      border: 0;
+      font-family: inherit;
+    }
+    .nav-link:hover { color: var(--brand-maroon); }
+    .nav-link.current {
+      color: var(--brand-maroon);
+      font-weight: 600;
+      border-bottom: 2px solid var(--brand-maroon);
+    }
+
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 8px;
+      min-width: 235px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+      border: 1px solid var(--border-light);
+      display: none;
+      z-index: 1100;
+    }
+    .dropdown.open .dropdown-menu { display: block; }
+    @media (min-width: 961px) {
+      .dropdown:hover .dropdown-menu { display: block; }
+    }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background 0.18s, color 0.18s;
+    }
+    .dropdown-item:hover {
+      background: var(--brand-maroon-soft);
+      color: var(--brand-maroon);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .btn-call {
+      background: var(--brand-maroon);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .btn-call:hover {
+      background: var(--brand-maroon-dark);
+      transform: translateY(-2px);
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: var(--brand-maroon-soft);
+      color: var(--brand-maroon);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Main Content & Search Card */
+    .main-content {
+      flex: 1;
+      padding-bottom: 44px;
+    }
     .wrapper {
       width: 100%;
       max-width: 720px;
       margin: 0 auto;
       padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
     }
 
     .card {
@@ -156,10 +313,10 @@
       border: 1px solid var(--green-border);
       white-space: nowrap;
     }
-
     .status-pill.blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
     .status-pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
     .status-pill.red { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
+    .status-pill.neutral { background: #f2f2f4; color: var(--text-secondary); border-color: var(--border-light); }
 
     .card-body { padding: 36px 28px 30px; }
 
@@ -186,15 +343,29 @@
       padding: 15px 18px;
       border-radius: 14px;
       border: 1px solid #d2d2d7;
-      font-size: 15.5px;
+      font-size: 16px;
       font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
       color: var(--text-primary);
       background: #ffffff;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-
     .reg-input:focus { border-color: #1d1d1f; box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08); }
+    .reg-input.input-error {
+      border-color: var(--red-text);
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+    }
+
+    .input-warning {
+      display: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red-text);
+      margin-top: -2px;
+    }
+    .input-warning.show { display: block; }
 
     .verify-btn {
       width: 100%;
@@ -214,9 +385,31 @@
       gap: 8px;
       transition: background 0.2s, transform 0.15s;
     }
-
     .verify-btn:hover { background: #2c2c30; transform: translateY(-1px); }
-    .verify-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .verify-btn:disabled { opacity: 0.72; cursor: not-allowed; transform: none; }
+
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .slow-note {
+      display: none;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .slow-note.show { display: block; }
 
     .helper-note { text-align: center; font-size: 12.5px; color: var(--text-secondary); margin-top: 14px; }
 
@@ -230,20 +423,122 @@
       align-items: center;
       gap: 5px;
     }
-
     .secure-title { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
     .secure-sub { font-size: 12px; color: var(--text-secondary); }
 
-    /* Result Card */
-    .result-card { display: none; animation: fadeUp 0.28s ease; }
-    .result-card.show { display: block; }
+    /* Result Modal (No Blur) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(10, 10, 12, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
+    .modal-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 28px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      width: calc(100% - 28px);
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: fadeUp 0.24s ease;
+    }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .verified-banner { text-align: center; padding: 30px 24px 24px; border-bottom: 1px solid var(--border-light); }
+    .modal-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      padding: 24px;
+    }
+    .modal-watermark img {
+      width: 70%;
+      max-width: 380px;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.08;
+    }
+
+    .modal-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal-top-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .modal-academy-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .modal-academy-block img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .modal-academy-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--brand-maroon);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .modal-academy-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .modal-close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: #f5f5f7;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s;
+    }
+    .modal-close-x:hover {
+      background: var(--brand-maroon-soft);
+      color: var(--brand-maroon);
+    }
+
+    .verified-banner { text-align: center; padding: 28px 24px 22px; border-bottom: 1px solid var(--border-light); }
 
     .shield-circle {
       width: 54px;
@@ -256,65 +551,238 @@
       align-items: center;
       justify-content: center;
     }
-
     .shield-circle.blue { background: var(--blue-bg); color: var(--blue-text); }
     .shield-circle.amber { background: var(--amber-bg); color: var(--amber-text); }
     .shield-circle.red { background: var(--red-bg); color: var(--red-text); }
+    .shield-circle.neutral { background: #f2f2f4; color: var(--text-secondary); }
 
     .verified-banner h2 { font-size: 22px; font-weight: 700; color: var(--green-text); margin-bottom: 6px; }
     .verified-banner h2.blue { color: var(--blue-text); }
     .verified-banner h2.amber { color: var(--amber-text); }
     .verified-banner h2.red { color: var(--red-text); }
-    .verified-banner p { font-size: 13.5px; color: var(--text-secondary); max-width: 520px; margin: 0 auto; }
+    .verified-banner h2.neutral { color: var(--text-primary); }
+    .verified-banner p { font-size: 13.5px; color: var(--text-secondary); max-width: 500px; margin: 0 auto; }
 
     .grade-showcase {
-      margin-top: 20px;
+      margin-top: 18px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px 34px;
+      padding: 14px 32px;
       border-radius: 20px;
       background: linear-gradient(145deg, #f0fbf5 0%, #e1f5ea 100%);
       border: 1.5px solid var(--green-border);
       box-shadow: 0 6px 18px rgba(21, 115, 71, 0.08);
     }
-
     .grade-showcase.blue { background: linear-gradient(145deg, #f4f8ff 0%, #e6effe 100%); border-color: var(--blue-border); box-shadow: 0 6px 18px rgba(29, 78, 216, 0.07); }
-    .grade-showcase.amber { background: linear-gradient(145deg, #fffdf4 0%, #fef3c7 100%); border-color: var(--amber-border); box-shadow: none; }
-    .grade-showcase.red { background: linear-gradient(145deg, #fff6f5 0%, #fee2e2 100%); border-color: var(--red-border); box-shadow: none; }
 
     .grade-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 2px; }
     .grade-value { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: var(--green-text); line-height: 1.15; }
     .grade-value.text-mode { font-size: 17px; font-weight: 700; padding: 4px 0; }
     .grade-showcase.blue .grade-value { color: var(--blue-text); }
-    .grade-showcase.amber .grade-value { color: var(--amber-text); }
-    .grade-showcase.red .grade-value { color: var(--red-text); }
 
-    .details-list { padding: 8px 28px 12px; }
-    .detail-row { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--border-light); gap: 16px; }
+    .details-list { padding: 6px 28px 10px; }
+    .detail-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border-light); gap: 16px; }
     .detail-row:last-child { border-bottom: none; }
     .detail-key { font-size: 14px; color: var(--text-secondary); font-weight: 500; flex-shrink: 0; }
     .detail-val { font-size: 14.5px; font-weight: 700; color: var(--text-primary); text-align: right; }
 
     .row-badge { display: inline-block; padding: 4px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
     .row-badge.blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
-    .row-badge.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
-    .row-badge.red { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
 
-    .result-footer-note { border-top: 1px solid var(--border-light); padding: 16px 24px; text-align: center; font-size: 12.5px; color: var(--text-secondary); background: #fafafa; }
+    .modal-footer-meta {
+      border-top: 1px solid var(--border-light);
+      padding: 15px 24px;
+      text-align: center;
+      background: rgba(250, 250, 250, 0.85);
+    }
+    .verified-on-line {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+    .pdf-saved-line {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+    .db-note-line {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .print-only-bottom {
+      display: none;
+    }
 
-    @media (max-width: 768px) {
-      .nav-container { padding: 0 14px; }
-      .top-strip { font-size: 11px; }
-      .nav-inner { height: 66px; }
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+    .btn-pdf {
+      background: #141416;
+      color: #ffffff;
+      border: 0;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s;
+    }
+    .btn-pdf:hover { background: #2c2c30; }
+
+    .btn-secondary {
+      background: #f2f2f4;
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: #e5e5ea; }
+
+    .inapp-note {
+      display: none;
+      width: 100%;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--amber-text);
+      margin-top: 4px;
+    }
+    .inapp-note.show { display: block; }
+
+    /* Compact Footer & Floating WhatsApp */
+    .foot {
+      background: var(--brand-maroon-dark);
+      color: rgba(255, 255, 255, 0.88);
+      border-radius: 36px 36px 0 0;
+      padding: 28px 0 22px;
+      margin-top: auto;
+    }
+    .foot-contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 26px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13.5px;
+    }
+    .foot-contact-row a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #ffffff;
+      transition: color 0.2s;
+    }
+    .foot-contact-row a:hover {
+      color: var(--brand-gold);
+    }
+    .foot-contact-row .ic {
+      color: var(--brand-gold);
+    }
+    .fb {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .admin-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .admin-link:hover {
+      background: var(--brand-gold);
+      color: var(--brand-maroon-dark);
+      border-color: var(--brand-gold);
+    }
+
+    .fw {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s;
+    }
+    .fw:hover { transform: translateY(-2px); }
+
+    @media (max-width: 960px) {
+      .nav-inner { height: 68px; }
       .brand img { height: 40px; }
-      .brand-title, .brand-sub { font-size: 12.5px; }
-      .btn-primary { padding: 9px 15px; font-size: 13px; }
-      .nav-links { display: none; position: absolute; top: 66px; left: 14px; right: 14px; background: #ffffff; flex-direction: column; align-items: flex-start; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); border: 1px solid var(--border-light); gap: 6px; }
-      .nav-links.active { display: flex; }
-      .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; padding: 4px 0 4px 12px; }
+      .brand-title, .brand-sub { font-size: 12px; }
+      .btn-call { padding: 10px; }
+      .btn-call span { display: none; }
       .mobile-menu-btn { display: inline-flex; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 12px;
+        right: 12px;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+        border-radius: 22px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+        border: 1px solid var(--border-light);
+        gap: 4px;
+      }
+      .nav-links.active { display: flex; }
+      .nav-links > li { width: 100%; }
+      .nav-link { width: 100%; justify-content: space-between; padding: 9px 6px; }
+      .dropdown-menu {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        padding: 2px 0 6px 14px;
+        min-width: 0;
+      }
     }
 
     @media (max-width: 600px) {
@@ -324,24 +792,133 @@
       .hero-center h1 { font-size: 21px; }
       .detail-row { flex-direction: column; align-items: flex-start; gap: 4px; }
       .detail-val { text-align: left; }
+      .modal-top-header { padding: 14px 16px; }
+      .modal-academy-block img { width: 32px; height: 32px; }
+      .modal-academy-title { font-size: 12px; }
+      .verified-banner { padding: 22px 16px 18px; }
+      .verified-banner h2 { font-size: 19.5px; }
+    }
+
+    /* Clean A4 Portrait Print Layout */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        background: #ffffff !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+      }
+      .top-strip,
+      .navbar,
+      .main-content,
+      .page-watermark,
+      .foot,
+      .fw,
+      .modal-close-x,
+      .modal-actions,
+      .status-pill {
+        display: none !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 16mm !important;
+        inset: auto !important;
+      }
+      .modal-card {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+      .modal-top-header {
+        justify-content: center !important;
+        padding: 0 0 14px 0 !important;
+        border-bottom: 2px solid var(--brand-maroon) !important;
+      }
+      .modal-academy-block img {
+        width: 52px !important;
+        height: 52px !important;
+      }
+      .modal-academy-title {
+        font-size: 19px !important;
+      }
+      .modal-academy-sub {
+        font-size: 13px !important;
+      }
+      .modal-watermark img {
+        width: 68% !important;
+        opacity: 0.08 !important;
+      }
+      .modal-footer-meta {
+        background: transparent !important;
+        padding-top: 16px !important;
+      }
+      .pdf-saved-line {
+        display: block !important;
+      }
+      .print-only-bottom {
+        display: block !important;
+        margin-top: 14px;
+        font-size: 11px;
+        color: #6e6e73;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Info Bar -->
+  <!-- Hidden Inline SVG Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></symbol>
+    <symbol id="i-file-check-2" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="m3 15 2 2 4-4"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-check-circle-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  </svg>
+
+  <!-- Fixed Center Page Watermark -->
+  <div class="page-watermark" aria-hidden="true">
+    <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="" />
+  </div>
+
+  <!-- Top Info Bar (Social Icons Only) -->
   <div class="top-strip">
     <div class="nav-container top-strip-inner">
-      <div class="top-info-left">
-        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="top-info-item">
-          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
-          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)</span>
-        </a>
-        <a href="tel:+919068085233" class="top-info-item">
-          <i data-lucide="phone" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
-          <span>+91 90680 85233</span>
-        </a>
-      </div>
       <div class="top-socials">
         <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -359,7 +936,7 @@
     </div>
   </div>
 
-  <!-- Sticky Navigation -->
+  <!-- Solid White Sticky Navbar -->
   <header class="navbar">
     <div class="nav-container nav-inner">
       <a href="index.html" class="brand">
@@ -371,354 +948,716 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li class="dropdown">
-          <a href="index.html" class="nav-link">Home</a>
-          <div class="dropdown-menu" style="min-width:170px;">
-            <a href="admin.html" class="dropdown-item">
-              <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
-              <span>Admin</span>
-            </a>
-          </div>
-        </li>
-        <li><a href="about.html" class="nav-link">About Us</a></li>
         <li><a href="services.html" class="nav-link">Services</a></li>
-        <li><a href="courses.html" class="nav-link">Courses</a></li>
+        <li><a href="courses.html" class="nav-link">Academy</a></li>
         <li><a href="branches.html" class="nav-link">Our Branches</a></li>
         <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
 
-        <li class="dropdown">
-          <span class="nav-link" style="color:var(--brand-maroon);font-weight:600;">
-            Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
-          </span>
+        <li class="dropdown" id="studentDropdown">
+          <button type="button" class="nav-link current" id="studentDropdownBtn" aria-expanded="false">
+            <span>Student</span>
+            <svg class="ic" style="width:15px;height:15px;"><use href="#i-chevron-down"/></svg>
+          </button>
           <div class="dropdown-menu">
             <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--brand-maroon);"><use href="#i-user-plus"/></svg>
               <span>Academy Registration</span>
             </a>
             <a href="attendance.html" class="dropdown-item">
-              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--brand-maroon);"><use href="#i-calendar-check"/></svg>
               <span>Attendance</span>
             </a>
-            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="dropdown-item">
-              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Check Fees</span>
-            </a>
             <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--brand-maroon);"><use href="#i-file-check-2"/></svg>
               <span>Monthly Test</span>
             </a>
             <a href="index.html#results" class="dropdown-item">
-              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--brand-maroon);"><use href="#i-trophy"/></svg>
               <span>Monthly Star Performers</span>
             </a>
             <a href="verification.html" class="dropdown-item">
-              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+              <svg class="ic" style="width:16px;height:16px;color:var(--brand-maroon);"><use href="#i-shield-check"/></svg>
               <span>Student Verification</span>
             </a>
           </div>
         </li>
 
-        <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
 
-      <div style="display:flex;align-items:center;gap:8px;">
-        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
-          <span>Register Now</span>
-          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+      <div class="nav-right">
+        <a href="tel:+919068085233" class="btn-call">
+          <svg class="ic" style="width:15px;height:15px;"><use href="#i-phone"/></svg>
+          <span>Call Now</span>
         </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
-          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg class="ic" style="width:20px;height:20px;"><use href="#i-menu"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <div class="wrapper">
-    <!-- Verification Search Card -->
-    <div class="card">
-      <div class="card-top-bar">
-        <div class="portal-brand">
-          <div class="portal-icon-box">
-            <i data-lucide="graduation-cap" style="width:20px;height:20px;"></i>
+  <main class="main-content">
+    <div class="wrapper">
+      <!-- Verification Search Card -->
+      <div class="card">
+        <div class="card-top-bar">
+          <div class="portal-brand">
+            <div class="portal-icon-box">
+              <svg class="ic" style="width:20px;height:20px;"><use href="#i-graduation-cap"/></svg>
+            </div>
+            <div>
+              <h2>PD INTERNATIONAL</h2>
+              <h2>MAKEUP ACADEMY</h2>
+            </div>
           </div>
-          <div>
-            <h2>PD INTERNATIONAL</h2>
-            <h2>MAKEUP ACADEMY</h2>
-          </div>
-        </div>
-        <span class="status-pill">Official Portal</span>
-      </div>
-
-      <div class="card-body">
-        <div class="hero-center">
-          <div class="award-emblem">
-            <i data-lucide="award" style="width:36px;height:36px;"></i>
-          </div>
-          <h1>Student & Certificate Verification</h1>
-          <p>Verify the authenticity of a student or certificate issued by PD International Makeup Academy.</p>
+          <span class="status-pill">Official Portal</span>
         </div>
 
-        <form id="verifyForm" class="form-group">
-          <label for="regInput" class="form-label">Enter Registration Number</label>
-          <input
-            type="text"
-            id="regInput"
-            class="reg-input"
-            placeholder="e.g. 2501 0101 1010"
-            autocomplete="off"
-            required
-          />
-          <button type="submit" id="verifyBtn" class="verify-btn">
-            <span>Verify Record</span>
-            <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
-          </button>
-        </form>
+        <div class="card-body">
+          <div class="hero-center">
+            <div class="award-emblem">
+              <svg class="ic" style="width:36px;height:36px;"><use href="#i-award"/></svg>
+            </div>
+            <h1>Student &amp; Certificate Verification</h1>
+            <p>Verify the authenticity of a student or certificate issued by PD International Makeup Academy.</p>
+          </div>
 
-        <p class="helper-note">Please enter the registration number as printed on your ID card or certificate.</p>
-      </div>
+          <form id="verifyForm" class="form-group" novalidate>
+            <label for="regInput" class="form-label">Enter Registration Number</label>
+            <input
+              type="text"
+              id="regInput"
+              class="reg-input"
+              inputmode="numeric"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="14"
+              placeholder="e.g. 2501 0101 1010"
+              required
+            />
+            <div id="inputWarning" class="input-warning" role="alert">Please enter the full 12-digit registration number.</div>
+            <button type="submit" id="verifyBtn" class="verify-btn">
+              <span>Verify Record</span>
+              <svg class="ic" style="width:17px;height:17px;"><use href="#i-arrow-right"/></svg>
+            </button>
+            <div id="slowNote" class="slow-note" aria-live="polite">This may take a few seconds.</div>
+          </form>
 
-      <div class="card-footer-secure">
-        <i data-lucide="shield-check" style="width:18px;height:18px;color:var(--text-secondary);"></i>
-        <div class="secure-title">Secure Student & Certificate Verification</div>
-        <div class="secure-sub">Official verification system of PD International Makeup Academy</div>
-        <div class="secure-sub">© 2026 PD International Makeup Academy</div>
+          <p class="helper-note">Please enter the registration number as printed on your ID card or certificate.</p>
+        </div>
+
+        <div class="card-footer-secure">
+          <svg class="ic" style="width:18px;height:18px;color:var(--text-secondary);"><use href="#i-shield-check"/></svg>
+          <div class="secure-title">Secure Student &amp; Certificate Verification</div>
+          <div class="secure-sub">Official verification system of PD International Makeup Academy</div>
+        </div>
       </div>
     </div>
+  </main>
 
-    <!-- Verification Result Card -->
-    <div class="card result-card" id="resultCard">
-      <div class="card-top-bar">
-        <strong style="font-size:15.5px;">Verification Result</strong>
-        <span class="status-pill" id="resultTopPill">
-          <i data-lucide="check-circle-2" style="width:13px;height:13px;"></i>
-          <span>Verified</span>
-        </span>
+  <!-- Result Modal Popup -->
+  <div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-watermark" id="modalWatermark" aria-hidden="true">
+        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="" />
       </div>
+      <div class="modal-inner">
+        <div class="modal-top-header">
+          <div class="modal-academy-block">
+            <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
+            <div>
+              <div class="modal-academy-title">PD INTERNATIONAL MAKEUP ACADEMY</div>
+              <div class="modal-academy-sub">Student &amp; Certificate Verification</div>
+            </div>
+          </div>
+          <span class="status-pill" id="modalTopPill"></span>
+          <button type="button" class="modal-close-x" id="modalCloseX" aria-label="Close">
+            <svg class="ic" style="width:18px;height:18px;"><use href="#i-x"/></svg>
+          </button>
+        </div>
 
-      <div id="resultContent"></div>
+        <div id="modalBody"></div>
+      </div>
     </div>
   </div>
 
+  <!-- Floating WhatsApp Button -->
+  <a class="fw" href="https://wa.me/919068085233?text=Hello%20PD%20International%20Makeup%20Academy%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg class="ic" style="width:25px;height:25px;"><use href="#i-message-circle"/></svg>
+  </a>
+
+  <!-- Compact Footer -->
+  <footer id="contact" class="foot">
+    <div class="nav-container">
+      <div class="foot-contact-row">
+        <a href="tel:+919068085233">
+          <svg class="ic" style="width:16px;height:16px;"><use href="#i-phone"/></svg>
+          <span>+91 90680 85233</span>
+        </a>
+        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener">
+          <svg class="ic" style="width:16px;height:16px;"><use href="#i-map-pin"/></svg>
+          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP 247662</span>
+        </a>
+        <a href="mailto:pdinternationalmakeup@gmail.com">
+          <svg class="ic" style="width:16px;height:16px;"><use href="#i-mail"/></svg>
+          <span>pdinternationalmakeup@gmail.com</span>
+        </a>
+      </div>
+      <div class="fb">
+        <span>&copy; 2026 PD International Makeup Academy. All Rights Reserved.</span>
+        <a href="admin.html" class="admin-link">
+          <svg class="ic" style="width:14px;height:14px;"><use href="#i-lock"/></svg>
+          <span>Admin</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      document.getElementById('navLinks').classList.toggle('active');
-    });
-
     const API_URL = 'https://script.google.com/macros/s/AKfycbyTLeMDeqAayekqWg6cO4vrLmEp5BAtDLMz9I4zEA8213Ro0o6o-FcMwuLrem7Ms0wH/exec';
-    let isLoadingData = false;
-    let lastQueriedReg = '';
 
-    window.addEventListener('load', () => {
-      if (window.lucide) window.lucide.createIcons();
-    }, { once: true });
+    const originalTitle = document.title;
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const studentDropdown = document.getElementById('studentDropdown');
+    const studentDropdownBtn = document.getElementById('studentDropdownBtn');
 
-    const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, ch => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
+    const verifyForm = document.getElementById('verifyForm');
+    const regInput = document.getElementById('regInput');
+    const inputWarning = document.getElementById('inputWarning');
+    const verifyBtn = document.getElementById('verifyBtn');
+    const slowNote = document.getElementById('slowNote');
 
-    function getStatusConfig(record) {
-      const s = (record.rawStatus || '').toLowerCase();
+    const resultModal = document.getElementById('resultModal');
+    const modalWatermark = document.getElementById('modalWatermark');
+    const modalTopPill = document.getElementById('modalTopPill');
+    const modalBody = document.getElementById('modalBody');
+    const modalCloseX = document.getElementById('modalCloseX');
 
-      if (s.includes('ban')) {
-        return {
-          theme: 'red',
-          topPillText: 'Banned',
-          topIcon: 'x-circle',
-          shieldIcon: 'shield-alert',
-          heading: 'Registration Suspended / Banned',
-          subtext: 'This registration has been permanently revoked due to academy policy violations.',
-          gradeLabel: 'Certificate Status',
-          gradeDisplay: 'Banned • Invalid',
-          isGradeBig: false,
-          rowBadgeText: 'Banned',
-          footerNote: 'This record is flagged as invalid in the official academy database.'
-        };
-      }
+    let isRequestActive = false;
+    let slowTimer = null;
+    let timeoutTimer = null;
+    let lastDigitsQueried = '';
+    let activePrintReg = '';
 
-      if (s.includes('left')) {
-        return {
-          theme: 'amber',
-          topPillText: 'Left Course',
-          topIcon: 'alert-circle',
-          shieldIcon: 'alert-triangle',
-          heading: 'Course Discontinued',
-          subtext: 'This student discontinued training before completing the full course.',
-          gradeLabel: 'Course Status',
-          gradeDisplay: 'Incomplete (No Certificate Issued)',
-          isGradeBig: false,
-          rowBadgeText: 'Left Course',
-          footerNote: 'Record verified as discontinued in the official academy database.'
-        };
-      }
-
-      if (s.includes('certificate')) {
-        return {
-          theme: 'green',
-          topPillText: 'Verified',
-          topIcon: 'check-circle-2',
-          shieldIcon: 'shield-check',
-          heading: 'Certificate Verified',
-          subtext: 'This certificate is officially registered and issued by PD International Makeup Academy.',
-          gradeLabel: 'Final Grade Awarded',
-          gradeDisplay: record.grade ? record.grade : 'Qualified',
-          isGradeBig: Boolean(record.grade),
-          rowBadgeText: 'Valid • Certified',
-          footerNote: 'This record is verified in the official academy database.'
-        };
-      }
-
-      return {
-        theme: 'blue',
-        topPillText: 'Active Student',
-        topIcon: 'clock',
-        shieldIcon: 'user-check',
-        heading: 'Active Student Verified',
-        subtext: 'This student is currently enrolled and pursuing training at PD International Makeup Academy.',
-        gradeLabel: 'Training Status',
-        gradeDisplay: 'Currently Studying',
-        isGradeBig: false,
-        rowBadgeText: 'In Training',
-        footerNote: 'Active enrollment verified in the official academy database.'
-      };
+    /* Navbar & Dropdown Behavior */
+    function closeNavAndDropdown() {
+      navLinks.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      studentDropdown.classList.remove('open');
+      studentDropdownBtn.setAttribute('aria-expanded', 'false');
     }
 
-    function showErrorState(message) {
-      const resultCard = document.getElementById('resultCard');
-      const resultTopPill = document.getElementById('resultTopPill');
-      const resultContent = document.getElementById('resultContent');
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLinks.classList.toggle('active');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      if (!isOpen) {
+        studentDropdown.classList.remove('open');
+        studentDropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
 
-      resultTopPill.className = 'status-pill red';
-      resultTopPill.innerHTML = `<i data-lucide="x-circle" style="width:13px;height:13px;"></i><span>Not Found</span>`;
+    studentDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = studentDropdown.classList.toggle('open');
+      studentDropdownBtn.setAttribute('aria-expanded', String(isOpen));
+    });
 
-      resultContent.innerHTML = `
-        <div class="verified-banner">
-          <div class="shield-circle red">
-            <i data-lucide="shield-alert" style="width:28px;height:28px;"></i>
-          </div>
-          <h2 class="red">Record Not Found</h2>
-          <p>${message}</p>
-        </div>
-        <div class="result-footer-note">
-          For assistance, contact PD International Makeup Academy at +91 90680 85233.
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => closeNavAndDropdown());
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.navbar')) {
+        closeNavAndDropdown();
+      }
+    });
+
+    /* Input Formatting (Groups of 4, Max 12 Digits, Safe Cursor) */
+    function formatGroupedDigits(digits) {
+      return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+
+    function showWarning(msg) {
+      inputWarning.textContent = msg;
+      inputWarning.classList.add('show');
+      regInput.classList.add('input-error');
+    }
+
+    function clearWarning() {
+      inputWarning.classList.remove('show');
+      regInput.classList.remove('input-error');
+    }
+
+    regInput.addEventListener('input', () => {
+      clearWarning();
+      const raw = regInput.value;
+      const selStart = regInput.selectionStart || 0;
+      const digitsBeforeCursor = raw.slice(0, selStart).replace(/[^0-9]/g, '').slice(0, 12).length;
+      const digitsOnly = raw.replace(/[^0-9]/g, '').slice(0, 12);
+      const formatted = formatGroupedDigits(digitsOnly);
+
+      regInput.value = formatted;
+
+      let newCursor = 0;
+      let seenDigits = 0;
+      while (newCursor < formatted.length && seenDigits < digitsBeforeCursor) {
+        if (/\d/.test(formatted[newCursor])) seenDigits++;
+        newCursor++;
+      }
+      if (digitsBeforeCursor > 0 && digitsBeforeCursor % 4 === 0 && formatted[newCursor] === ' ') {
+        newCursor++;
+      }
+      regInput.setSelectionRange(newCursor, newCursor);
+    });
+
+    /* Loading State Helpers */
+    function resetLoadingState() {
+      isRequestActive = false;
+      clearTimeout(slowTimer);
+      clearTimeout(timeoutTimer);
+      slowTimer = null;
+      timeoutTimer = null;
+      slowNote.classList.remove('show');
+      verifyBtn.disabled = false;
+      verifyBtn.innerHTML = '<span>Verify Record</span><svg class="ic" style="width:17px;height:17px;"><use href="#i-arrow-right"/></svg>';
+    }
+
+    function startLoadingState() {
+      isRequestActive = true;
+      verifyBtn.disabled = true;
+      verifyBtn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span>Checking...</span>';
+      slowNote.classList.remove('show');
+
+      clearTimeout(slowTimer);
+      clearTimeout(timeoutTimer);
+
+      slowTimer = setTimeout(() => {
+        if (isRequestActive) {
+          slowNote.classList.add('show');
+        }
+      }, 4000);
+
+      timeoutTimer = setTimeout(() => {
+        if (!isRequestActive) return;
+        const oldScript = document.getElementById('verifyApiScript');
+        if (oldScript) oldScript.remove();
+        resetLoadingState();
+        openConnectionErrorModal();
+      }, 15000);
+    }
+
+    /* Escaping & SVG Helper */
+    function escapeHTML(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function iconSVG(name, size) {
+      return `<svg class="ic" style="width:${size}px;height:${size}px;"><use href="#i-${name}"/></svg>`;
+    }
+
+    /* Modal Open / Close */
+    function openModal() {
+      resultModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      modalCloseX.focus();
+    }
+
+    function closeModal() {
+      if (!resultModal.classList.contains('open')) return;
+      resultModal.classList.remove('open');
+      document.body.style.overflow = '';
+      modalBody.innerHTML = '';
+      activePrintReg = '';
+      document.title = originalTitle;
+
+      if (isRequestActive) {
+        const oldScript = document.getElementById('verifyApiScript');
+        if (oldScript) oldScript.remove();
+        resetLoadingState();
+      }
+
+      regInput.value = '';
+      clearWarning();
+      regInput.focus();
+    }
+
+    modalCloseX.addEventListener('click', closeModal);
+    resultModal.addEventListener('click', (e) => {
+      if (e.target === resultModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (resultModal.classList.contains('open')) {
+          closeModal();
+        }
+        closeNavAndDropdown();
+      }
+    });
+
+    /* Print / Save as PDF Handling */
+    function getIndiaNowFormatted() {
+      const formatted = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      }).format(new Date());
+      return formatted.replace(/\bam\b/i, 'AM').replace(/\bpm\b/i, 'PM') + ' IST';
+    }
+
+    function prepareForPrint() {
+      const pdfSavedEl = document.getElementById('pdfSavedLine');
+      if (pdfSavedEl) {
+        pdfSavedEl.textContent = 'PDF saved on: ' + getIndiaNowFormatted();
+      }
+      if (activePrintReg) {
+        document.title = 'PD International Verification - ' + activePrintReg;
+      }
+    }
+
+    window.addEventListener('beforeprint', prepareForPrint);
+    window.addEventListener('afterprint', () => {
+      document.title = originalTitle;
+    });
+
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      return /Instagram|FBAN|FBAV|WhatsApp|Snapchat|Telegram|Line\/|MicroMessenger/i.test(ua);
+    }
+
+    function handleSavePdfClick() {
+      prepareForPrint();
+      if (isInAppBrowser()) {
+        const note = document.getElementById('inappNote');
+        if (note) note.classList.add('show');
+      }
+      try {
+        window.print();
+      } catch (_) {}
+    }
+
+    /* Render Modal States */
+    function renderVerifiedModal(status, verifiedOn, record) {
+      const isCert = status === 'certificate';
+      const theme = isCert ? '' : 'blue';
+      const pillIcon = isCert ? 'check-circle-2' : 'clock';
+      const pillLabel = isCert ? 'Verified' : 'Active Student';
+      const shieldIcon = isCert ? 'shield-check' : 'user-check';
+      const heading = isCert ? 'Certificate Verified' : 'Active Student Verified';
+      const subtext = isCert
+        ? 'This certificate is officially registered and issued by PD International Makeup Academy.'
+        : 'This student is currently enrolled and pursuing training at PD International Makeup Academy.';
+
+      const gradeLabel = isCert ? 'Final Grade Awarded' : 'Training Status';
+      const gradeRaw = isCert ? String(record.grade || '').trim() : 'Currently Studying';
+      const gradeText = isCert ? (gradeRaw || 'Qualified') : 'Currently Studying';
+      const isBigGrade = isCert && gradeText.length <= 6;
+
+      const nameVal = String(record.name || '').trim() || '-';
+      const guardianVal = String(record.guardianMasked || '').trim();
+      const regVal = String(record.regFormatted || '').trim() || formatGroupedDigits(lastDigitsQueried);
+      const courseVal = String(record.course || '').trim() || '-';
+      const parlourVal = String(record.parlour || '').trim() || '-';
+      const passingYearVal = isCert ? String(record.passingYear || '').trim() : '';
+      const rowBadgeText = isCert ? 'Valid • Certified' : 'In Training';
+      const dbNote = isCert
+        ? 'This record is verified in the official academy database.'
+        : 'Active enrollment verified in the official academy database.';
+
+      activePrintReg = regVal;
+      modalWatermark.style.display = 'flex';
+      modalTopPill.className = `status-pill ${theme}`.trim();
+      modalTopPill.innerHTML = `${iconSVG(pillIcon, 13)}<span>${escapeHTML(pillLabel)}</span>`;
+
+      let rowsHTML = `
+        <div class="detail-row">
+          <span class="detail-key">Student Name</span>
+          <span class="detail-val">${escapeHTML(nameVal)}</span>
         </div>
       `;
 
-      resultCard.classList.add('show');
-      if (window.lucide) window.lucide.createIcons();
-      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function renderVerificationRecord(record) {
-      const cfg = getStatusConfig(record);
-      const resultCard = document.getElementById('resultCard');
-      const resultTopPill = document.getElementById('resultTopPill');
-      const resultContent = document.getElementById('resultContent');
-
-      resultTopPill.className = `status-pill ${cfg.theme === 'green' ? '' : cfg.theme}`;
-      resultTopPill.innerHTML = `<i data-lucide="${cfg.topIcon}" style="width:13px;height:13px;"></i><span>${escapeHTML(cfg.topPillText)}</span>`;
-
-      resultContent.innerHTML = `
-        <div class="verified-banner">
-          <div class="shield-circle ${cfg.theme === 'green' ? '' : cfg.theme}">
-            <i data-lucide="${cfg.shieldIcon}" style="width:28px;height:28px;"></i>
+      if (guardianVal) {
+        rowsHTML += `
+          <div class="detail-row">
+            <span class="detail-key">Guardian / Spouse Name</span>
+            <span class="detail-val">${escapeHTML(guardianVal)}</span>
           </div>
-          <h2 class="${cfg.theme === 'green' ? '' : cfg.theme}">${escapeHTML(cfg.heading)}</h2>
-          <p>${escapeHTML(cfg.subtext)}</p>
+        `;
+      }
 
-          <div class="grade-showcase ${cfg.theme === 'green' ? '' : cfg.theme}">
-            <span class="grade-label">${escapeHTML(cfg.gradeLabel)}</span>
-            <span class="grade-value ${cfg.isGradeBig ? '' : 'text-mode'}">${escapeHTML(cfg.gradeDisplay)}</span>
+      rowsHTML += `
+        <div class="detail-row">
+          <span class="detail-key">Registration No.</span>
+          <span class="detail-val">${escapeHTML(regVal)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Course</span>
+          <span class="detail-val">${escapeHTML(courseVal)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Parlour / Academy</span>
+          <span class="detail-val">${escapeHTML(parlourVal)}</span>
+        </div>
+      `;
+
+      if (isCert && passingYearVal) {
+        rowsHTML += `
+          <div class="detail-row">
+            <span class="detail-key">Passing Year</span>
+            <span class="detail-val">${escapeHTML(passingYearVal)}</span>
+          </div>
+        `;
+      }
+
+      rowsHTML += `
+        <div class="detail-row">
+          <span class="detail-key">Status</span>
+          <span class="row-badge ${theme}">${escapeHTML(rowBadgeText)}</span>
+        </div>
+      `;
+
+      modalBody.innerHTML = `
+        <div class="verified-banner">
+          <div class="shield-circle ${theme}">
+            ${iconSVG(shieldIcon, 28)}
+          </div>
+          <h2 id="modalHeading" class="${theme}">${escapeHTML(heading)}</h2>
+          <p>${escapeHTML(subtext)}</p>
+
+          <div class="grade-showcase ${theme}">
+            <span class="grade-label">${escapeHTML(gradeLabel)}</span>
+            <span class="grade-value ${isBigGrade ? '' : 'text-mode'}">${escapeHTML(gradeText)}</span>
           </div>
         </div>
 
         <div class="details-list">
-          <div class="detail-row">
-            <span class="detail-key">Student Name</span>
-            <span class="detail-val">${escapeHTML(record.name)}</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Guardian / Spouse Name</span>
-            <span class="detail-val">${escapeHTML(record.guardian)}</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Registration No.</span>
-            <span class="detail-val">${escapeHTML(record.regFormatted)}</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Course</span>
-            <span class="detail-val">${escapeHTML(record.course)}</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Parlour / Academy</span>
-            <span class="detail-val">${escapeHTML(record.parlour)}</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-key">Status</span>
-            <span class="row-badge ${cfg.theme === 'green' ? '' : cfg.theme}">${escapeHTML(cfg.rowBadgeText)}</span>
-          </div>
+          ${rowsHTML}
         </div>
 
-        <div class="result-footer-note">
-          ${escapeHTML(cfg.footerNote)}
+        <div class="modal-footer-meta">
+          <div class="verified-on-line">Verified on ${escapeHTML(verifiedOn || '')}</div>
+          <div class="pdf-saved-line" id="pdfSavedLine"></div>
+          <div class="db-note-line">${escapeHTML(dbNote)}</div>
+          <div class="print-only-bottom">This record was verified on the official PD International Makeup Academy website.</div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-pdf" id="savePdfBtn">
+            ${iconSVG('printer', 16)}
+            <span>Save as PDF</span>
+          </button>
+          <button type="button" class="btn-secondary" id="modalCloseBtn">Close</button>
+          <div class="inapp-note" id="inappNote">To save as PDF, please open this page in Chrome or Safari.</div>
         </div>
       `;
 
-      resultCard.classList.add('show');
-      if (window.lucide) window.lucide.createIcons();
-      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('savePdfBtn').addEventListener('click', handleSavePdfClick);
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      openModal();
     }
 
+    function renderSimpleStatusModal(config) {
+      activePrintReg = '';
+      modalWatermark.style.display = 'none';
+      modalTopPill.className = `status-pill ${config.theme}`;
+      modalTopPill.innerHTML = `${iconSVG(config.pillIcon, 13)}<span>${escapeHTML(config.pillLabel)}</span>`;
+
+      const tryAgainBtnHTML = config.showTryAgain
+        ? `<button type="button" class="btn-pdf" id="modalTryAgainBtn">Try again</button>`
+        : '';
+
+      modalBody.innerHTML = `
+        <div class="verified-banner" style="border-bottom:0;padding:34px 24px 28px;">
+          <div class="shield-circle ${config.theme}">
+            ${iconSVG(config.shieldIcon, 28)}
+          </div>
+          <h2 id="modalHeading" class="${config.theme}">${escapeHTML(config.heading)}</h2>
+          <p>${escapeHTML(config.text)}</p>
+        </div>
+
+        <div class="modal-actions">
+          ${tryAgainBtnHTML}
+          <button type="button" class="btn-secondary" id="modalCloseBtn">Close</button>
+        </div>
+      `;
+
+      if (config.showTryAgain) {
+        document.getElementById('modalTryAgainBtn').addEventListener('click', () => {
+          const retryDigits = lastDigitsQueried;
+          resultModal.classList.remove('open');
+          document.body.style.overflow = '';
+          modalBody.innerHTML = '';
+          if (retryDigits && retryDigits.length === 12) {
+            regInput.value = formatGroupedDigits(retryDigits);
+            sendVerifyRequest(retryDigits);
+          }
+        });
+      }
+
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      openModal();
+    }
+
+    function openConnectionErrorModal() {
+      renderSimpleStatusModal({
+        theme: 'neutral',
+        pillIcon: 'alert-circle',
+        pillLabel: 'Connection Problem',
+        shieldIcon: 'alert-circle',
+        heading: 'Connection Problem',
+        text: 'Could not reach the academy database. Please try again.',
+        showTryAgain: true
+      });
+    }
+
+    /* JSONP Callback & Request */
     window.handleVerifyResponse = function(data) {
-      isLoadingData = false;
-      const btn = document.getElementById('verifyBtn');
-      btn.disabled = false;
-      btn.innerHTML = `<span>Verify Record</span><i data-lucide="arrow-right" style="width:17px;height:17px;"></i>`;
-      if (window.lucide) window.lucide.createIcons();
+      if (!isRequestActive) return;
+      resetLoadingState();
 
-      if (!data || !data.ok) {
-        showErrorState('Could not connect to the academy database right now. Please try again in a moment.');
+      if (!data || typeof data !== 'object') {
+        openConnectionErrorModal();
         return;
       }
 
-      if (!data.found || !data.record) {
-        showErrorState(`No student or certificate record matched registration number <strong>${escapeHTML(lastQueriedReg)}</strong>.`);
+      if (data.ok === false) {
+        if (data.error === 'invalid_reg') {
+          showWarning('Please enter the full 12-digit registration number.');
+        } else {
+          openConnectionErrorModal();
+        }
         return;
       }
 
-      renderVerificationRecord(data.record);
+      if (data.ok !== true) {
+        openConnectionErrorModal();
+        return;
+      }
+
+      if (data.found === false) {
+        renderSimpleStatusModal({
+          theme: 'red',
+          pillIcon: 'x-circle',
+          pillLabel: 'Not Found',
+          shieldIcon: 'shield-alert',
+          heading: 'Record Not Found',
+          text: 'Record not found. Please check the registration number and try again.',
+          showTryAgain: false
+        });
+        return;
+      }
+
+      const status = String(data.status || '').toLowerCase();
+
+      if (status === 'certificate' || status === 'training') {
+        if (!data.record || typeof data.record !== 'object') {
+          openConnectionErrorModal();
+          return;
+        }
+        renderVerifiedModal(status, String(data.verifiedOn || ''), data.record);
+        return;
+      }
+
+      if (status === 'left') {
+        renderSimpleStatusModal({
+          theme: 'amber',
+          pillIcon: 'alert-circle',
+          pillLabel: 'Not Completed',
+          shieldIcon: 'alert-triangle',
+          heading: 'Course not completed',
+          text: 'No certificate issued.',
+          showTryAgain: false
+        });
+        return;
+      }
+
+      if (status === 'cancelled') {
+        renderSimpleStatusModal({
+          theme: 'red',
+          pillIcon: 'x-circle',
+          pillLabel: 'Not Valid',
+          shieldIcon: 'shield-alert',
+          heading: 'Registration not valid',
+          text: 'This registration is not valid. Please contact the academy.',
+          showTryAgain: false
+        });
+        return;
+      }
+
+      if (status === 'unknown') {
+        renderSimpleStatusModal({
+          theme: 'amber',
+          pillIcon: 'alert-circle',
+          pillLabel: 'Contact Academy',
+          shieldIcon: 'alert-triangle',
+          heading: 'Unable to confirm',
+          text: 'Please contact the academy to confirm this record.',
+          showTryAgain: false
+        });
+        return;
+      }
+
+      openConnectionErrorModal();
     };
 
-    function verifyRecordOnline(rawInput) {
-      if (isLoadingData) return;
-      isLoadingData = true;
-      lastQueriedReg = rawInput;
+    function sendVerifyRequest(digits12) {
+      if (isRequestActive) return;
 
-      const btn = document.getElementById('verifyBtn');
-      btn.disabled = true;
-      btn.innerHTML = `<span>Checking Database...</span>`;
+      if (resultModal.classList.contains('open')) {
+        resultModal.classList.remove('open');
+        document.body.style.overflow = '';
+        modalBody.innerHTML = '';
+        activePrintReg = '';
+        document.title = originalTitle;
+      }
+
+      lastDigitsQueried = digits12;
+      startLoadingState();
 
       const oldScript = document.getElementById('verifyApiScript');
       if (oldScript) oldScript.remove();
 
       const script = document.createElement('script');
       script.id = 'verifyApiScript';
-      script.src = `${API_URL}?action=verify&reg=${encodeURIComponent(rawInput)}&callback=handleVerifyResponse`;
+      script.src = `${API_URL}?action=verify&reg=${encodeURIComponent(digits12)}&callback=handleVerifyResponse`;
       script.async = true;
       script.onerror = () => {
-        isLoadingData = false;
-        btn.disabled = false;
-        btn.innerHTML = `<span>Verify Record</span><i data-lucide="arrow-right" style="width:17px;height:17px;"></i>`;
-        if (window.lucide) window.lucide.createIcons();
-        showErrorState('Network error while checking database. Please check your internet connection.');
+        if (!isRequestActive) return;
+        resetLoadingState();
+        openConnectionErrorModal();
       };
       document.body.appendChild(script);
     }
 
-    document.getElementById('verifyForm').addEventListener('submit', function(e) {
+    verifyForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const rawInput = document.getElementById('regInput').value.trim();
-      if (!rawInput) return;
-      verifyRecordOnline(rawInput);
+      if (isRequestActive) return;
+
+      const digitsOnly = regInput.value.replace(/[^0-9]/g, '');
+      if (digitsOnly.length !== 12) {
+        showWarning('Please enter the full 12-digit registration number.');
+        regInput.focus();
+        return;
+      }
+
+      clearWarning();
+      sendVerifyRequest(digitsOnly);
     });
   </script>
 </body>
