@@ -1374,7 +1374,7 @@
       const regVal = String(record.regFormatted || '').trim() || formatGroupedDigits(lastDigitsQueried);
       const courseVal = String(record.course || '').trim() || '-';
       const parlourVal = String(record.parlour || '').trim() || '-';
-      const passingYearVal = isCert ? String(record.passingYear || '').trim() : '';
+      const passingPeriodVal = isCert ? String(record.passingYear || '').trim() : '';
       const rowBadgeText = isCert ? 'Valid • Certified' : 'In Training';
       const dbNote = isCert
         ? 'This record is verified in the official academy database.'
@@ -1416,11 +1416,11 @@
         </div>
       `;
 
-      if (isCert && passingYearVal) {
+      if (isCert && passingPeriodVal) {
         rowsHTML += `
           <div class="detail-row">
-            <span class="detail-key">Passing Year</span>
-            <span class="detail-val">${escapeHTML(passingYearVal)}</span>
+            <span class="detail-key">Passing Month &amp; Year</span>
+            <span class="detail-val">${escapeHTML(passingPeriodVal)}</span>
           </div>
         `;
       }
