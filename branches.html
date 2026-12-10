@@ -41,7 +41,7 @@
     }
 
     body {
-      line-height: 1.55;
+      line-height: 1.5;
       padding-bottom: 32px;
       overflow-x: hidden;
       position: relative;
@@ -94,7 +94,7 @@
       z-index: 1;
     }
 
-    /* Slim Sticky Header */
+    /* Slim 3-Part Sticky Header */
     .site-header {
       background: #ffffff;
       border-bottom: 2px solid var(--brand);
@@ -108,10 +108,18 @@
       height: 62px;
       margin: 0 auto;
       padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-left {
+      justify-self: start;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
+      min-width: 0;
     }
 
     .btn-back {
@@ -124,7 +132,7 @@
       color: var(--brand);
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: var(--pill);
       white-space: nowrap;
       flex-shrink: 0;
@@ -138,7 +146,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -166,73 +174,70 @@
       white-space: nowrap;
     }
 
+    .header-center {
+      justify-self: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-call {
+      background: var(--brand);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: var(--pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .header-call:hover {
+      background: var(--brand-dark);
+      transform: translateY(-1px);
+    }
+
     /* Main Container */
     .container {
-      max-width: 960px;
-      margin: 26px auto 0;
+      max-width: 1020px;
+      margin: 24px auto 0;
       padding: 0 16px;
     }
 
-    /* Page Intro Banner */
-    .page-intro {
+    /* Full-Width Head Office Card */
+    .main-card {
       background: var(--card);
       border-radius: 30px;
-      padding: 26px 30px;
+      padding: 30px 32px;
       margin-bottom: 22px;
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.04);
-      border: 1px solid var(--border);
-    }
-
-    .page-intro h1 {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .page-intro p {
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-
-    /* Branch Cards */
-    .branch-list {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .profile-card {
-      background: var(--card);
-      border-radius: 30px;
-      padding: 32px;
       box-shadow: 0 10px 35px rgba(0, 0, 0, 0.045);
-      border: 1px solid var(--border);
-    }
-
-    .profile-card.main-branch {
       border: 1.5px solid rgba(122, 20, 56, 0.22);
     }
 
     .top-label {
       display: inline-block;
       padding: 6px 14px;
-      background: var(--soft);
-      color: var(--brand);
+      background: var(--brand);
+      color: #ffffff;
       border-radius: var(--pill);
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 12px;
     }
 
-    .main-branch .top-label {
-      background: var(--brand);
-      color: #ffffff;
-    }
-
-    .branch-title {
-      font-size: 25px;
+    .main-card h1 {
+      font-size: 27px;
       font-weight: 800;
       line-height: 1.25;
       margin-bottom: 5px;
@@ -244,13 +249,13 @@
       color: var(--brand);
       font-weight: 600;
       font-size: 14.5px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .info-box {
       background: var(--sub-bg);
       border-radius: 20px;
-      padding: 18px 20px;
+      padding: 16px 20px;
       margin-bottom: 20px;
       border: 1px solid rgba(0, 0, 0, 0.05);
     }
@@ -259,7 +264,7 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid #eee9eb;
       font-size: 14px;
     }
@@ -356,90 +361,275 @@
       background: #ecd3dc;
     }
 
-    .btn-view-more {
-      background: var(--soft);
-      color: var(--brand);
-      border: 1px solid rgba(122, 20, 56, 0.16);
-    }
-
-    .btn-view-more:hover {
-      background: #ecd3dc;
-    }
-
-    .btn-view-more .ic-chev {
-      transition: transform 0.2s ease;
-    }
-
-    .btn-view-more[aria-expanded="true"] .ic-chev {
-      transform: rotate(180deg);
-    }
-
-    /* Expandable Services Panel */
-    .more-panel {
-      display: none;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid #eee9eb;
-    }
-
-    .more-panel.open {
-      display: block;
-    }
-
-    .panel-heading {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
+    /* Section Label Above 2-Column Associated Grid */
+    .sub-section-head {
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 4px 14px;
     }
 
-    .panel-heading .ic {
-      color: var(--brand);
-    }
-
-    .service-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .service-tag {
-      background: var(--sub-bg);
+    .sub-section-head h2 {
+      font-size: 18px;
+      font-weight: 800;
       color: var(--text);
-      border: 1px solid rgba(122, 20, 56, 0.14);
-      padding: 6px 13px;
-      border-radius: var(--pill);
+      letter-spacing: -0.01em;
+    }
+
+    .sub-section-head span {
       font-size: 12.5px;
       font-weight: 600;
+      color: var(--muted);
     }
 
-    .branch-about-text {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
+    /* 2-Column Side-by-Side Grid for Associated Branches */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .branch-card {
+      background: var(--card);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.045);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .branch-card.is-expanded {
+      border-color: rgba(122, 20, 56, 0.25);
+    }
+
+    .branch-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #efe6ea;
       margin-bottom: 14px;
     }
 
-    .panel-bottom-bar {
-      display: flex;
-      justify-content: flex-start;
+    .branch-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
     }
 
-    @media (max-width: 600px) {
+    .branch-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .branch-meta {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .branch-phone-line {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-view-details {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--soft);
+      color: var(--brand);
+      border: 1px solid rgba(122, 20, 56, 0.16);
+      padding: 8px 15px;
+      border-radius: var(--pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-view-details:hover {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-view-details .ic-chev {
+      transition: transform 0.2s ease;
+    }
+
+    .btn-view-details[aria-expanded="true"] .ic-chev {
+      transform: rotate(180deg);
+    }
+
+    /* Expanded Details Area inside Associated Branch Card */
+    .branch-details {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #eee9eb;
+    }
+
+    .branch-details.open {
+      display: block;
+    }
+
+    .detail-address-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--sub-bg);
+      padding: 9px 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
+    }
+
+    .detail-address-note .ic {
+      color: var(--brand);
+      margin-top: 2px;
+    }
+
+    .branch-contact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .branch-contact-row .action-btn {
+      padding: 9px 10px;
+      font-size: 12.5px;
+      width: 100%;
+    }
+
+    .services-heading {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .service-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .service-chip {
+      background: var(--sub-bg);
+      color: var(--text);
+      border: 1px solid rgba(122, 20, 56, 0.16);
+      padding: 6px 11px;
+      border-radius: var(--pill);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .service-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .service-chip.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    /* Inline Service Description + Book Now Box */
+    .service-preview {
+      display: none;
+      margin-top: 10px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: #fcf7f9;
+      border: 1.5px solid rgba(122, 20, 56, 0.22);
+    }
+
+    .service-preview.open {
+      display: block;
+    }
+
+    .service-preview-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .service-preview-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .btn-book-service {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--wa);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: var(--pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-book-service:hover {
+      background: var(--wa-dark);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 640px) {
       .header-inner {
         height: 56px;
         padding: 0 12px;
         gap: 6px;
       }
 
+      .header-left {
+        gap: 6px;
+      }
+
       .btn-back {
-        font-size: 12px;
-        padding: 7px 11px;
-        gap: 4px;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+      }
+
+      .btn-back span {
+        display: none;
       }
 
       .brand {
@@ -447,7 +637,7 @@
       }
 
       .brand img {
-        height: 33px;
+        height: 34px;
       }
 
       .brand-title,
@@ -455,42 +645,113 @@
         font-size: 10.5px;
       }
 
+      .header-center {
+        display: none;
+      }
+
+      .header-call {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+      }
+
+      .header-call span {
+        display: none;
+      }
+
       .container {
-        margin-top: 18px;
-        padding: 0 12px;
+        margin-top: 16px;
+        padding: 0 10px;
       }
 
-      .page-intro {
-        padding: 20px 18px;
+      .main-card {
+        padding: 22px 16px;
         border-radius: 24px;
+        margin-bottom: 18px;
       }
 
-      .page-intro h1 {
-        font-size: 21px;
-      }
-
-      .profile-card {
-        padding: 22px 18px;
-        border-radius: 24px;
-      }
-
-      .branch-title {
+      .main-card h1 {
         font-size: 21px;
       }
 
       .actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 9px;
+        gap: 8px;
       }
 
-      .actions .span-full {
-        grid-column: 1 / -1;
+      .actions .action-btn {
+        padding: 10px 8px;
+        font-size: 12.5px;
       }
 
-      .action-btn {
-        padding: 11px 10px;
-        font-size: 13px;
+      /* Keep 2 cards side-by-side on phones */
+      .branches-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .branch-card {
+        padding: 11px;
+        border-radius: 20px;
+      }
+
+      .branch-photo {
+        border-radius: 14px;
+        margin-bottom: 10px;
+      }
+
+      .branch-name {
+        font-size: 14px;
+        margin-bottom: 3px;
+      }
+
+      .branch-meta {
+        font-size: 11.5px;
+        margin-bottom: 2px;
+      }
+
+      .branch-phone-line {
+        font-size: 12px;
+        margin-bottom: 9px;
+      }
+
+      .btn-view-details {
+        padding: 7px 12px;
+        font-size: 11.5px;
+      }
+
+      .branch-contact-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .branch-contact-row .action-btn {
+        font-size: 12px;
+        padding: 8px 8px;
+      }
+
+      .service-chip {
+        font-size: 11px;
+        padding: 5px 9px;
+      }
+
+      .service-preview {
+        padding: 10px 11px;
+      }
+
+      .service-preview-title {
+        font-size: 12.5px;
+      }
+
+      .service-preview-desc {
+        font-size: 11.5px;
+      }
+
+      .btn-book-service {
+        width: 100%;
+        font-size: 12px;
+        padding: 8px 10px;
       }
     }
   </style>
@@ -514,119 +775,187 @@
     <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="" />
   </div>
 
-  <!-- Slim Sticky Header -->
+  <!-- Slim 3-Part Sticky Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="btn-back" aria-label="Back to the home page">
-        <svg class="ic" style="width:15px;height:15px"><use href="#i-arrow-left"/></svg>
-        <span>Back to Home</span>
-      </a>
+      <div class="header-left">
+        <a href="index.html" class="btn-back" aria-label="Back to the home page">
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-arrow-left"/></svg>
+          <span>Back to Home</span>
+        </a>
+        <a href="index.html" class="brand">
+          <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
+          <div class="brand-text">
+            <span class="brand-title">PD INTERNATIONAL</span>
+            <span class="brand-sub">MAKEUP ACADEMY</span>
+          </div>
+        </a>
+      </div>
 
-      <a href="index.html" class="brand">
-        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
-        <div class="brand-text">
-          <span class="brand-title">PD INTERNATIONAL</span>
-          <span class="brand-sub">MAKEUP ACADEMY</span>
-        </div>
-      </a>
+      <div class="header-center">Our Branches</div>
+
+      <div class="header-right">
+        <a href="tel:+919068085233" class="header-call" aria-label="Call the academy">
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-phone"/></svg>
+          <span>Call Now</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="page-intro">
-      <h1>Our Branches</h1>
-      <p>Connect with PD International Makeup Academy and our associated professional beauty studios for appointments and enquiries.</p>
+    <!-- Full-Width Top Head Office Card -->
+    <section class="main-card">
+      <span class="top-label">Head Office &amp; Main Branch</span>
+      <h1>PD International Makeup Academy</h1>
+      <div class="manager">Founder &amp; Lead Makeup Artist – Preeti Dhiman</div>
+
+      <div class="info-box">
+        <div class="info-row">
+          <span class="info-icon"><svg class="ic" style="width:17px;height:17px"><use href="#i-map-pin"/></svg></span>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-value">New Market, Biharigarh, Chhutmalpur, Saharanpur, Uttar Pradesh (247662)</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-icon"><svg class="ic" style="width:17px;height:17px"><use href="#i-clock"/></svg></span>
+          <div>
+            <div class="info-label">Opening Hours</div>
+            <div class="info-value">Daily, 9:00 AM to 8:00 PM</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-icon"><svg class="ic" style="width:17px;height:17px"><use href="#i-phone"/></svg></span>
+          <div>
+            <div class="info-label">Contact Number</div>
+            <div class="info-value">+91 90680 85233</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="tel:+919068085233" class="action-btn btn-call">
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-phone"/></svg>
+          <span>Call Now</span>
+        </a>
+        <a href="https://wa.me/919068085233?text=Hello%20PD%20International%20Makeup%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services%20and%20courses." target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-message-circle"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu" target="_blank" rel="noopener noreferrer" class="action-btn btn-maps">
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-map-pin"/></svg>
+          <span>Google Maps</span>
+        </a>
+        <a href="courses.html" class="action-btn btn-services">
+          <span>View Services</span>
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
     </section>
 
-    <div class="branch-list" id="branchList"></div>
+    <!-- Associated Branches Heading -->
+    <div class="sub-section-head">
+      <h2>Associated Branches</h2>
+      <span>Tap View More for services &amp; booking</span>
+    </div>
+
+    <!-- 2-Column Grid for the 5 Associated Branches -->
+    <section class="branches-grid" id="branchesGrid"></section>
   </main>
 
   <script>
-    const PARLOUR_SERVICES = [
-      'Bridal Makeup',
-      'Engagement & Reception Makeup',
-      'Party Makeup',
-      'Hair Styling & Cutting',
-      'Hair Spa & Treatments',
-      'Facial & Skin Care',
-      'Nail Art & Extensions',
-      'Mehndi',
-      'Pre-Bridal Package',
-      'Waxing & Threading'
-    ];
-
-    const branches = [
+    const BRANCH_SERVICES = [
       {
-        id: 'pd',
-        isMain: true,
-        name: 'PD International Makeup Academy',
-        type: 'Head Office & Main Branch',
-        manager: 'Founder & Lead Makeup Artist – Preeti Dhiman',
-        address: 'New Market, Biharigarh, Chhutmalpur, Saharanpur, Uttar Pradesh (247662)',
-        timing: 'Daily, 9:00 AM to 8:00 PM',
-        phone: '9068085233',
-        phoneDisplay: '+91 90680 85233',
-        mapUrl: 'https://www.google.com/maps/place/PD+International+Makeup+Academy/@30.1002962,77.8268474,19z/data=!4m6!3m5!1s0x8180dc13256973cb:0xb23746aa5bed6dc2!8m2!3d30.1003506!4d77.8273521!16s%2Fg%2F11yk77x1wt?entry=ttu'
+        name: 'Bridal Makeup',
+        desc: 'Complete HD and traditional bridal makeover with skin preparation, detailed eye artistry, hairstyling, and dupatta setting tailored to your wedding look.'
       },
       {
+        name: 'Engagement & Reception Makeup',
+        desc: 'Soft-glam or statement evening makeup designed for engagement, ring ceremony, and wedding reception photography.'
+      },
+      {
+        name: 'Party Makeup',
+        desc: 'Fresh, long-lasting party and festive makeup with customized base, eye look, and hairstyling for family functions and celebrations.'
+      },
+      {
+        name: 'Hair Styling & Cutting',
+        desc: 'Professional haircuts, blow-dry styling, curls, straightening, and bridal or party hairdos suited to your face shape and outfit.'
+      },
+      {
+        name: 'Hair Spa & Treatments',
+        desc: 'Deep-conditioning hair spa, scalp nourishment, and smoothing care to restore shine, softness, and strength to dry or frizzy hair.'
+      },
+      {
+        name: 'Facial & Skin Care',
+        desc: 'Rejuvenating facials, clean-ups, and glow treatments tailored to your skin type for a healthy, radiant complexion.'
+      },
+      {
+        name: 'Nail Art & Extensions',
+        desc: 'Gel and acrylic nail extensions, bridal nail art, chrome finishes, and chip-resistant glossy manicures.'
+      },
+      {
+        name: 'Mehndi',
+        desc: 'Intricate bridal, engagement, and festive mehndi designs applied with rich-stain natural henna.'
+      },
+      {
+        name: 'Pre-Bridal Package',
+        desc: 'Complete pre-wedding beauty care covering skin glow sessions, hair spa, waxing, manicure, and pedicure before your big day.'
+      }
+    ];
+
+    const associatedBranches = [
+      {
         id: 'neelam',
-        isMain: false,
         name: 'Neelam Professional Makeover',
-        type: 'Professional Branch',
         manager: 'Managed by Neelam',
-        address: '',
-        timing: 'Daily, 9:00 AM to 8:00 PM',
+        timing: '9 AM – 8 PM',
         phone: '9058906003',
         phoneDisplay: '+91 90589 06003',
-        about: 'Neelam Professional Makeover is an associated beauty studio connected with PD International Makeup Academy. Contact the branch directly for bridal bookings, parlour services, and appointments.'
+        photo: 'Neelam.jpeg',
+        fallback: 'Hero1.jpeg'
       },
       {
         id: 'nishu',
-        isMain: false,
         name: 'Nishu Professional Makeover',
-        type: 'Professional Branch',
         manager: 'Managed by Nishu',
-        address: '',
-        timing: 'Daily, 9:00 AM to 8:00 PM',
+        timing: '9 AM – 8 PM',
         phone: '9927258254',
         phoneDisplay: '+91 99272 58254',
-        about: 'Nishu Professional Makeover is an associated beauty studio connected with PD International Makeup Academy. Contact the branch directly for bridal bookings, parlour services, and appointments.'
+        photo: 'Nishu.jpeg',
+        fallback: 'Hero2.jpeg'
       },
       {
         id: 'seema',
-        isMain: false,
         name: 'Seema Beauty Parlour',
-        type: 'Professional Branch',
         manager: 'Managed by Seema',
-        address: '',
-        timing: 'Daily, 9:00 AM to 8:00 PM',
+        timing: '9 AM – 8 PM',
         phone: '9368600783',
         phoneDisplay: '+91 93686 00783',
-        about: 'Seema Beauty Parlour is an associated beauty studio connected with PD International Makeup Academy. Contact the branch directly for bridal bookings, parlour services, and appointments.'
+        photo: 'bridalvanity.jpeg',
+        fallback: 'Hero3.jpg'
       },
       {
         id: 'vanshika',
-        isMain: false,
         name: 'Vanshika Beauty Parlour',
-        type: 'Professional Branch',
         manager: 'Managed by Kavita',
-        address: '',
-        timing: 'Daily, 9:00 AM to 8:00 PM',
+        timing: '9 AM – 8 PM',
         phone: '6396829653',
         phoneDisplay: '+91 63968 29653',
-        about: 'Vanshika Beauty Parlour is an associated beauty studio connected with PD International Makeup Academy. Contact the branch directly for bridal bookings, parlour services, and appointments.'
+        photo: 'Kavita.jpeg',
+        fallback: 'Hero4.jpeg'
       },
       {
         id: 'anjani',
-        isMain: false,
         name: 'Professional Anjani Makeover',
-        type: 'Professional Branch',
         manager: 'Managed by Anjani',
-        address: '',
-        timing: 'Daily, 9:00 AM to 8:00 PM',
+        timing: '9 AM – 8 PM',
         phone: '9761488827',
         phoneDisplay: '+91 97614 88827',
-        about: 'Professional Anjani Makeover is an associated beauty studio connected with PD International Makeup Academy. Contact the branch directly for bridal bookings, parlour services, and appointments.'
+        photo: 'Hero5.jpg',
+        fallback: 'shopphoto1.jpeg'
       }
     ];
 
@@ -645,121 +974,118 @@
       return `<svg class="${cls}" style="width:${size}px;height:${size}px"><use href="#i-${name}"/></svg>`;
     }
 
-    const serviceTagsHTML = PARLOUR_SERVICES.map(
-      srv => `<span class="service-tag">${escapeHTML(srv)}</span>`
-    ).join('');
+    const gridEl = document.getElementById('branchesGrid');
 
-    const branchListEl = document.getElementById('branchList');
+    gridEl.innerHTML = associatedBranches.map((b, bIdx) => {
+      const branchWaHref = `https://wa.me/91${b.phone}?text=${encodeURIComponent('Hello ' + b.name + ', I would like to know more about your services.')}`;
 
-    branchListEl.innerHTML = branches.map(b => {
-      const waHref = `https://wa.me/91${b.phone}?text=${encodeURIComponent('Hello, I would like to know more about ' + b.name + '.')}`;
-      const addressText = b.address || 'City & location details will be updated soon.';
-
-      const actionsHTML = b.isMain
-        ? `
-          <div class="actions">
-            <a href="tel:+91${b.phone}" class="action-btn btn-call">
-              ${iconSVG('phone', 15)}
-              <span>Call Now</span>
-            </a>
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">
-              ${iconSVG('message-circle', 15)}
-              <span>WhatsApp</span>
-            </a>
-            <a href="${b.mapUrl}" target="_blank" rel="noopener noreferrer" class="action-btn btn-maps">
-              ${iconSVG('map-pin', 15)}
-              <span>Google Maps</span>
-            </a>
-            <a href="courses.html" class="action-btn btn-services">
-              <span>View Services</span>
-              ${iconSVG('arrow-right', 15)}
-            </a>
-          </div>
-        `
-        : `
-          <div class="actions">
-            <a href="tel:+91${b.phone}" class="action-btn btn-call">
-              ${iconSVG('phone', 15)}
-              <span>Call Now</span>
-            </a>
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">
-              ${iconSVG('message-circle', 15)}
-              <span>WhatsApp</span>
-            </a>
-            <button type="button" class="action-btn btn-view-more span-full" data-branch="${b.id}" aria-expanded="false" aria-controls="panel-${b.id}">
-              <span class="vm-text">View more</span>
-              ${iconSVG('chevron-down', 15, 'ic-chev')}
-            </button>
-          </div>
-
-          <div class="more-panel" id="panel-${b.id}">
-            <div class="panel-heading">
-              ${iconSVG('sparkles', 16)}
-              <span>Available Services</span>
-            </div>
-            <div class="service-tags">
-              ${serviceTagsHTML}
-            </div>
-            <p class="branch-about-text">${escapeHTML(b.about)}</p>
-            <div class="panel-bottom-bar">
-              <button type="button" class="action-btn btn-view-more" data-branch="${b.id}" aria-expanded="true" aria-controls="panel-${b.id}">
-                <span>View less</span>
-                ${iconSVG('chevron-down', 15, 'ic-chev')}
-              </button>
-            </div>
-          </div>
-        `;
+      const chipsHTML = BRANCH_SERVICES.map((srv, sIdx) => `
+        <button type="button" class="service-chip" data-bidx="${bIdx}" data-sidx="${sIdx}">
+          ${escapeHTML(srv.name)}
+        </button>
+      `).join('');
 
       return `
-        <article class="profile-card ${b.isMain ? 'main-branch' : ''}" id="branch-${b.id}">
-          <span class="top-label">${escapeHTML(b.type)}</span>
-          <h2 class="branch-title">${escapeHTML(b.name)}</h2>
-          <div class="manager">${escapeHTML(b.manager)}</div>
-
-          <div class="info-box">
-            <div class="info-row">
-              <span class="info-icon">${iconSVG('map-pin', 17)}</span>
-              <div>
-                <div class="info-label">Address</div>
-                <div class="info-value">${escapeHTML(addressText)}</div>
-              </div>
-            </div>
-
-            <div class="info-row">
-              <span class="info-icon">${iconSVG('clock', 17)}</span>
-              <div>
-                <div class="info-label">Opening Hours</div>
-                <div class="info-value">${escapeHTML(b.timing)}</div>
-              </div>
-            </div>
-
-            <div class="info-row">
-              <span class="info-icon">${iconSVG('phone', 17)}</span>
-              <div>
-                <div class="info-label">Contact Number</div>
-                <div class="info-value">${escapeHTML(b.phoneDisplay)}</div>
-              </div>
-            </div>
+        <article class="branch-card" id="card-${b.id}">
+          <div class="branch-photo">
+            <img src="${b.photo}" onerror="this.onerror=null;this.src='${b.fallback}';" alt="${escapeHTML(b.name)}" loading="lazy" />
           </div>
 
-          ${actionsHTML}
+          <h3 class="branch-name">${escapeHTML(b.name)}</h3>
+          <div class="branch-meta">${escapeHTML(b.manager)}</div>
+          <div class="branch-meta">${escapeHTML(b.timing)}</div>
+          <div class="branch-phone-line">${escapeHTML(b.phoneDisplay)}</div>
+
+          <button type="button" class="btn-view-details" data-toggle-branch="${b.id}" aria-expanded="false" aria-controls="details-${b.id}">
+            <span class="vd-label">View More</span>
+            ${iconSVG('chevron-down', 14, 'ic-chev')}
+          </button>
+
+          <div class="branch-details" id="details-${b.id}">
+            <div class="detail-address-note">
+              ${iconSVG('map-pin', 14)}
+              <span>City &amp; location details will be updated soon.</span>
+            </div>
+
+            <div class="branch-contact-row">
+              <a href="tel:+91${b.phone}" class="action-btn btn-call">
+                ${iconSVG('phone', 14)}
+                <span>Call Now</span>
+              </a>
+              <a href="${branchWaHref}" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">
+                ${iconSVG('message-circle', 14)}
+                <span>WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="services-heading">
+              ${iconSVG('sparkles', 13)}
+              <span>Services (Tap to View &amp; Book)</span>
+            </div>
+
+            <div class="service-chips">
+              ${chipsHTML}
+            </div>
+
+            <div class="service-preview" id="preview-${b.id}"></div>
+          </div>
         </article>
       `;
     }).join('');
 
-    branchListEl.addEventListener('click', (e) => {
-      const toggleBtn = e.target.closest('.btn-view-more');
-      if (!toggleBtn) return;
+    gridEl.addEventListener('click', (e) => {
+      // 1. Toggle View More / View Less on an associated branch card
+      const toggleBtn = e.target.closest('[data-toggle-branch]');
+      if (toggleBtn) {
+        const branchId = toggleBtn.getAttribute('data-toggle-branch');
+        const card = document.getElementById('card-' + branchId);
+        const details = document.getElementById('details-' + branchId);
+        const label = toggleBtn.querySelector('.vd-label');
+        if (!card || !details) return;
 
-      const branchId = toggleBtn.getAttribute('data-branch');
-      const panel = document.getElementById('panel-' + branchId);
-      const topBtn = document.querySelector(`.actions .btn-view-more[data-branch="${branchId}"]`);
-      if (!panel || !topBtn) return;
+        const isOpen = details.classList.toggle('open');
+        card.classList.toggle('is-expanded', isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        if (label) label.textContent = isOpen ? 'View Less' : 'View More';
+        return;
+      }
 
-      const isOpening = !panel.classList.contains('open');
-      panel.classList.toggle('open', isOpening);
-      topBtn.setAttribute('aria-expanded', String(isOpening));
-      topBtn.style.display = isOpening ? 'none' : 'inline-flex';
+      // 2. Tap a service chip inside an expanded branch card
+      const chip = e.target.closest('.service-chip');
+      if (chip) {
+        const bIdx = Number(chip.getAttribute('data-bidx'));
+        const sIdx = Number(chip.getAttribute('data-sidx'));
+        const branch = associatedBranches[bIdx];
+        const service = BRANCH_SERVICES[sIdx];
+        if (!branch || !service) return;
+
+        const card = document.getElementById('card-' + branch.id);
+        const preview = document.getElementById('preview-' + branch.id);
+        if (!card || !preview) return;
+
+        const wasActive = chip.classList.contains('active');
+        card.querySelectorAll('.service-chip.active').forEach(c => c.classList.remove('active'));
+
+        if (wasActive) {
+          preview.classList.remove('open');
+          preview.innerHTML = '';
+          return;
+        }
+
+        chip.classList.add('active');
+        const bookMsg = `Hello ${branch.name}, I would like to book ${service.name}. Please share availability and details.`;
+        const bookHref = `https://wa.me/91${branch.phone}?text=${encodeURIComponent(bookMsg)}`;
+
+        preview.innerHTML = `
+          <div class="service-preview-title">${escapeHTML(service.name)}</div>
+          <p class="service-preview-desc">${escapeHTML(service.desc)}</p>
+          <a href="${bookHref}" target="_blank" rel="noopener noreferrer" class="btn-book-service">
+            ${iconSVG('message-circle', 14)}
+            <span>Book Now</span>
+          </a>
+        `;
+        preview.classList.add('open');
+      }
     });
   </script>
 </body>
