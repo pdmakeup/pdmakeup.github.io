@@ -15,9 +15,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest" defer></script>
-
   <style>
     :root {
       --bg-page: #f6f3f5;
@@ -33,44 +30,149 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: var(--bg-page); color: var(--text-primary); line-height: 1.5; padding-bottom: 54px; overflow-x: hidden; }
+    body { background: var(--bg-page); color: var(--text-primary); line-height: 1.5; padding-bottom: 28px; overflow-x: hidden; position: relative; }
     a { text-decoration: none; color: inherit; }
     img { display: block; max-width: 100%; }
+
+    .ic {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Fixed 7% Center Watermark Logo */
+    .page-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      padding: 24px;
+    }
+    .page-watermark img {
+      width: min(440px, 74vw);
+      max-height: 74vh;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.07;
+    }
+
+    .site-header, .about-container {
+      position: relative;
+      z-index: 1;
+    }
 
     .container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
     .about-container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
 
-    /* Shared Top Strip & Sticky Navbar */
-    .top-strip { background: #ffffff; border-bottom: 1px solid var(--border-light); font-size: 12.5px; color: var(--text-secondary); padding: 9px 0; }
-    .top-strip-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .top-info-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .top-info-item { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
-    .top-info-item:hover { color: var(--brand-maroon); }
-    .top-socials { display: flex; align-items: center; gap: 9px; }
-    .social-circle { width: 29px; height: 29px; border-radius: 50%; background: var(--bg-page); display: inline-flex; align-items: center; justify-content: center; color: var(--text-primary); transition: all 0.25s ease; }
-    .social-circle:hover { background: var(--brand-maroon); color: #ffffff; transform: translateY(-2px); }
-
-    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); margin-bottom: 28px; }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { height: 46px; width: auto; object-fit: contain; flex-shrink: 0; }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-title, .brand-sub { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; color: var(--brand-maroon); line-height: 1.2; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
-    .nav-link { font-size: 14px; font-weight: 500; color: var(--text-primary); transition: color 0.2s; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 10px 0; }
-    .nav-link:hover { color: var(--brand-maroon); }
-    .dropdown { position: relative; }
-    .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px); background: #ffffff; border-radius: 24px; padding: 10px; min-width: 235px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); border: 1px solid var(--border-light); opacity: 0; visibility: hidden; transition: all 0.22s ease; }
-    .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
-    .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; font-size: 13.5px; font-weight: 500; color: var(--text-primary); transition: background 0.2s, color 0.2s; }
-    .dropdown-item:hover { background: var(--brand-maroon-soft); color: var(--brand-maroon); }
-    .btn-primary { background: var(--brand-maroon); color: #ffffff; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; border: none; cursor: pointer; white-space: nowrap; }
-    .btn-primary:hover { background: var(--brand-maroon-dark); transform: translateY(-2px); }
-    .mobile-menu-btn { display: none; background: var(--bg-page); border: none; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    /* Slim 3-Part Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid var(--brand-maroon);
+      margin-bottom: 28px;
+    }
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 62px;
+      gap: 8px;
+    }
+    .header-left {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      color: var(--brand-maroon);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .btn-back:hover {
+      background: var(--brand-maroon-soft);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-title, .brand-sub {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      color: var(--brand-maroon);
+      line-height: 1.18;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .header-center {
+      justify-self: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .header-right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+    }
+    .btn-call {
+      background: var(--brand-maroon);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .btn-call:hover {
+      background: var(--brand-maroon-dark);
+      transform: translateY(-1px);
+    }
 
     /* About Page Cards */
     .card {
-      background: #ffffff; border-radius: 38px; padding: 38px; margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.94); border-radius: 38px; padding: 38px; margin-bottom: 24px;
       box-shadow: 0 12px 36px rgba(0,0,0,0.045); border: 1px solid rgba(0,0,0,0.05);
     }
     .profile-grid {
@@ -96,6 +198,37 @@
     .profile-text {
       color: var(--text-secondary); font-size: 15.5px; line-height: 1.7; margin-bottom: 14px;
     }
+    .view-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-maroon-soft);
+      color: var(--brand-maroon);
+      border: 0;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 2px;
+      transition: background 0.2s;
+    }
+    .view-more-btn:hover {
+      background: #edd4de;
+    }
+    .view-more-btn .ic {
+      transition: transform 0.2s ease;
+    }
+    .view-more-btn[aria-expanded="true"] .ic {
+      transform: rotate(180deg);
+    }
+    .more-bio {
+      display: none;
+      margin-top: 14px;
+    }
+    .more-bio.open {
+      display: block;
+    }
     .highlight-strip {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px;
     }
@@ -110,127 +243,119 @@
     }
     .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
     .why-box { background: #fbf9fa; border-radius: 24px; padding: 22px; border: 1px solid rgba(0,0,0,0.06); }
+    .verify-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-maroon-soft);
+      color: var(--brand-maroon);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 12px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .verify-pill-link:hover {
+      background: var(--brand-maroon);
+      color: #ffffff;
+    }
+    .reviews-cta-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .btn-reviews {
+      background: var(--brand-maroon);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-reviews:hover {
+      background: var(--brand-maroon-dark);
+      transform: translateY(-1px);
+    }
 
     @media (max-width: 768px) {
       .container, .about-container { padding: 0 14px; }
-      .top-strip { font-size: 11px; }
-      .nav-inner { height: 66px; }
-      .brand img { height: 40px; }
-      .brand-title, .brand-sub { font-size: 12.5px; }
-      .btn-primary { padding: 9px 15px; font-size: 13px; }
-      .nav-links { display: none; position: absolute; top: 66px; left: 14px; right: 14px; background: #ffffff; flex-direction: column; align-items: flex-start; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); border: 1px solid var(--border-light); gap: 6px; }
-      .nav-links.active { display: flex; }
-      .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; padding: 4px 0 4px 12px; }
-      .mobile-menu-btn { display: inline-flex; }
       .card { padding: 24px 18px; border-radius: 30px; }
       .profile-grid { grid-template-columns: 1fr; gap: 22px; }
       .profile-name { font-size: 25px; }
       .highlight-strip { grid-template-columns: 1fr; }
     }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 12px; }
+      .header-inner {
+        height: 56px;
+        gap: 6px;
+      }
+      .header-left { gap: 6px; }
+      .btn-back {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+      }
+      .btn-back span { display: none; }
+      .brand { gap: 6px; }
+      .brand img { height: 34px; }
+      .brand-title, .brand-sub { font-size: 10.5px; }
+      .header-center { display: none; }
+      .btn-call {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+      }
+      .btn-call span { display: none; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Info Bar -->
-  <div class="top-strip">
-    <div class="container top-strip-inner">
-      <div class="top-info-left">
-        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="top-info-item">
-          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
-          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)</span>
-        </a>
-        <a href="tel:+919068085233" class="top-info-item">
-          <i data-lucide="phone" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
-          <span>+91 90680 85233</span>
-        </a>
-      </div>
-      <div class="top-socials">
-        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="X">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-      </div>
-    </div>
+  <!-- Hidden Inline SVG Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  </svg>
+
+  <!-- Fixed 7% Center Watermark Logo -->
+  <div class="page-watermark" aria-hidden="true">
+    <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="" />
   </div>
 
-  <!-- Sticky Navigation -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
-        <div class="brand-text">
-          <span class="brand-title">PD INTERNATIONAL</span>
-          <span class="brand-sub">MAKEUP ACADEMY</span>
-        </div>
-      </a>
-
-      <ul class="nav-links" id="navLinks">
-        <li class="dropdown">
-          <a href="index.html" class="nav-link">Home</a>
-          <div class="dropdown-menu" style="min-width:170px;">
-            <a href="admin.html" class="dropdown-item">
-              <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
-              <span>Admin</span>
-            </a>
-          </div>
-        </li>
-        <li><a href="about.html" class="nav-link" style="color:var(--brand-maroon);font-weight:600;">About Us</a></li>
-        <li><a href="services.html" class="nav-link">Services</a></li>
-        <li><a href="courses.html" class="nav-link">Courses</a></li>
-        <li><a href="index.html#artists" class="nav-link">Best Artists</a></li>
-        <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
-
-        <li class="dropdown">
-          <span class="nav-link">
-            Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
-          </span>
-          <div class="dropdown-menu">
-            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Academy Registration</span>
-            </a>
-            <a href="attendance.html" class="dropdown-item">
-              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Attendance</span>
-            </a>
-            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="dropdown-item">
-              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Check Fees</span>
-            </a>
-            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Monthly Test</span>
-            </a>
-            <a href="index.html#results" class="dropdown-item">
-              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Monthly Star Performers</span>
-            </a>
-            <a href="verification.html" class="dropdown-item">
-              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
-              <span>Student Verification</span>
-            </a>
-          </div>
-        </li>
-
-        <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
-      </ul>
-
-      <div style="display:flex;align-items:center;gap:8px;">
-        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
-          <span>Register Now</span>
-          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+  <!-- Slim 3-Part Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="btn-back" aria-label="Back to the home page">
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-arrow-left"/></svg>
+          <span>Back to Home</span>
         </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
-          <i data-lucide="menu" style="width:20px;height:20px;"></i>
-        </button>
+        <a href="index.html" class="brand">
+          <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
+          <div class="brand-text">
+            <span class="brand-title">PD INTERNATIONAL</span>
+            <span class="brand-sub">MAKEUP ACADEMY</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="header-center">About Us</div>
+
+      <div class="header-right">
+        <a href="tel:+919068085233" class="btn-call" aria-label="Call the academy">
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-phone"/></svg>
+          <span>Call Now</span>
+        </a>
       </div>
     </div>
   </header>
@@ -247,11 +372,26 @@
         <h1 class="profile-name">Preeti Dhiman</h1>
         <div class="profile-sub">Senior Makeup Artist, Skin Specialist & Lead Educator</div>
         <p class="profile-text">
-          Preeti Dhiman laid the artistic foundation of <strong>PD International Makeup Academy</strong> with a deep passion for bridal elegance, flawless skin aesthetics, and hands-on beauty education. Starting from a dedicated personal studio, her signature blending techniques and client-first care quickly earned widespread trust across Saharanpur and nearby regions.
+          In 2022, Preeti Dhiman opened a small parlour in her own home with one simple belief: every bride deserves to look and feel her best on the biggest day of her life. She had seen how many girls in village communities dream of a beautiful wedding look, yet rarely get the chance to have it.
         </p>
         <p class="profile-text">
-          As Lead Educator, she personally mentors every batch—guiding students through HD & Airbrush bridal artistry, advanced hair chemical science, Hydra facial protocols, and salon hygiene so they graduate with genuine practical confidence.
+          Today, that belief guides every look she creates. Her signature blending techniques and client-first care have earned the trust of brides across Saharanpur and nearby regions.
         </p>
+        <button type="button" class="view-more-btn" id="viewMoreBtn" aria-expanded="false" aria-controls="preetiMoreBio">
+          <span id="viewMoreLabel">View more</span>
+          <svg class="ic" style="width:15px;height:15px"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="more-bio" id="preetiMoreBio">
+          <p class="profile-text">
+            What began as a small home parlour grew from one promise: no bride should feel unhappy on her wedding day. Preeti gives every bride her full attention, listens to her vision, and creates a look that turns the wedding day into a memory she will cherish for life.
+          </p>
+          <p class="profile-text">
+            In 2025, she joined hands with Shubham Kabeer. Together they opened a new parlour in the market, and with the help of social media advertising it became far easier for brides and students to find us and connect with us.
+          </p>
+          <p class="profile-text">
+            As Lead Educator, Preeti personally mentors every batch, guiding students through HD &amp; Airbrush bridal artistry, advanced hair chemical science, Hydra facial protocols and salon hygiene, so they graduate with genuine practical confidence.
+          </p>
+        </div>
         <div class="quote">
           “Beauty is not about hiding who you are—it is about enhancing the glow and confidence that already lives within you.”
         </div>
@@ -268,10 +408,10 @@
         <h2 class="profile-name">Shubham Kabeer</h2>
         <div class="profile-sub">Brand Expansion, Studio Infrastructure & Digital Operations Head</div>
         <p class="profile-text">
-          Shubham Kabeer spearheaded the commercial transformation of PD International Makeup Academy—turning a home-based beauty setup into a modern, high-footfall commercial salon and certified training institute in New Market, Biharigarh.
+          Shubham Kabeer joined the journey in 2025 and helped turn a home-based beginning into a modern parlour and academy in New Market, Biharigarh. Through a strong market presence and focused social media advertising, he made it far easier for brides and students to discover us and connect with us.
         </p>
         <p class="profile-text">
-          From strategic capital investment in advanced salon machinery and digital brand marketing to building a paperless administrative ecosystem, he oversees all back-office operations—including online student registrations, daily attendance tracking, fee records, and automated monthly online assessments.
+          Behind the scenes, he runs the digital side of the academy: online registrations, attendance, monthly tests, live results and online certificate verification. Everything is organised, transparent and built to earn trust.
         </p>
         <div class="highlight-strip">
           <div class="hl-box">
@@ -296,32 +436,45 @@
       <div class="why-grid">
         <div class="why-box">
           <h3 style="font-size:16px;margin-bottom:6px;color:var(--brand-maroon);">Expert Mentorship</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);">Direct step-by-step demonstrations and live model practice led by Preeti Dhiman.</p>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Direct step-by-step demonstrations and live model practice led by Preeti Dhiman. Small, focused batches give every student real practice and personal guidance.</p>
         </div>
         <div class="why-box">
           <h3 style="font-size:16px;margin-bottom:6px;color:var(--brand-maroon);">Modern Infrastructure</h3>
           <p style="font-size:13.5px;color:var(--text-secondary);">Equipped with Hydra Facial machines, UV nail stations, and ergonomic salon chairs.</p>
         </div>
         <div class="why-box">
-          <h3 style="font-size:16px;margin-bottom:6px;color:var(--brand-maroon);">Digital Academy System</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);">Transparent online registrations, monthly tests, live leaderboards, and attendance tracking.</p>
+          <h3 style="font-size:16px;margin-bottom:6px;color:var(--brand-maroon);">Brides Who Trust Us</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Bridal artistry since 2022. Countless brides have chosen Preeti Dhiman and her team for the most important day of their lives.</p>
         </div>
         <div class="why-box">
-          <h3 style="font-size:16px;margin-bottom:6px;color:var(--brand-maroon);">Trusted by Hundreds</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);">Hundreds of happy brides and successful certified alumni across the region.</p>
+          <h3 style="font-size:16px;margin-bottom:6px;color:var(--brand-maroon);">Online Certificate Verification</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Every PD International certificate can be verified online using its registration number. Our certificate has helped students secure jobs at leading salons and bank loans to start their own work.</p>
+          <a href="verification.html" class="verify-pill-link">
+            <svg class="ic" style="width:14px;height:14px"><use href="#i-shield-check"/></svg>
+            <span>Verify a Certificate</span>
+          </a>
         </div>
+      </div>
+      <div class="reviews-cta-wrap">
+        <a href="index.html#reviews" class="btn-reviews">
+          <svg class="ic" style="width:16px;height:16px"><use href="#i-star"/></svg>
+          <span>Read What Our Students Say</span>
+        </a>
       </div>
     </div>
 
   </div>
 
   <script>
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      document.getElementById('navLinks').classList.toggle('active');
+    const viewMoreBtn = document.getElementById('viewMoreBtn');
+    const viewMoreLabel = document.getElementById('viewMoreLabel');
+    const preetiMoreBio = document.getElementById('preetiMoreBio');
+
+    viewMoreBtn.addEventListener('click', () => {
+      const isOpen = preetiMoreBio.classList.toggle('open');
+      viewMoreBtn.setAttribute('aria-expanded', String(isOpen));
+      viewMoreLabel.textContent = isOpen ? 'View less' : 'View more';
     });
-    window.addEventListener('load', () => {
-      if (window.lucide) window.lucide.createIcons();
-    }, { once: true });
   </script>
 </body>
 </html>
