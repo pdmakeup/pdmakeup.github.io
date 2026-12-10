@@ -15,16 +15,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <script src="https://unpkg.com/lucide@latest" defer></script>
-
   <style>
     :root {
-      --bg-page: #f6f3f5;
-      --bg-card: #ffffff;
-      --bg-subtle: #fbf9fa;
-      --brand-maroon: #7a1438;
-      --brand-maroon-dark: #450a1f;
-      --brand-maroon-soft: #f6e8ed;
+      --m: #7a1438;
+      --md: #450a1f;
+      --ms: #f6e8ed;
+      --g: #e3b857;
+      --bg: #f6f3f5;
+      --card: #ffffff;
+      --sub-bg: #fbf9fa;
+      --t: #1d1d1f;
+      --t2: #6e6e73;
+      --b: rgba(0, 0, 0, 0.08);
+      --sh: 0 12px 36px rgba(0, 0, 0, 0.045);
+      --r-xl: 32px;
+      --r-lg: 24px;
+      --pill: 9999px;
 
       --green-text: #157347;
       --green-bg: #e7f6ee;
@@ -41,82 +47,499 @@
       --holiday-text: #5b21b6;
       --holiday-bg: #f3e8ff;
       --holiday-border: #ddd6fe;
-
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --border-light: rgba(0, 0, 0, 0.08);
-      --shadow-apple: 0 12px 36px rgba(0, 0, 0, 0.045);
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --radius-pill: 9999px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
+    html {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--t);
       -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       line-height: 1.5;
-      padding-bottom: 60px;
+      overflow-x: hidden;
+      padding-bottom: 68px;
+      position: relative;
     }
 
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+    img { display: block; max-width: 100%; }
 
-    /* Shared Top Strip & Sticky Navbar */
-    .top-strip { background: #ffffff; border-bottom: 1px solid var(--border-light); font-size: 12.5px; color: var(--text-secondary); padding: 9px 0; }
-    .top-strip-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .top-info-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .top-info-item { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
-    .top-info-item:hover { color: var(--brand-maroon); }
-    .top-socials { display: flex; align-items: center; gap: 9px; }
-    .social-circle { width: 29px; height: 29px; border-radius: 50%; background: var(--bg-page); display: inline-flex; align-items: center; justify-content: center; color: var(--text-primary); transition: all 0.25s ease; }
-    .social-circle:hover { background: var(--brand-maroon); color: #ffffff; transform: translateY(-2px); }
+    .ic {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
 
-    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); margin-bottom: 24px; }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { height: 46px; width: auto; object-fit: contain; flex-shrink: 0; }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-title, .brand-sub { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; color: var(--brand-maroon); line-height: 1.2; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
-    .nav-link { font-size: 14px; font-weight: 500; color: var(--text-primary); transition: color 0.2s; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 10px 0; }
-    .nav-link:hover { color: var(--brand-maroon); }
-    .dropdown { position: relative; }
-    .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px); background: #ffffff; border-radius: 24px; padding: 10px; min-width: 235px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); border: 1px solid var(--border-light); opacity: 0; visibility: hidden; transition: all 0.22s ease; }
-    .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
-    .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; font-size: 13.5px; font-weight: 500; color: var(--text-primary); transition: background 0.2s, color 0.2s; }
-    .dropdown-item:hover { background: var(--brand-maroon-soft); color: var(--brand-maroon); }
-    .btn-primary { background: var(--brand-maroon); color: #ffffff; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; border: none; cursor: pointer; white-space: nowrap; }
-    .btn-primary:hover { background: var(--brand-maroon-dark); transform: translateY(-2px); }
-    .mobile-menu-btn { display: none; background: var(--bg-page); border: none; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .w { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
 
-    /* Header Card */
+    /* Top Info Strip */
+    .bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--b);
+      font-size: 12.5px;
+      color: var(--t2);
+      padding: 8px 0;
+    }
+    .bar .w {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+    }
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bar a:hover { color: var(--m); }
+    .top-socials {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sc {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--t);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .sc:hover {
+      background: var(--m);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Sticky Navbar (No blur/backdrop-filter) */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 1px solid var(--b);
+      margin-bottom: 24px;
+    }
+    .nav .w {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--m);
+      text-transform: uppercase;
+      line-height: 1.2;
+      min-width: 0;
+    }
+    .brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .menu > li > a, .menu > li > button {
+      background: none;
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      padding: 10px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .menu > li > a:hover, .menu > li > button:hover {
+      color: var(--m);
+    }
+
+    .dd { position: relative; }
+    .dd-box {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border: 1px solid var(--b);
+      border-radius: 22px;
+      padding: 8px;
+      min-width: 235px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+      z-index: 1100;
+    }
+    .dd:hover .dd-box, .dd.open .dd-box { display: block; }
+    .dd-box a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--t);
+      transition: background 0.18s, color 0.18s;
+    }
+    .dd-box a:hover, .dd-box a.active-dd {
+      background: var(--ms);
+      color: var(--m);
+      font-weight: 600;
+    }
+
+    .nr {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--m);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--pill);
+      font-weight: 600;
+      font-size: 13.5px;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--md);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(122, 20, 56, 0.25);
+    }
+
+    .cal-trigger-btn {
+      padding: 9px 15px;
+      font-size: 13px;
+      box-shadow: 0 6px 18px rgba(122, 20, 56, 0.18);
+    }
+    .cal-trigger-btn.active {
+      background: var(--md);
+      box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.18);
+    }
+
+    #mb {
+      display: none;
+      background: var(--ms);
+      color: var(--m);
+      border: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Smooth-Scrolling Academy Calendar Popup */
+    .cal-popup {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 356px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      border: 1px solid rgba(122, 20, 56, 0.16);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+      z-index: 1600;
+      display: none;
+      overflow: hidden;
+      animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cal-popup.open {
+      display: block;
+    }
+
+    .cal-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--sub-bg);
+      border-bottom: 1px solid var(--b);
+    }
+    .cal-pop-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--t);
+    }
+    .cal-pop-title .ic { color: var(--m); }
+
+    .cal-pop-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-today-btn {
+      background: var(--ms);
+      color: var(--m);
+      border: 1px solid rgba(122, 20, 56, 0.16);
+      border-radius: var(--pill);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .cal-today-btn:hover {
+      background: var(--m);
+      color: #ffffff;
+    }
+    .cal-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--b);
+      background: #ffffff;
+      color: var(--t2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .cal-close-btn:hover {
+      background: var(--ms);
+      color: var(--m);
+    }
+
+    .cal-weekdays-bar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      padding: 8px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--b);
+      text-align: center;
+    }
+    .cal-weekdays-bar span {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--t2);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .cal-weekdays-bar span:first-child {
+      color: var(--red-text);
+    }
+
+    .cal-scroll-box {
+      height: 360px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 0 14px 14px;
+      background: #ffffff;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(122, 20, 56, 0.28) transparent;
+    }
+    .cal-scroll-box::-webkit-scrollbar {
+      width: 5px;
+    }
+    .cal-scroll-box::-webkit-scrollbar-thumb {
+      background: rgba(122, 20, 56, 0.28);
+      border-radius: 99px;
+    }
+
+    .cal-month-block {
+      padding-top: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--b);
+    }
+    .cal-month-block:last-child {
+      border-bottom: none;
+    }
+
+    .cal-month-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #ffffff;
+      padding: 8px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--m);
+    }
+    .cal-sheet-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--ms);
+      color: var(--m);
+      padding: 2px 9px;
+      border-radius: var(--pill);
+    }
+
+    .cal-days-matrix {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--t);
+      position: relative;
+      user-select: none;
+    }
+    .cal-cell.empty {
+      pointer-events: none;
+    }
+    .cal-cell.sunday {
+      color: var(--red-text);
+      background: #fff6f6;
+    }
+    .cal-cell.class-day {
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-weight: 700;
+    }
+    .cal-cell.sheet-off {
+      background: var(--holiday-bg);
+      color: var(--holiday-text);
+      font-weight: 700;
+    }
+    .cal-cell.today {
+      background: var(--m) !important;
+      color: #ffffff !important;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(122, 20, 56, 0.32);
+    }
+
+    .cal-pop-foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: var(--sub-bg);
+      border-top: 1px solid var(--b);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--t2);
+    }
+    .cal-leg {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .cal-dot.today { background: var(--m); }
+    .cal-dot.cls { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .cal-dot.off { background: #fff6f6; border: 1px solid var(--red-border); }
+
+    /* Header & Search Card */
     .header-card {
-      background: var(--bg-card);
-      border-radius: var(--radius-xl);
+      background: var(--card);
+      border-radius: var(--r-xl);
       padding: 28px 30px;
-      box-shadow: var(--shadow-apple);
-      border: 1px solid var(--border-light);
+      box-shadow: var(--sh);
+      border: 1px solid var(--b);
       margin-bottom: 20px;
     }
 
-    .header-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
-    .brand-row { display: flex; align-items: center; gap: 14px; }
-    .brand-row img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
-    .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.2; }
-    .header-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 3px; }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-row img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .header-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--t);
+      line-height: 1.2;
+    }
+    .header-sub {
+      font-size: 13.5px;
+      color: var(--t2);
+      margin-top: 3px;
+    }
 
     .month-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--brand-maroon);
+      background: var(--m);
       color: #ffffff;
       padding: 10px 20px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--pill);
       font-size: 14.5px;
       font-weight: 700;
       box-shadow: 0 8px 20px rgba(122, 20, 56, 0.22);
@@ -129,10 +552,9 @@
       flex-wrap: wrap;
       gap: 14px;
       padding-top: 18px;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--b);
     }
 
-    /* Fixed Search Box with Inline SVG Lens Inside */
     .search-box {
       position: relative;
       flex: 1 1 280px;
@@ -147,46 +569,128 @@
       transform: translateY(-50%);
       width: 16px;
       height: 16px;
-      color: var(--text-secondary);
+      color: var(--t2);
       pointer-events: none;
     }
 
     .search-input {
       width: 100%;
       padding: 11px 16px 11px 42px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--pill);
       border: 1px solid #d2d2d7;
-      background: var(--bg-subtle);
+      background: var(--sub-bg);
       font-size: 14px;
       font-family: inherit;
-      color: var(--text-primary);
+      color: var(--t);
       outline: none;
       transition: all 0.2s;
     }
 
-    .search-input:focus { background: #ffffff; border-color: var(--brand-maroon); box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1); }
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--m);
+      box-shadow: 0 0 0 3px rgba(122, 20, 56, 0.1);
+    }
 
-    .legend-group { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 12px; font-weight: 600; }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: var(--radius-pill); }
+    .legend-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--pill);
+    }
     .legend-p { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
     .legend-a { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
     .legend-h { background: var(--holiday-bg); color: var(--holiday-text); border: 1px solid var(--holiday-border); }
-    .legend-n { background: #f2f2f5; color: var(--text-secondary); border: 1px solid var(--border-light); }
+    .legend-n { background: #f2f2f5; color: var(--t2); border: 1px solid var(--b); }
 
     /* Unified Master Attendance Table Card */
-    .table-card { background: var(--bg-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-apple); border: 1px solid var(--border-light); overflow: hidden; }
-    .table-hint { padding: 12px 24px; background: var(--bg-subtle); border-bottom: 1px solid var(--border-light); font-size: 12.5px; font-weight: 500; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-card {
+      background: var(--card);
+      border-radius: var(--r-xl);
+      box-shadow: var(--sh);
+      border: 1px solid var(--b);
+      overflow: hidden;
+    }
+    .table-hint {
+      padding: 12px 24px;
+      background: var(--sub-bg);
+      border-bottom: 1px solid var(--b);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--t2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
 
-    table.att-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
-    .att-table thead th { background: #fafafa; color: var(--text-secondary); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; padding: 14px 10px; border-bottom: 1px solid var(--border-light); white-space: nowrap; text-align: center; }
-    .att-table thead th.sticky-col { position: sticky; left: 0; z-index: 5; background: #fafafa; text-align: left; padding-left: 22px; min-width: 195px; box-shadow: 4px 0 12px rgba(0, 0, 0, 0.03); }
-    .att-table thead th.holiday-th { background: var(--holiday-bg); color: var(--holiday-text); }
+    table.att-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13.5px;
+    }
+    .att-table thead th {
+      background: #fafafa;
+      color: var(--t2);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--b);
+      white-space: nowrap;
+      text-align: center;
+    }
+    .att-table thead th.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      background: #fafafa;
+      text-align: left;
+      padding-left: 22px;
+      min-width: 195px;
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.03);
+    }
+    .att-table thead th.holiday-th {
+      background: var(--holiday-bg);
+      color: var(--holiday-text);
+    }
 
     .att-table tbody tr.student-row:hover td { background: #fcf8fa; }
-    .att-table tbody tr.student-row.active-row td { background: var(--brand-maroon-soft); }
-    .att-table tbody td { padding: 12px 8px; border-bottom: 1px solid var(--border-light); text-align: center; vertical-align: middle; background: #ffffff; white-space: nowrap; }
-    .att-table tbody td.sticky-col { position: sticky; left: 0; z-index: 4; text-align: left; padding: 12px 16px 12px 22px; min-width: 195px; box-shadow: 4px 0 12px rgba(0, 0, 0, 0.03); }
+    .att-table tbody tr.student-row.active-row td { background: var(--ms); }
+    .att-table tbody td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--b);
+      text-align: center;
+      vertical-align: middle;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+    .att-table tbody td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      text-align: left;
+      padding: 12px 16px 12px 22px;
+      min-width: 195px;
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.03);
+    }
 
     .student-trigger {
       display: block;
@@ -201,22 +705,53 @@
       transition: background 0.15s ease;
     }
     .student-trigger:hover { background: rgba(122, 20, 56, 0.06); }
-    .st-name { display: block; font-size: 14.5px; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
-    .student-trigger:hover .st-name, .active-row .st-name { color: var(--brand-maroon); }
-    .st-reg { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.04em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .st-name {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--t);
+      line-height: 1.25;
+    }
+    .student-trigger:hover .st-name, .active-row .st-name { color: var(--m); }
+    .st-reg {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--t2);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .pct-pill { display: inline-block; padding: 4px 11px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pct-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: var(--pill);
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
     .pct-high { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
     .pct-mid { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
     .pct-low { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
 
-    .mark-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 9px; font-size: 12px; font-weight: 800; }
+    .mark-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
     .mark-p { background: var(--green-bg); color: var(--green-text); }
     .mark-a { background: var(--red-bg); color: var(--red-text); }
     .mark-h { background: var(--holiday-bg); color: var(--holiday-text); font-size: 10px; font-weight: 700; padding: 0 7px; }
     .mark-n { background: #f4f4f6; color: #a1a1aa; }
 
-    /* Real Calendar Floating Dropdown Card */
+    /* Real Calendar Floating Student Popup */
     .student-popover {
       position: fixed;
       z-index: 2000;
@@ -244,15 +779,41 @@
       flex-wrap: wrap;
       gap: 10px;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--b);
       margin-bottom: 12px;
     }
-    .pop-identity { display: flex; align-items: center; gap: 11px; }
-    .pop-avatar { width: 42px; height: 42px; border-radius: 14px; background: var(--brand-maroon-soft); color: var(--brand-maroon); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .pop-name { font-size: 16.5px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
-    .pop-reg { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .pop-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .pop-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--ms);
+      color: var(--m);
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pop-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--t);
+      line-height: 1.2;
+    }
+    .pop-reg {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--t2);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* Present & Absent Days Count Badges */
     .pop-counts {
       display: flex;
       align-items: center;
@@ -261,7 +822,7 @@
     }
     .cnt-pill {
       padding: 5px 10px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--pill);
       font-size: 11.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
@@ -269,7 +830,6 @@
     .cnt-p { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
     .cnt-a { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
 
-    /* Real Weekday Header (S M T W T F S) */
     .pop-weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -280,16 +840,32 @@
     .pop-weekdays span {
       font-size: 11px;
       font-weight: 800;
-      color: var(--text-secondary);
+      color: var(--t2);
       padding: 3px 0;
     }
-    .pop-weekdays span:first-child {
-      color: var(--red-text);
-    }
+    .pop-weekdays span:first-child { color: var(--red-text); }
 
-    .pop-days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-    .pop-day { border-radius: 10px; padding: 6px 2px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px solid transparent; min-height: 44px; }
-    .pop-day.empty { background: transparent; border-color: transparent; }
+    .pop-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .pop-day {
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: 1px solid transparent;
+      min-height: 44px;
+    }
+    .pop-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
     .pop-day-num { font-size: 10px; font-weight: 700; opacity: 0.85; }
     .pop-day-val { font-size: 11px; font-weight: 800; line-height: 1.1; }
     .pop-day.p { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
@@ -298,24 +874,94 @@
     .pop-day.h .pop-day-val { font-size: 8px; font-weight: 700; }
     .pop-day.n { background: #f5f5f7; color: #9e9ea4; }
 
-    /* Fast Skeleton Loader */
-    .skel-box { background: #ffffff; border-radius: var(--radius-xl); padding: 26px; border: 1px solid var(--border-light); box-shadow: var(--shadow-apple); }
-    .skel-line { height: 18px; border-radius: 99px; background: linear-gradient(90deg, #f0ecee 25%, #f8f5f7 50%, #f0ecee 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; margin-bottom: 14px; }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .skel-box {
+      background: #ffffff;
+      border-radius: var(--r-xl);
+      padding: 26px;
+      border: 1px solid var(--b);
+      box-shadow: var(--sh);
+    }
+    .skel-line {
+      height: 18px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #f0ecee 25%, #f8f5f7 50%, #f0ecee 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
 
-    .state-box { background: #ffffff; border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; color: var(--text-secondary); font-size: 15px; font-weight: 500; border: 1px dashed rgba(122, 20, 56, 0.25); }
+    .state-box {
+      background: #ffffff;
+      border-radius: var(--r-xl);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--t2);
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px dashed rgba(122, 20, 56, 0.25);
+    }
+    .retry-btn {
+      margin-top: 14px;
+    }
 
-    @media (max-width: 768px) {
-      .container { padding: 0 14px; }
-      .top-strip { font-size: 11px; }
-      .nav-inner { height: 66px; }
-      .brand img { height: 40px; }
-      .brand-title, .brand-sub { font-size: 12.5px; }
-      .btn-primary { padding: 9px 15px; font-size: 13px; }
-      .nav-links { display: none; position: absolute; top: 66px; left: 14px; right: 14px; background: #ffffff; flex-direction: column; align-items: flex-start; padding: 18px; border-radius: 26px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); border: 1px solid var(--border-light); gap: 6px; }
-      .nav-links.active { display: flex; }
-      .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; box-shadow: none; padding: 4px 0 4px 12px; }
-      .mobile-menu-btn { display: inline-flex; }
+    /* Floating WhatsApp */
+    .fw {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4);
+    }
+
+    @media (max-width: 960px) {
+      #mb { display: flex; }
+      .menu {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 12px;
+        right: 12px;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 16px;
+        border-radius: 22px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+      }
+      .menu.on { display: flex; }
+      .dd-box {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        padding: 0 0 0 12px;
+      }
+      .brand { font-size: 11px; }
+      .cal-trigger-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      .cal-popup {
+        position: fixed;
+        top: 118px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-width: 400px;
+        margin-left: auto;
+      }
     }
 
     @media (max-width: 640px) {
@@ -323,119 +969,158 @@
       .header-title { font-size: 20px; }
       .table-card { border-radius: 24px; }
       .att-table thead th.sticky-col,
-      .att-table tbody td.sticky-col { min-width: 158px; padding-left: 14px; padding-right: 10px; }
+      .att-table tbody td.sticky-col {
+        min-width: 158px;
+        padding-left: 14px;
+        padding-right: 10px;
+      }
       .st-name { font-size: 13.5px; }
       .st-reg { font-size: 11px; }
+      .cal-scroll-box {
+        height: 320px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Info Bar -->
-  <div class="top-strip">
-    <div class="container top-strip-inner">
-      <div class="top-info-left">
-        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="top-info-item">
-          <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
-          <span>New Market, Biharigarh, Chhutmalpur, Saharanpur, UP (247662)</span>
-        </a>
-        <a href="tel:+919068085233" class="top-info-item">
-          <i data-lucide="phone" style="width:14px;height:14px;color:var(--brand-maroon);"></i>
-          <span>+91 90680 85233</span>
+  <!-- Hidden Inline SVG Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></symbol>
+    <symbol id="i-credit-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
+    <symbol id="i-file-check-2" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="m3 15 2 2 4-4"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  </svg>
+
+  <!-- Top Info Strip -->
+  <div class="bar">
+    <div class="w">
+      <div class="bar-left">
+        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          New Market, Biharigarh, Chhutmalpur, Saharanpur, UP 247662
         </a>
       </div>
+
       <div class="top-socials">
-        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+        <a href="https://www.instagram.com/pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="Instagram">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
         </a>
-        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
+        <a href="https://www.youtube.com/@pdinternationalmakeup" target="_blank" rel="noopener" class="sc" aria-label="YouTube">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </a>
-        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
+        <a href="https://www.facebook.com/pdinternationalmakeup/" target="_blank" rel="noopener" class="sc" aria-label="Facebook">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
         </a>
-        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="social-circle" aria-label="X">
+        <a href="https://x.com/pdmakeup" target="_blank" rel="noopener" class="sc" aria-label="X">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://maps.app.goo.gl/eMQJpAcHY4qzKbYT9" target="_blank" rel="noopener" class="sc" aria-label="Google Maps">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Sticky Navigation -->
-  <header class="navbar">
-    <div class="container nav-inner">
+  <!-- Sticky Navbar -->
+  <header class="nav">
+    <div class="w">
       <a href="index.html" class="brand">
-        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg';" alt="PD International Makeup Academy" />
-        <div class="brand-text">
-          <span class="brand-title">PD INTERNATIONAL</span>
-          <span class="brand-sub">MAKEUP ACADEMY</span>
-        </div>
+        <img src="Pdlogo1.png" onerror="this.onerror=null;this.src='Pdlogo2.jpg'" alt="PD International Makeup Academy" />
+        <span>PD International<br>Makeup Academy</span>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li class="dropdown">
-          <a href="index.html" class="nav-link">Home</a>
-          <div class="dropdown-menu" style="min-width:170px;">
-            <a href="admin.html" class="dropdown-item">
-              <i data-lucide="lock" style="width:15px;height:15px;color:var(--brand-maroon);"></i>
-              <span>Admin</span>
-            </a>
-          </div>
-        </li>
-        <li><a href="about.html" class="nav-link">About Us</a></li>
-        <li><a href="services.html" class="nav-link">Services</a></li>
-        <li><a href="courses.html" class="nav-link">Courses</a></li>
-        <li><a href="branches.html" class="nav-link">Our Branches</a></li>
-        <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="courses.html">Academy</a></li>
+        <li><a href="branches.html">Our Branches</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
 
-        <li class="dropdown">
-          <span class="nav-link" style="color:var(--brand-maroon);font-weight:600;">
-            Student <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
-          </span>
-          <div class="dropdown-menu">
-            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="user-plus" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+        <li class="dd">
+          <button id="ddb" type="button" style="color:var(--m);font-weight:600;">
+            Student <svg class="ic" style="width:15px;height:15px;"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="dd-box">
+            <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener">
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-user-plus"/></svg>
               <span>Academy Registration</span>
             </a>
-            <a href="attendance.html" class="dropdown-item">
-              <i data-lucide="calendar-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="attendance.html" class="active-dd">
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-calendar-check"/></svg>
               <span>Attendance</span>
             </a>
-            <a href="#fees-card" onclick="alert('Student Fees portal will be connected soon.'); return false;" class="dropdown-item">
-              <i data-lucide="credit-card" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="checkfees.html">
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-credit-card"/></svg>
               <span>Check Fees</span>
             </a>
-            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener" class="dropdown-item">
-              <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="https://script.google.com/macros/s/AKfycbxkDYOhcgksk8kNq4JSM8HglO33r4xmTfq_brdgqMx0YeFUuUUy8-xxp15HKDw5zqvT/exec" target="_blank" rel="noopener">
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-file-check-2"/></svg>
               <span>Monthly Test</span>
             </a>
-            <a href="index.html#results" class="dropdown-item">
-              <i data-lucide="trophy" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="index.html#results">
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-trophy"/></svg>
               <span>Monthly Star Performers</span>
             </a>
-            <a href="verification.html" class="dropdown-item">
-              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--brand-maroon);"></i>
+            <a href="verification.html">
+              <svg class="ic" style="width:16px;height:16px;color:var(--m);"><use href="#i-shield-check"/></svg>
               <span>Student Verification</span>
             </a>
           </div>
         </li>
 
-        <li><a href="index.html#contact" class="nav-link">Contact Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
 
-      <div style="display:flex;align-items:center;gap:8px;">
-        <a href="https://forms.gle/kGHebFKwBiLBwxmHA" target="_blank" rel="noopener" class="btn-primary">
-          <span>Register Now</span>
-          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
-        </a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
-          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+      <div class="nr" id="calWrap">
+        <button type="button" class="btn cal-trigger-btn" id="calTriggerBtn" aria-expanded="false" aria-controls="calPopup">
+          <svg class="ic" style="width:15px;height:15px;"><use href="#i-calendar"/></svg>
+          <span id="calTriggerLabel">Calendar</span>
         </button>
+
+        <button id="mb" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="ic" style="width:20px;height:20px;"><use href="#i-menu"/></svg>
+        </button>
+
+        <!-- Smooth Vertical-Scroll Multi-Month Calendar Popup -->
+        <div class="cal-popup" id="calPopup" role="dialog" aria-label="Academy Calendar">
+          <div class="cal-pop-head">
+            <div class="cal-pop-title">
+              <svg class="ic" style="width:16px;height:16px;"><use href="#i-calendar"/></svg>
+              <span>Academy Calendar</span>
+            </div>
+            <div class="cal-pop-actions">
+              <button type="button" class="cal-today-btn" id="calTodayBtn">Today</button>
+              <button type="button" class="cal-close-btn" id="calCloseBtn" aria-label="Close calendar">
+                <svg class="ic" style="width:15px;height:15px;"><use href="#i-x"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cal-weekdays-bar" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+
+          <div class="cal-scroll-box" id="calScrollBox"></div>
+
+          <div class="cal-pop-foot">
+            <span class="cal-leg"><i class="cal-dot today"></i> Today</span>
+            <span class="cal-leg"><i class="cal-dot cls"></i> Class Day</span>
+            <span class="cal-leg"><i class="cal-dot off"></i> Sunday / Off</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="container">
+  <div class="w">
     <!-- Header & Search Card -->
     <section class="header-card">
       <div class="header-top">
@@ -448,7 +1133,7 @@
         </div>
 
         <div class="month-pill" id="monthYearBadge">
-          <i data-lucide="calendar" style="width:16px;height:16px;"></i>
+          <svg class="ic" style="width:16px;height:16px;"><use href="#i-calendar"/></svg>
           <span>Loading Period...</span>
         </div>
       </div>
@@ -491,14 +1176,29 @@
   <!-- Real Calendar Floating Student Popup -->
   <div class="student-popover" id="studentPopover" role="dialog" aria-modal="false"></div>
 
-  <script>
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      document.getElementById('navLinks').classList.toggle('active');
-    });
+  <!-- Floating Bottom-Right WhatsApp -->
+  <a class="fw" href="https://wa.me/919068085233?text=Hello%20PD%20International%20Makeup%20Academy%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg class="ic" style="width:25px;height:25px;"><use href="#i-message-circle"/></svg>
+  </a>
 
+  <script>
+    const $ = id => document.getElementById(id);
     const API_URL = 'https://script.google.com/macros/s/AKfycbyTLeMDeqAayekqWg6cO4vrLmEp5BAtDLMz9I4zEA8213Ro0o6o-FcMwuLrem7Ms0wH/exec';
     const CACHE_KEY = 'pd_attendance_cache_v1';
 
+    // Mobile Menu & Dropdown
+    $('mb').onclick = e => {
+      e.stopPropagation();
+      closeAcademyCalendar();
+      const o = $('menu').classList.toggle('on');
+      $('mb').setAttribute('aria-expanded', o);
+    };
+    $('ddb').onclick = e => {
+      e.stopPropagation();
+      e.currentTarget.parentElement.classList.toggle('open');
+    };
+
+    // Attendance Portal State & Logic
     let allStudents = [];
     let filteredStudents = [];
     let currentMonthName = '';
@@ -507,9 +1207,10 @@
     let activeDateSet = new Set();
     let activeStudentIndex = null;
 
-    window.addEventListener('load', () => {
-      if (window.lucide) window.lucide.createIcons();
-    }, { once: true });
+    let fetchAttempt = 0;
+    const MAX_RETRIES = 2;
+    let attemptTimer = null;
+    let isAttendanceLoaded = false;
 
     const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -530,18 +1231,186 @@
       december: 11, dec: 11
     };
 
-    function getMonthMeta(monthName, yearStr) {
-      const mIdx = MONTHS_MAP[String(monthName || '').trim().toLowerCase()];
-      const y = parseInt(yearStr, 10) || new Date().getFullYear();
-      if (mIdx === undefined) {
-        return { daysInMonth: 31, firstWeekday: 0 };
-      }
+    const FULL_MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const SHORT_MONTH_NAMES = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+
+    function getIndiaTodayParts() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach(p => { if (p.type !== 'literal') map[p.type] = parseInt(p.value, 10); });
       return {
-        daysInMonth: new Date(y, mIdx + 1, 0).getDate(),
-        firstWeekday: new Date(y, mIdx, 1).getDay() // 0 = Sunday, 1 = Monday ... 6 = Saturday
+        year: map.year || new Date().getFullYear(),
+        month: (map.month || (new Date().getMonth() + 1)) - 1,
+        day: map.day || new Date().getDate()
       };
     }
 
+    function getMonthMeta(monthName, yearStr) {
+      const mIdx = MONTHS_MAP[String(monthName || '').trim().toLowerCase()];
+      const y = parseInt(yearStr, 10) || getIndiaTodayParts().year;
+      if (mIdx === undefined) {
+        return { daysInMonth: 31, firstWeekday: 0, monthIndex: -1, year: y };
+      }
+      return {
+        daysInMonth: new Date(y, mIdx + 1, 0).getDate(),
+        firstWeekday: new Date(y, mIdx, 1).getDay(),
+        monthIndex: mIdx,
+        year: y
+      };
+    }
+
+    /* ---------- Top-Right Smooth-Scrolling Academy Calendar Popup ---------- */
+    let calendarBuilt = false;
+
+    function buildScrollableCalendar() {
+      const box = $('calScrollBox');
+      const today = getIndiaTodayParts();
+      const sheetMeta = getMonthMeta(currentMonthName, currentYearVal);
+
+      // Anchor around today's date: 12 months back through 12 months ahead (25 months total)
+      const baseDate = new Date(today.year, today.month, 1);
+      let html = '';
+
+      for (let offset = -12; offset <= 12; offset++) {
+        const d = new Date(baseDate.getFullYear(), baseDate.getMonth() + offset, 1);
+        const yr = d.getFullYear();
+        const mo = d.getMonth();
+        const daysInMo = new Date(yr, mo + 1, 0).getDate();
+        const firstDay = new Date(yr, mo, 1).getDay();
+
+        const isTodayMonth = (yr === today.year && mo === today.month);
+        const isSheetMonth = (sheetMeta.monthIndex !== -1 && yr === sheetMeta.year && mo === sheetMeta.monthIndex);
+
+        let cells = '';
+        for (let blank = 0; blank < firstDay; blank++) {
+          cells += `<div class="cal-cell empty" aria-hidden="true"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMo; day++) {
+          const weekday = (firstDay + day - 1) % 7;
+          const classes = ['cal-cell'];
+
+          if (weekday === 0) classes.push('sunday');
+          if (isSheetMonth) {
+            if (activeDateSet.has(day)) {
+              classes.push('class-day');
+            } else {
+              classes.push('sheet-off');
+            }
+          }
+          if (isTodayMonth && day === today.day) {
+            classes.push('today');
+          }
+
+          cells += `<div class="${classes.join(' ')}">${day}</div>`;
+        }
+
+        const blockId = `cal-m-${yr}-${mo}`;
+        const tagHTML = isSheetMonth ? `<span class="cal-sheet-tag">Attendance Sheet</span>` : '';
+
+        html += `
+          <div class="cal-month-block" id="${blockId}">
+            <div class="cal-month-sticky">
+              <span>${FULL_MONTH_NAMES[mo]} ${yr}</span>
+              ${tagHTML}
+            </div>
+            <div class="cal-days-matrix">
+              ${cells}
+            </div>
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+      calendarBuilt = true;
+    }
+
+    function scrollCalendarToTarget(useSmooth, forceToday) {
+      const box = $('calScrollBox');
+      const today = getIndiaTodayParts();
+      const sheetMeta = getMonthMeta(currentMonthName, currentYearVal);
+
+      let targetId = `cal-m-${today.year}-${today.month}`;
+      if (!forceToday && sheetMeta.monthIndex !== -1) {
+        const sheetBlockId = `cal-m-${sheetMeta.year}-${sheetMeta.monthIndex}`;
+        if (document.getElementById(sheetBlockId)) {
+          targetId = sheetBlockId;
+        }
+      }
+
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      const topPos = Math.max(0, targetEl.offsetTop - 4);
+      if (useSmooth) {
+        box.scrollTo({ top: topPos, behavior: 'smooth' });
+      } else {
+        box.style.scrollBehavior = 'auto';
+        box.scrollTop = topPos;
+        box.style.scrollBehavior = 'smooth';
+      }
+    }
+
+    function openAcademyCalendar() {
+      closeStudentPopover();
+      $('menu').classList.remove('on');
+      $('mb').setAttribute('aria-expanded', 'false');
+
+      if (!calendarBuilt) {
+        buildScrollableCalendar();
+      }
+
+      const popup = $('calPopup');
+      const trigger = $('calTriggerBtn');
+      popup.classList.add('open');
+      trigger.classList.add('active');
+      trigger.setAttribute('aria-expanded', 'true');
+
+      requestAnimationFrame(() => {
+        scrollCalendarToTarget(false, false);
+      });
+    }
+
+    function closeAcademyCalendar() {
+      const popup = $('calPopup');
+      const trigger = $('calTriggerBtn');
+      if (!popup.classList.contains('open')) return;
+      popup.classList.remove('open');
+      trigger.classList.remove('active');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    $('calTriggerBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if ($('calPopup').classList.contains('open')) {
+        closeAcademyCalendar();
+      } else {
+        openAcademyCalendar();
+      }
+    });
+
+    $('calCloseBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAcademyCalendar();
+    });
+
+    $('calTodayBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      scrollCalendarToTarget(true, true);
+    });
+
+    /* ---------- Student Attendance Table & Per-Student Calendar Popover ---------- */
     function getPercentageClass(pctStr) {
       const num = parseFloat(String(pctStr || '').replace('%', ''));
       if (isNaN(num)) return 'pct-mid';
@@ -551,14 +1420,15 @@
     }
 
     function closeStudentPopover() {
-      const pop = document.getElementById('studentPopover');
+      const pop = $('studentPopover');
       pop.classList.remove('open');
       activeStudentIndex = null;
       document.querySelectorAll('tr.student-row.active-row').forEach(row => row.classList.remove('active-row'));
     }
 
     function openStudentPopover(idx, triggerBtn) {
-      const pop = document.getElementById('studentPopover');
+      closeAcademyCalendar();
+      const pop = $('studentPopover');
 
       if (activeStudentIndex === idx && pop.classList.contains('open')) {
         closeStudentPopover();
@@ -579,7 +1449,6 @@
       let presentCount = 0;
       let absentCount = 0;
 
-      // Blank cells before Day 1 so dates align with real S M T W T F S weekdays
       let calendarCellsHTML = '';
       for (let empty = 0; empty < meta.firstWeekday; empty++) {
         calendarCellsHTML += `<div class="pop-day empty" aria-hidden="true"></div>`;
@@ -666,7 +1535,7 @@
     }
 
     function renderAttendanceTable(list) {
-      const container = document.getElementById('attendanceContainer');
+      const container = $('attendanceContainer');
       closeStudentPopover();
 
       if (!list.length) {
@@ -725,7 +1594,7 @@
             <table class="att-table">
               <thead>
                 <tr>
-                  <th class="sticky-col">Student Name & Reg. No.</th>
+                  <th class="sticky-col">Student Name &amp; Reg. No.</th>
                   <th>Attendance</th>
                   ${dateHeadersHTML}
                 </tr>
@@ -746,11 +1615,20 @@
         });
       });
 
-      document.getElementById('tableScrollArea').addEventListener('scroll', closeStudentPopover, { passive: true });
+      $('tableScrollArea').addEventListener('scroll', closeStudentPopover, { passive: true });
     }
 
     document.addEventListener('click', (e) => {
-      const pop = document.getElementById('studentPopover');
+      if (!e.target.closest('.dd')) document.querySelector('.dd').classList.remove('open');
+      if (!e.target.closest('.nav')) {
+        $('menu').classList.remove('on');
+        $('mb').setAttribute('aria-expanded', 'false');
+      }
+      if (!e.target.closest('#calWrap')) {
+        closeAcademyCalendar();
+      }
+
+      const pop = $('studentPopover');
       if (!pop.classList.contains('open')) return;
       if (!pop.contains(e.target) && !e.target.closest('.student-trigger')) {
         closeStudentPopover();
@@ -758,7 +1636,12 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeStudentPopover();
+      if (e.key === 'Escape') {
+        closeStudentPopover();
+        closeAcademyCalendar();
+        $('menu').classList.remove('on');
+        $('mb').setAttribute('aria-expanded', 'false');
+      }
     });
 
     function applyAttendancePayload(data) {
@@ -766,15 +1649,29 @@
       currentMonthName = data.monthName || '';
       currentYearVal = data.yearVal || '';
 
-      monthBadge.textContent = (currentMonthName && currentYearVal)
+      const periodLabel = (currentMonthName && currentYearVal)
         ? `${currentMonthName} ${currentYearVal}`
         : (currentMonthName || 'Current Month');
 
-      totalDaysInMonth = getMonthMeta(currentMonthName, currentYearVal).daysInMonth;
+      monthBadge.textContent = periodLabel;
+
+      const meta = getMonthMeta(currentMonthName, currentYearVal);
+      totalDaysInMonth = meta.daysInMonth;
       activeDateSet = new Set((data.activeDays || []).map(Number));
 
+      if (meta.monthIndex !== -1) {
+        $('calTriggerLabel').textContent = `${SHORT_MONTH_NAMES[meta.monthIndex]} ${meta.year}`;
+      }
+
+      // Refresh calendar grid so sheet class days / holidays reflect latest data
+      calendarBuilt = false;
+      if ($('calPopup').classList.contains('open')) {
+        buildScrollableCalendar();
+        scrollCalendarToTarget(false, false);
+      }
+
       allStudents = data.students;
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const q = $('searchInput').value.trim().toLowerCase();
       filteredStudents = !q
         ? allStudents
         : allStudents.filter(st => st.name.toLowerCase().includes(q) || String(st.last4 || '').includes(q));
@@ -782,26 +1679,75 @@
       renderAttendanceTable(filteredStudents);
     }
 
-    window.handleAttendanceResponse = function(data) {
-      const container = document.getElementById('attendanceContainer');
-      const monthBadge = document.querySelector('#monthYearBadge span');
+    function showFinalNetworkError() {
+      if (allStudents.length) return;
+      document.querySelector('#monthYearBadge span').textContent = 'Attendance Report';
+      $('attendanceContainer').innerHTML = `
+        <div class="state-box">
+          <div>Unable to load attendance report right now. Please check your internet connection and try again.</div>
+          <button type="button" class="btn retry-btn" id="manualRetryBtn">Try Again</button>
+        </div>
+      `;
+      const retryBtn = $('manualRetryBtn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          fetchAttempt = 0;
+          isAttendanceLoaded = false;
+          requestAttendanceScript();
+        });
+      }
+    }
 
+    function handleAttemptFailure() {
+      if (isAttendanceLoaded) return;
+      clearTimeout(attemptTimer);
+      const oldScript = $('attendanceApiScript');
+      if (oldScript) oldScript.remove();
+
+      if (fetchAttempt < MAX_RETRIES) {
+        fetchAttempt++;
+        setTimeout(requestAttendanceScript, 900 * fetchAttempt);
+      } else {
+        showFinalNetworkError();
+      }
+    }
+
+    window.handleAttendanceResponse = function(data) {
+      clearTimeout(attemptTimer);
       try {
         if (!data || !data.ok || !Array.isArray(data.students)) {
           throw new Error('Invalid API response');
         }
+        isAttendanceLoaded = true;
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
         applyAttendancePayload(data);
       } catch (err) {
-        if (!allStudents.length) {
-          monthBadge.textContent = 'Attendance Report';
-          container.innerHTML = '<div class="state-box">Unable to load attendance report right now. Please try again shortly.</div>';
-        }
+        handleAttemptFailure();
       }
     };
 
+    function requestAttendanceScript() {
+      if (isAttendanceLoaded) return;
+      clearTimeout(attemptTimer);
+
+      const oldScript = $('attendanceApiScript');
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement('script');
+      script.id = 'attendanceApiScript';
+      script.src = `${API_URL}?action=attendance&callback=handleAttendanceResponse&_t=${Date.now()}`;
+      script.async = true;
+      script.onerror = handleAttemptFailure;
+
+      attemptTimer = setTimeout(handleAttemptFailure, 10000);
+      document.body.appendChild(script);
+    }
+
     function loadAttendanceData() {
-      // Render instantly from session cache if available while refreshing live data in background
+      // Set initial button label to current India month/year immediately
+      const today = getIndiaTodayParts();
+      $('calTriggerLabel').textContent = `${SHORT_MONTH_NAMES[today.month]} ${today.year}`;
+
       try {
         const cachedRaw = sessionStorage.getItem(CACHE_KEY);
         if (cachedRaw) {
@@ -812,20 +1758,12 @@
         }
       } catch (_) {}
 
-      const script = document.createElement('script');
-      script.src = `${API_URL}?action=attendance&callback=handleAttendanceResponse`;
-      script.async = true;
-      script.onerror = () => {
-        if (!allStudents.length) {
-          document.querySelector('#monthYearBadge span').textContent = 'Attendance Report';
-          document.getElementById('attendanceContainer').innerHTML =
-            '<div class="state-box">Network error while loading attendance. Please check your connection.</div>';
-        }
-      };
-      document.body.appendChild(script);
+      fetchAttempt = 0;
+      isAttendanceLoaded = false;
+      requestAttendanceScript();
     }
 
-    document.getElementById('searchInput').addEventListener('input', function() {
+    $('searchInput').addEventListener('input', function() {
       const q = this.value.trim().toLowerCase();
       if (!q) {
         filteredStudents = allStudents;
